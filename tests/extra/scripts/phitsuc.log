@@ -43,4 +43,5 @@ index     pdgcode   ekin[MeV]       x[cm]       y[cm]       z[cm]          ux   
     3        2112           0           0           0        0.03        0.03    -0.99955           0           0           1           0           0           0
     4        2112       1.234           0           0        0.04        0.04           0      0.9992           0           1           0           0           0
 C library: same dump: True
+Without polarisation (--nopol and -n): same and smaller file: True
 All ok

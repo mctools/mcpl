@@ -179,7 +179,7 @@ transfer_metadata (with clashing blob key) -> ERROR RUNTIME: mcpl_hdr_add_data g
 add_particle after failed transfer_metadata -> ERROR RUNTIME: mcpl_hdr_add_data got duplicate key
 hdr_add_comment after failed transfer_metadata -> ERROR RUNTIME: mcpl_hdr_add_data got duplicate key
 close_outfile (frees, leaves the file unfinished) -> ok
-  reading back -> ERROR RUNTIME: Error while reading first bytes of file!
+  reading back -> ERROR RUNTIME: "tr2.mcpl" is too short to be an MCPL file
 
 ==> Transferring particles:
 transfer_last_read_particle (nothing read) -> ERROR RUNTIME: mcpl_transfer_last_read_particle called without a particle just read from the source file
@@ -196,7 +196,7 @@ MCPL WARNING: File contains particles with NaN or infinite values (first one fou
 transfer_last_read_particle (NaN weight) -> ERROR RUNTIME: mcpl_transfer_last_read_particle asked to transfer particle with NaN or infinite weight
 transfer_metadata (invalid source) -> ERROR RUNTIME: invalid file handle (NULL)
 transfer_last_read_particle (invalid source) -> ERROR RUNTIME: invalid file handle (NULL)
-transfer_last_read_particle (source failed to read) -> ERROR RUNTIME: Errors encountered while attempting to read particle data.
+transfer_last_read_particle (source failed to read) -> ERROR RUNTIME: can not read the particles of "src_trunc.mcpl.gz" (the file may be truncated or damaged)
 transfer_last_read_particle (same settings) -> ok
 close_outfile -> ok
   file tr5.mcpl: nparticles=1 srcname="source" userflags=1 polarisation=1 doubleprec=1 universal pdgcode=2112 weight=2 userdata layout=temp:float32

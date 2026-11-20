@@ -32,7 +32,7 @@ class MCPLParticle:
 
     def __init__(self,block,idx):
         """(Particles are created by MCPLFile, not by users.)"""
-        self._b = block#can we make it a weak ref, to make sure multiple blocks are not kept around?
+        self._b = block
         self._i = idx
     @property
     def position(self):
@@ -100,14 +100,14 @@ class MCPLParticle:
         return self._b.userflags[self._i]
     @property
     def userdata(self):
-        """custom per-particle data (numpy record with the fields of the
+        """Custom per-particle data (numpy record with the fields of the
         userdata layout of the file, e.g. p.userdata['temp']), or None if the
         file has no userdata"""
         ud = self._b.userdata
         return None if ud is None else ud[self._i]
     @property
     def wavelength(self):
-        """wavelength [Aa] (only for neutrons and gammas with non-zero kinetic
+        """Wavelength [Aa] (only for neutrons and gammas with non-zero kinetic
         energy, otherwise MCPLError is raised)"""
         from ._physics import wavelength_checked
         return wavelength_checked(self.ekin, self.pdgcode)
@@ -159,7 +159,6 @@ class MCPLParticleBlock:
         self._view_pos = None
         self._view_pol = None
         self._view_dir = None
-        self._pos_cache,self._pol_cache = None,None#extra ndarrays for numpy 1.14 issue
         #positions in file of the particles, for selected particles (otherwise
         #given by the offset):
         self._indices = None
@@ -199,11 +198,12 @@ class MCPLParticleBlock:
 
     def __getitem__(self,ipos):
         """Access single particle in block by local position in block (not
-        global position in file). Alternatively, select a subset of the
-        particles with a slice, an array of indices, or a boolean mask (e.g.
-        block[block.ekin<1e-6]), which returns a new MCPLParticleBlock with
-        those particles. Such blocks can be passed to MCPLOutFile.add_particles
-        like any other block."""
+        global position in file), or None if there is no particle at that
+        position (also for negative positions). Alternatively, select a subset
+        of the particles with a slice, an array of indices, or a boolean mask
+        (e.g. block[block.ekin<1e-6]), which returns a new MCPLParticleBlock
+        with those particles. Such blocks can be passed to
+        MCPLOutFile.add_particles like any other block."""
         if isinstance(ipos,(int,np.integer)):
             if ipos>=0 and ipos<len(self._data):
                 return MCPLParticle(self,ipos)
@@ -228,7 +228,7 @@ class MCPLParticleBlock:
 
     @property
     def particles(self):
-        """Use to iterate over all particles in block:
+        """Iterate over all particles of the block:
 
            for p in theblock.particles:
                print(p.x,p.y,p.z)
@@ -241,14 +241,16 @@ class MCPLParticleBlock:
 
     @property
     def wavelength(self):
-        """wavelength [Aa] (only for blocks with just neutrons and gammas, with
+        """Wavelength [Aa] (only for blocks with just neutrons and gammas, with
         non-zero kinetic energy, otherwise MCPLError is raised)"""
         from ._physics import wavelength_checked
         return wavelength_checked(self.ekin, self.pdgcode)
 
     @property
     def file_offset(self):
-        """Position in the file of the first particle of the block (counting from 0)"""
+        """Position in the file of the first particle of the block (counting from
+        0), for blocks read from the file and contiguous slices of them (use
+        fileidx for other blocks)"""
         return self._offset
 
     @property
@@ -422,7 +424,7 @@ class MCPLParticleBlock:
             return self._unpack_legacy()#old packing scheme
         in0 = self._data['uve1'].astype(float)
         in1 = self._data['uve2'].astype(float)
-        #NB: numpy 1.3 does not have copysign fct, only signbit:
+        #(the sign of the packed value gives the sign of the third component):
         in2 = np.where(np.signbit(self._data['uve3']),-1.0,1.0)
         #reciprocals without zero division (fallback value will never be used):
         in0inv = 1.0/np.where(in0!=0.0,in0,1.0)

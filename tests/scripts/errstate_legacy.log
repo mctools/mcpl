@@ -1,14 +1,14 @@
 MCPL: Compressing file es_data.mcpl
 MCPL: Compressed file into es_data.mcpl.gz
 === open_missing
-Got error from _es variant: Unable to open file!
-Got expected MCPL ERROR: Unable to open file!
+Got error from _es variant: can not open "es_nosuchfile.mcpl"
+Got expected MCPL ERROR: can not open "es_nosuchfile.mcpl"
 === open_truncated_header
 Got error from _es variant: Errors encountered while attempting to read header
 Got expected MCPL ERROR: Errors encountered while attempting to read header
 === read_truncated_data
-Got error from _es variant: Errors encountered while attempting to read particle data.
-Got expected MCPL ERROR: Errors encountered while attempting to read particle data.
+Got error from _es variant: can not read the particles of "es_data.mcpl.gz" (the file may be truncated or damaged)
+Got expected MCPL ERROR: can not read the particles of "es_data.mcpl.gz" (the file may be truncated or damaged)
 === comment_index
 Got error from _es variant: Invalid comment requested (index out of bounds)
 Got expected MCPL ERROR: Invalid comment requested (index out of bounds)

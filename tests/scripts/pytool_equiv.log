@@ -295,13 +295,13 @@ mcpltool nan.mcpl: exit code 0
    |     8          11       0.009          12         -16         0.8        -0.8           0         0.6        0.08           5
    |     9        2112        0.01        13.5         -18         0.9         0.6           0         0.8        0.09         5.5
 mcpltool nosuchfile.mcpl: exit code 1
-   | MCPL ERROR: Unable to open file!
+   | MCPL ERROR: can not open "nosuchfile.mcpl"
 mcpltool ..: exit code 1
-   | MCPL ERROR: Is a directory and not a file!
+   | MCPL ERROR: ".." is a directory
 mcpltool -e .. out.mcpl: exit code 1
-   | MCPL ERROR: Is a directory and not a file!
+   | MCPL ERROR: ".." is a directory
 mcpltool -l3 ..: exit code 1
-   | MCPL ERROR: Is a directory and not a file!
+   | MCPL ERROR: ".." is a directory
 mcpltool -n -l0 nan.mcpl: exit code 0
    | Opened MCPL file nan.mcpl:
    | index     pdgcode   ekin[MeV]       x[cm]       y[cm]       z[cm]          ux          uy          uz    time[ms]      weight

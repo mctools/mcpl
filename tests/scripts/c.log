@@ -1,6 +1,6 @@
 
 ERROR: For reasons of efficiency, this MCPL python module requires numpy (www.numpy.org)
-ERROR: to be installed. You can perhaps install it using using your software manager and
+ERROR: to be installed. You can perhaps install it using your software manager and
 ERROR: searching for "numpy" or "python-numpy", or it might come bundled with software
 ERROR: such as scientific python or anaconda, depending on your platform. Alternatively,
 ERROR: if you are using the pip package manager, you should be able to install it with
@@ -377,7 +377,7 @@ Opened MCPL file reffile_truncated.mcpl.gz:
     Storage            : 32 bytes/particle
 
 index     pdgcode   ekin[MeV]       x[cm]       y[cm]       z[cm]          ux          uy          uz    time[ms]
-===> mcpltool ended with MCPLError exception: Errors encountered while attempting to read particle data.
+===> mcpltool ended with MCPLError exception: can not read the particles of "reffile_truncated.mcpl.gz" (the file may be truncated or damaged)
 Just plain ascii.
 Second line.
 ===> mcpltool ended with exit code 0
@@ -489,18 +489,18 @@ userflags    :           0 (0x00000000)        120.9 (75.61%)
                      [ values ]             [ weighted counts ]
 ------------------------------------------------------------------------------
 ===> mcpltool ended with exit code 0
-MCPL ERROR: Unable to open file!
-MCPL ERROR: Unable to open file!
+MCPL ERROR: can not open "notfound.mcpl"
+MCPL ERROR: can not open "bla.txt"
 MCPL ERROR: Unsupported type of filename object (should be path-like, a string, or similar)
 MCPL ERROR: Unsupported type of filename object (should be path-like, a string, or similar)
-MCPL ERROR: File is not an MCPL file!
-MCPL ERROR: File is not an MCPL file!
-MCPL ERROR: File is in an unsupported MCPL version!
-MCPL ERROR: File is in an unsupported MCPL version!
-MCPL ERROR: File is in an unsupported MCPL version!
-MCPL ERROR: File is in an unsupported MCPL version!
-MCPL ERROR: Unexpected value in endianness field!
-MCPL ERROR: Unexpected value in endianness field!
+MCPL ERROR: "reffile_bad1.mcpl" is not an MCPL file
+MCPL ERROR: "reffile_bad1.mcpl.gz" is not an MCPL file
+MCPL ERROR: "reffile_bad2.mcpl" is in format MCPL-1, which this release of MCPL does not support
+MCPL ERROR: "reffile_bad2.mcpl.gz" is in format MCPL-1, which this release of MCPL does not support
+MCPL ERROR: "reffile_bad3.mcpl" is in format MCPL-999, which this release of MCPL does not support
+MCPL ERROR: "reffile_bad3.mcpl.gz" is in format MCPL-999, which this release of MCPL does not support
+MCPL ERROR: "reffile_bad4.mcpl" is not an MCPL file
+MCPL ERROR: "reffile_bad4.mcpl.gz" is not an MCPL file
 MCPL ERROR: The file has the blob key "dupkey_a" more than once.
 MCPL ERROR: Duplicate stat:sum: key. The key "bla" appears more than once in the file.
 ---> testing array access

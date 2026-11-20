@@ -43,7 +43,7 @@ would appreciate it if you would cite the following reference in it:
 
 The mcpl Python package was written by Thomas Kittelmann, 2017-2026. The work
 was supported by the European Union's Horizon 2020 research and innovation
-programme under grant agreement No 676548 (the BrightnESS project)
+programme under grant agreement No 676548 (the BrightnESS project).
 """
 
 __all__ = [

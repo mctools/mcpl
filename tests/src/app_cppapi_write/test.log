@@ -297,7 +297,7 @@ exception.mcpl has 3 particles, messages: MCPL WARNING: Input file appears to no
 after abandon(): is_open()=0
 set_srcname after abandon() -> MCPL::Error: MCPLOutFile object is not open
 abandoned.mcpl (header not written) has 0 bytes
-MCPLFile("abandoned.mcpl") -> MCPL::Error: Error while reading first bytes of file!
+MCPLFile("abandoned.mcpl") -> MCPL::Error: "abandoned.mcpl" is too short to be an MCPL file
 
 ==> Transferring metadata and particles:
 after transfer_metadata: layout="t:float64,id:uint32[2]"

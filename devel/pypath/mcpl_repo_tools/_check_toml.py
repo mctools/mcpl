@@ -153,7 +153,7 @@ def check_metadata():
                         allow_diff = [] )
 
     cmp_common_entries( 'project', data_meta, data_core,
-                        allow_diff = ['name'] )
+                        allow_diff = ['name','description'] )
     cmp_common_entries( 'project', data_extra, data_core,
                         allow_diff = ['name','description','scripts'] )
     #cmp_common_entries( 'project', data_monolith, data_core,

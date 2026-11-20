@@ -121,12 +121,12 @@
  * Errors are thrown as `std::runtime_error`, with messages starting with
  * "MCPL::IOError: " for failed I/O operations (e.g. when opening or writing
  * files), and "MCPL::Error: " for other errors (e.g. invalid files or
- * arguments). Exceptions are `std::bad_alloc` when memory allocation fails,
- * and `std::out_of_range` for invalid indices. Being standard types, they can
- * be caught in all libraries. After an error while reading particles, or while
- * writing data to an output file, the file object can only be closed (and
- * further calls give the same error). Other errors, like invalid arguments,
- * leave the file usable.
+ * arguments). The exceptions to this are `std::bad_alloc` when memory
+ * allocation fails, and `std::out_of_range` for invalid indices. Being
+ * standard types, they can be caught in all libraries. After an error while
+ * reading particles, or while writing data to an output file, the file object
+ * can only be closed (and further calls give the same error). Other errors,
+ * like invalid arguments, leave the file usable.
  */
 namespace mcpl {
 
@@ -1176,13 +1176,13 @@ namespace mcpl {
     /** @brief Whether the file is open (not closed or moved from). */
     bool is_open() const noexcept { return m_f.internal != nullptr; }
 
-    /** @name Header data */
-    ///@{
     /**
-     * @brief MCPL format version of the file.
+     * @name Header data
      *
      * Strings are views of data in the file object, valid as long as the file is open.
      */
+    ///@{
+    /** @brief MCPL format version of the file. */
     unsigned version() const { return mcpl_hdr_version( h() ); }
     /** @brief Number of particles in the file. */
     std::uint64_t nparticles() const { return mcpl_hdr_nparticles( h() ); }
@@ -1587,12 +1587,14 @@ namespace mcpl {
     /** @brief Name of the file (valid as long as the file is open). */
     std::string_view filename() const { return mcpl_outfile_filename( h() ); }
 
-    /** @name Header data and options */
+    /**
+     * @name Header data and options
+     *
+     * These must be set before the first particle is added (except stat:sum values, which can be updated until the file is closed).
+     */
     ///@{
     /**
      * @brief Set the name of the application creating the file.
-     *
-     * These must be set before the first particle is added (except stat:sum values, which can be updated until the file is closed).
      *
      * @param name The name.
      */
@@ -2020,7 +2022,7 @@ namespace mcpl {
    * The returned output file must be closed with close() (but can have more particles added first).
    *
    * @tparam Range Container of filenames (e.g. `std::vector<std::string>`).
-   * @param file_output Name of the new file (named like by MCPLOutFile, which must not exist unless allowed, or be one of the input files).
+   * @param file_output Name of the new file (named like by MCPLOutFile; it must not be one of the input files, and must not exist unless allowed).
    * @param files The files to merge.
    * @param allow_overwrite Whether an existing output file may be overwritten.
    * @return The output file (still open).
@@ -2036,7 +2038,7 @@ namespace mcpl {
   /**
    * @brief Merge files into a new file, given as a braced list like `{"a.mcpl","b.mcpl"}`.
    *
-   * @param file_output Name of the new file (named like by MCPLOutFile, which must not exist unless allowed, or be one of the input files).
+   * @param file_output Name of the new file (named like by MCPLOutFile; it must not be one of the input files, and must not exist unless allowed).
    * @param files The files to merge.
    * @param allow_overwrite Whether an existing output file may be overwritten.
    * @return The output file (still open).
@@ -2073,7 +2075,7 @@ namespace mcpl {
    * @brief Merge files with different settings, discarding data if needed (like `mcpl_forcemerge_files`).
    *
    * @tparam Range Container of filenames.
-   * @param file_output Name of the new file (named like by MCPLOutFile, which must not exist unless allowed, or be one of the input files).
+   * @param file_output Name of the new file (named like by MCPLOutFile; it must not be one of the input files, and must not exist unless allowed).
    * @param files The files to merge.
    * @param keep_userflags Whether the userflags are kept.
    * @param allow_overwrite Whether an existing output file may be overwritten.
@@ -2091,7 +2093,7 @@ namespace mcpl {
   /**
    * @brief Merge files with different settings, given as a braced list.
    *
-   * @param file_output Name of the new file (named like by MCPLOutFile, which must not exist unless allowed, or be one of the input files).
+   * @param file_output Name of the new file (named like by MCPLOutFile; it must not be one of the input files, and must not exist unless allowed).
    * @param files The files to merge.
    * @param keep_userflags Whether the userflags are kept.
    * @param allow_overwrite Whether an existing output file may be overwritten.

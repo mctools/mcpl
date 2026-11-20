@@ -256,8 +256,8 @@ phits_file_t phits_open_internal( const char * filename )
   if (!phits_tryload_reclen(f,4)) {
     if (!phits_tryload_reclen(f,8)) {
       if (f->lbuf<8)
-        phits_error("Invalid PHITS dump file: too short\n");
-      phits_error("Invalid PHITS dump file: Problems reading first record.\n");
+        phits_error("Invalid PHITS dump file: too short");
+      phits_error("Invalid PHITS dump file: Problems reading first record.");
     }
   }
   assert( f->reclen==4 || f->reclen==8 );
@@ -274,8 +274,8 @@ phits_file_t phits_open_internal( const char * filename )
     f->haspolarisation = 1;
   } else {
     phits_error("Invalid PHITS dump file: Does not contain exactly 10 or 13 fields in each"
-                " particle - like due to unsupported configuration flags being used when"
-                " producing the file.\n");
+                " particle - likely due to unsupported configuration flags being used when"
+                " producing the file.");
   }
 
   return out;

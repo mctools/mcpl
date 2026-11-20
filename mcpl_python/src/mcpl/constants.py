@@ -27,8 +27,8 @@ constants (released by NIST in May 2024, https://physics.nist.gov/cuu/Constants/
 exact by the definition of the SI units (since 2019). The neutron mass is the
 only measured value used.
 
-The constants are given in SI units, and the derived values in the units used
-by MCPL (MeV for energies, and Aa for wavelengths).
+The constants are given in SI units, and the derived values in the units given
+by their names (neutron_mass_energy in MeV, and hc_eV_Aa in eV*Aa).
 """
 
 __all__ = [

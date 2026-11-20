@@ -3,7 +3,7 @@ Standard installation
 
 The recommended manner in which to install MCPL is via prebuilt Conda or Python
 packages which are available for most modern platforms (including Linux, macOS,
-and Windows for both Intel, AMD, and ARM platforms):
+and Windows, on Intel, AMD, and ARM processors).
 
 If using conda, the `mcpl` package can be installed from the conda-forge
 channel, by running the command (the `mcpl-extra` package can be installed in a
@@ -14,7 +14,7 @@ conda install conda-forge::mcpl
 ```
 
 ![Conda Version](https://img.shields.io/conda/v/conda-forge/mcpl)
-![Conda Platform](https://img.shields.io/conda/pn/conda-forge/mcpl-core)
+![Conda Platform](https://img.shields.io/conda/pn/conda-forge/mcpl-lib)
 ![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/mcpl)
 
 For consistency, it is recommended that your conda environment ONLY uses

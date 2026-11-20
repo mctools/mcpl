@@ -39,8 +39,8 @@
 
 //////////////////////////////////////////////////////////////////////////////////////
 // Create mcplfile based on content in sswfile (gzipped if its name ends with
-// .mcpl.gz, and it must not exist). Using this function will neither enable
-// double-precision or user-flags in the output file. Use ssw2mcpl2 instead to
+// .mcpl.gz, and it must not exist). This function enables neither double
+// precision nor userflags in the output file. Use ssw2mcpl2 instead to
 // fine-tune these choices or to embed a copy of the MCNP input deck file in the
 // MCPL header. Returns 1 on success, 0 on failure:
 int ssw2mcpl(const char * sswfile, const char * mcplfile);

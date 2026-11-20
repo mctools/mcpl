@@ -1,5 +1,5 @@
-save(fig,'x.foo'): Plots can not be saved as .foo files (the extension gives the format of the plots: .pdf, .png, .svg, .txt)
-save(fig,'x'): The file name x has no extension (the extension gives the format of the plots: .pdf, .png, .svg, .txt)
+save(fig,'x.foo'): Plots can not be saved as .foo files (the extension gives the format of the plots: .pdf, .png, .svg, or .txt)
+save(fig,'x'): The file name x has no extension (the extension gives the format of the plots: .pdf, .png, .svg, or .txt)
 save(fig,'x.pdf',terminal_width=60): terminal_width can only be used for plots in the terminal or in .txt files
 show(fig,terminal='yes'): terminal must be True, False, or "ascii" (not 'yes')
 show(fig,terminal_width=60): terminal_width can only be used with terminal=True
@@ -114,7 +114,7 @@ line styles of curves 0, 9, 10, 20 and 30: [(0, 'solid'), (9, 'solid'), (0, 'das
                          All items
 
                              3D
-          (3D plots can only be shown in windows)
+        (3D plots can only be shown in GUI windows)
 
                         Same scales
        4 ┤▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓█████████████████████████
@@ -152,7 +152,7 @@ c │█████████████████████████
                          All items
 
                              3D
-          (3D plots can only be shown in windows)
+        (3D plots can only be shown in GUI windows)
 
                         Same scales
        4 +++++++++++++############%@@@@@@@@@@@@@@@@@@@@@@@@

@@ -154,7 +154,7 @@ merge_files "a1.mcpl|a2.mcpl|a3.mcpl": ok
 merge_files "a2.mcpl|a1.mcpl": ok
 merge_files "a1.mcpl": ok
 merge_files "a1.mcpl|a_empty.mcpl": ok
-merge_files "a_empty.mcpl|a_empty.mcpl.gz": error: Unable to open file!
+merge_files "a_empty.mcpl|a_empty.mcpl.gz": error: can not open "a_empty.mcpl.gz"
 merge_files "a4.mcpl|a5.mcpl": ok
    | MCPL WARNING: Merging files results in one or more stat:sum: entries overflowing floating point range and producing infinity. Reverting value to -1 to indicate that a precise result is not available.
 merge_files "a1.mcpl|agz.mcpl.gz|a2.mcpl": ok
@@ -170,7 +170,7 @@ merge_files "a1.mcpl|c_blob.mcpl": error: Attempting to merge incompatible files
 merge_files "a1.mcpl|c_statkey.mcpl": error: Attempting to merge incompatible files (comment 2 differs).
 merge_files "b_updg.mcpl|b_updg2.mcpl": ok
 merge_files "b_uw.mcpl|b_uw2.mcpl": error: Attempting to merge incompatible files (FP precision: single vs double).
-merge_files "a1.mcpl|nonexistent.mcpl": error: Unable to open file!
+merge_files "a1.mcpl|nonexistent.mcpl": error: can not open "nonexistent.mcpl"
 merge_files "reffile_truncated.mcpl|reffile_truncated.mcpl": error: Merging file with itself
 merge_files "ref_statsum_crash.mcpl|ref_statsum.mcpl.gz": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 9 particles.
@@ -364,7 +364,7 @@ merge_inplace "reffile_1.mcpl" "fmt2_reffile_1.mcpl": error: Attempting to merge
 merge_inplace "fmt2_reffile_1.mcpl" "fmt2_reffile_5.mcpl": error: Attempting to merge incompatible files (userflags: no vs yes).
 merge_inplace "reffile_crash.mcpl" "reffile_1.mcpl": error: Attempting to merge incompatible files (number of comments: 4 vs 0).
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-merge_inplace "a1.mcpl" "nonexistent.mcpl": error: Unable to open file!
+merge_inplace "a1.mcpl" "nonexistent.mcpl": error: can not open "nonexistent.mcpl"
 merge_inplace "a2.mcpl" "n_w_nan.mcpl": ok
 merge_inplace "n_dir_nan.mcpl" "a1.mcpl": ok
 merge_inplace "u1.mcpl" "u2.mcpl": ok
@@ -380,7 +380,7 @@ repair "ref_statsum_crash.mcpl": ok
    | MCPL: Successfully repaired file with 9 particles.
 repair "reffile_5.mcpl.gz": error: File must be gunzipped before it can be checked and possibly repaired.
 repair "agz.mcpl.gz": error: File must be gunzipped before it can be checked and possibly repaired.
-repair "nonexistent.mcpl": error: Unable to open file!
+repair "nonexistent.mcpl": error: can not open "nonexistent.mcpl"
 repair "u_crash.mcpl": ok
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
    | MCPL: Successfully repaired file with 4 particles.
@@ -813,15 +813,15 @@ repair file with blobs 999000: error: File header is too large (more than 1.9GB)
 repair file with source name length 1900000000: error: File header is too large (more than 1.9GB)
 repair file with source name length 1899999000: error: Errors encountered while attempting to read header
 repair file with version "003": error: File does not appear to be broken.
-repair file with version "005": error: File is in an unsupported MCPL version!
-repair file with version "0/=": error: File is in an unsupported MCPL version!
-repair file with version " 03": error: File is in an unsupported MCPL version!
-repair file with version "+03": error: File is in an unsupported MCPL version!
-repair file with version "0a3": error: File is in an unsupported MCPL version!
-repair file with only 2 bytes: error: Error while reading first bytes of file!
-repair file with only 3 bytes: error: Error while reading first bytes of file!
-repair file with only 6 bytes: error: Error while reading first bytes of file!
-repair file with not starting with MCPL: error: File is not an MCPL file!
+repair file with version "005": error: "start.mcpl" is in format MCPL-5, which this release of MCPL does not support
+repair file with version "0/=": error: "start.mcpl" is not an MCPL file
+repair file with version " 03": error: "start.mcpl" is not an MCPL file
+repair file with version "+03": error: "start.mcpl" is not an MCPL file
+repair file with version "0a3": error: "start.mcpl" is not an MCPL file
+repair file with only 2 bytes: error: "start.mcpl" is too short to be an MCPL file
+repair file with only 3 bytes: error: "start.mcpl" is too short to be an MCPL file
+repair file with only 6 bytes: error: "start.mcpl" is too short to be an MCPL file
+repair file with not starting with MCPL: error: "start.mcpl" is not an MCPL file
 repair file with only 52 bytes (universal weight): error: Errors encountered while attempting to read header
 name_helper("x","M") identical: True
 name_helper("x","G") identical: True

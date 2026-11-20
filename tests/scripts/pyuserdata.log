@@ -1359,7 +1359,7 @@ pyexample.mcpl: format version 4, userdata layout "temp:float32,nscat:uint32,vol
 'p:': MCPLError: Invalid userdata layout "p:": unknown type (must be one of int8, uint8, int16, uint16, int32, uint32, int64, uint64, float32, float64)
 ':int8': MCPLError: Invalid userdata layout ":int8": empty field name
 'X:int8': MCPLError: Invalid userdata layout "X:int8": field names must start with a lowercase letter
-'p-q:int8': MCPLError: Invalid userdata layout "p-q:int8": field names must only contain lowercase letters, digits and underscores
+'p-q:int8': MCPLError: Invalid userdata layout "p-q:int8": field names must only contain lowercase letters, digits, and underscores
 'p:int9': MCPLError: Invalid userdata layout "p:int9": unknown type (must be one of int8, uint8, int16, uint16, int32, uint32, int64, uint64, float32, float64)
 'p:int8,': MCPLError: Invalid userdata layout "p:int8,": empty field
 'p:int8,p:int16': MCPLError: Invalid userdata layout "p:int8,p:int16": duplicate field name
@@ -1368,7 +1368,7 @@ pyexample.mcpl: format version 4, userdata layout "temp:float32,nscat:uint32,vol
 'p:int8[3': MCPLError: Invalid userdata layout "p:int8[3": invalid array size (must be like [3])
 'p:uint8[65536]': MCPLError: Invalid userdata layout "p:uint8[65536]": too large userdata (at most 65535 bytes are allowed)
 'p:uint8[65535],q:int8': MCPLError: Invalid userdata layout "p:uint8[65535],q:int8": too large userdata (at most 65535 bytes are allowed)
-'p :int8': MCPLError: Invalid userdata layout "p :int8": field names must only contain lowercase letters, digits and underscores
+'p :int8': MCPLError: Invalid userdata layout "p :int8": field names must only contain lowercase letters, digits, and underscores
 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:int8': MCPLError: Invalid userdata layout "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:int8": too long field name
 'p:float64[8192]': MCPLError: Invalid userdata layout "p:float64[8192]": too large userdata (at most 65535 bytes are allowed)
 'x:float32': MCPLError: Invalid userdata layout "x:float32": reserved field name (the names of particle fields, like x, ekin, position, or wavelength, can not be used)

@@ -694,11 +694,11 @@ mcpltool -l99999999999999999999 example.mcpl: exit code 1
    | 
    | Run with -h or --help for usage information
 mcpltool ..: exit code 1
-   | MCPL ERROR: Is a directory and not a file!
+   | MCPL ERROR: ".." is a directory
 mcpltool -S ..: exit code 1
-   | MCPL ERROR: Is a directory and not a file!
+   | MCPL ERROR: ".." is a directory
 mcpltool -t x/cm ..: exit code 1
-   | MCPL ERROR: Is a directory and not a file!
+   | MCPL ERROR: ".." is a directory
 mcpltool -p x > 0 -p x < 1cm example.mcpl: exit code 1
    | ERROR: -p specified more than once
    | 
@@ -784,11 +784,11 @@ mcpltool -w x/cm : y/cm;display_by=pdgcode example.mcpl: exit code 1
    | 
    | Run with "--hist-help" for how to write histograms
 mcpltool -w x/cm -o hist example.mcpl: exit code 1
-   | ERROR: The file name hist has no extension (the extension gives the format of the plots: .pdf, .png, .svg, .txt)
+   | ERROR: The file name hist has no extension (the extension gives the format of the plots: .pdf, .png, .svg, or .txt)
    | 
    | Run with -h or --help for usage information
 mcpltool -w x/cm -o hist.jpg example.mcpl: exit code 1
-   | ERROR: Plots can not be saved as .jpg files (the extension gives the format of the plots: .pdf, .png, .svg, .txt)
+   | ERROR: Plots can not be saved as .jpg files (the extension gives the format of the plots: .pdf, .png, .svg, or .txt)
    | 
    | Run with -h or --help for usage information
 mcpltool -w x/cm -o hist.png -d example.mcpl: exit code 1

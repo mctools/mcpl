@@ -24,7 +24,7 @@
 //  sswmcpl : Code for converting between MCPL and SSW files from MCNP(X).    //
 //                                                                            //
 //  Compilation of sswmcpl.c can proceed via any compliant C-compiler using   //
-//  -std=c99 later.                                                           //
+//  -std=c99 or later.                                                        //
 //                                                                            //
 // Note that usage of MCNP(X)-related utilities might require additional      //
 // permissions and licenses from third-parties, which is not within the       //
@@ -113,8 +113,8 @@ int ssw2mcpl2(const char * sswfile, const char * mcplfile,
   uint64_t cfgfile_lbuf = 0;
   if (inputdeckfile) {
     mcpl_read_file_to_buffer( inputdeckfile,
-                              104857600,//100mb is beyond enough and within than
-                                        //32bit integer reach.
+                              104857600,//100MB is plenty, and within 32 bit
+                                        //integer range.
                               1,//must be text
                               &cfgfile_lbuf,
                               &cfgfile_buf );

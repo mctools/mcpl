@@ -59,14 +59,11 @@ def encode_stat_sum( key, value ):
 
 def is_valid_stat_sum_key( key ):
     """
-    Whether a key can be used in stat:sum comments of MCPL headers."""
+    Whether a key (a string) can be used in stat:sum comments of MCPL
+    headers."""
     if not ( ( 1<=len(key)<=64 ) and key.isascii() and key.isidentifier() ):
         return False
-    k0 = key[0].lower()
-    if hasattr(k0,'decode'):
-        return b'a' <= k0 <= b'z'
-    else:
-        return 'a' <= k0 <= 'z'
+    return 'a' <= key[0].lower() <= 'z'
 
 def _statsum_syntax_error( comment ):
     def reason():

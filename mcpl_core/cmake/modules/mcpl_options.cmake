@@ -30,7 +30,7 @@ include( mctools_utils )
 enum_option( MCPL_ENABLE_ZLIB "Whether to enable zlib support" DEFAULT FETCH FETCH_NG USEPREINSTALLED )
 bool_option( MCPL_ENABLE_CFGAPP "Whether to build and install the mcpl-config command" "ON" )
 bool_option( MCPL_ENABLE_CORE_TESTING "Enable the few CTests fully contained within the mcpl_core project." "OFF" )
-enum_option( MCPL_BUILD_STRICT "Stricter build (primarily for testing). Can optionally select specific standard." "OFF" "ON" "99" "11" "14" "17" "23" )
+enum_option( MCPL_BUILD_STRICT "Stricter build (primarily for testing). Can optionally select specific standard." "OFF" "ON" "99" "11" "17" "23" )
 
 if ( MCPL_ENABLE_ZLIB STREQUAL "DEFAULT" )
   if ( WIN32 )

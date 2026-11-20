@@ -102,7 +102,7 @@ def _parse_error( layout ):
         if not all( c == '_' or 'a' <= c <= 'z' or '0' <= c <= '9'
                     for c in name[1:] ):
             return ( 'field names must only contain lowercase letters,'
-                     ' digits and underscores' )
+                     ' digits, and underscores' )
         if name in _reserved_names:
             return ( 'reserved field name (the names of particle fields, like x,'
                      ' ekin, position, or wavelength, can not be used)' )

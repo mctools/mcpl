@@ -91,8 +91,9 @@ def _save_backend( filename, width = None, height = None ):
     if ext not in _save_formats:
         what = ( f'The file name {filename} has no extension' if not ext else
                  f'Plots can not be saved as .{ext} files' )
+        exts = [ f'.{e}' for e in _save_formats ]
         raise MCPLError(f'{what} (the extension gives the format of the plots: '
-                        + ', '.join( f'.{e}' for e in _save_formats ) + ')')
+                        + ', '.join(exts[:-1]) + f', or {exts[-1]})')
     name = _save_formats[ext]
     if name != 'unicode':
         for n, v in ( ('width',width), ('height',height) ):

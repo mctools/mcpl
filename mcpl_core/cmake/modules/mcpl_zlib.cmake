@@ -51,7 +51,7 @@ function( setup_zlib )
   endif()
 
   #Ok, must try to fetch + build! It is well that we do it here inside a
-  #function, to prevent poluting most of our code with variables dealing with
+  #function, to prevent polluting most of our code with variables dealing with
   #this.
   message("Will fetch ZLib from ${zlib_fetch_sources} and build into all relevant MCPL binaries.")
   include(FetchContent)

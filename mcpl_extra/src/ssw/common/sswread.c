@@ -665,7 +665,7 @@ const char * ssw_mcnpflavour(ssw_file_t ff) {
     return "MCNP5";
   } else {
     if( f->mcnp_type != SSW_MCNPX )
-      ssw_error("ssw_mcnpflavour: logic error.\n");
+      ssw_error("ssw_mcnpflavour: logic error.");
     return "MCNPX";
   }
 }
@@ -697,7 +697,7 @@ const ssw_particle_t * ssw_load_particle(ssw_file_t ff)
   //The record of the first particle in the file is always pre-loaded during
   //initialisation, for the others we must consume another record:
   if ( f->pos > 1 && !ssw_loadrecord(f) ) {
-    ssw_error("ssw_load error: problems loading particle record (E)\n");
+    ssw_error("ssw_load error: problems loading particle record (E)");
     //return 0;
   }
 
@@ -728,7 +728,7 @@ const ssw_particle_t * ssw_load_particle(ssw_file_t ff)
     nx /= 4;//ignore two lowest bits, maybe used to indicate cell-source-particle and energy-group mode (??)
     int64_t rawtype0 = nx;
     if ( rawtype0 < INT32_MIN || rawtype0 > INT32_MAX ) {
-      ssw_error("ssw_load_particle ERROR: MCPN6 particle type field out of range");
+      ssw_error("ssw_load_particle ERROR: MCNP6 particle type field out of range");
     } else {
       p->rawtype = (long)(rawtype0);
     }
@@ -739,7 +739,7 @@ const ssw_particle_t * ssw_load_particle(ssw_file_t ff)
     p->isurf = nx % 1000000;
     int64_t rawtype0 = nx / 1000000;
     if ( rawtype0 < INT32_MIN || rawtype0 > INT32_MAX ) {
-      ssw_error("ssw_load_particle ERROR: MCPNX particle type field out of range");
+      ssw_error("ssw_load_particle ERROR: MCNPX particle type field out of range");
     } else {
       p->rawtype = (long)(rawtype0);
     }
@@ -753,7 +753,7 @@ const ssw_particle_t * ssw_load_particle(ssw_file_t ff)
     int64_t rawtype0 = nx / 1000000;
     rawtype0 /= 100;//Guess: Get rid of some "bits" that might be used for something else
     if ( rawtype0 < LONG_MIN || rawtype0 > LONG_MAX ) {
-      ssw_error("ssw_load_particle ERROR: MCPN5 particle type field out of range");
+      ssw_error("ssw_load_particle ERROR: MCNP5 particle type field out of range");
     } else {
       p->rawtype = (long)(rawtype0);
     }

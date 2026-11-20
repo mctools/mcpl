@@ -29,7 +29,7 @@ try:
 except ImportError:
     print()
     print("ERROR: For reasons of efficiency, this MCPL python module requires numpy (www.numpy.org)")
-    print("ERROR: to be installed. You can perhaps install it using using your software manager and")
+    print("ERROR: to be installed. You can perhaps install it using your software manager and")
     print("ERROR: searching for \"numpy\" or \"python-numpy\", or it might come bundled with software")
     print("ERROR: such as scientific python or anaconda, depending on your platform. Alternatively,")
     print("ERROR: if you are using the pip package manager, you should be able to install it with")

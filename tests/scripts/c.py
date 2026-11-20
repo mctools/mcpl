@@ -86,6 +86,11 @@ filecrash = test_data_dir.joinpath('ref','reffile_crash.mcpl')
 
 badfiles = sorted(test_data_dir.joinpath('ref').glob('reffile_bad*.mcpl*'))
 
+def local_copy( f ):
+    #(read errors name the file, so the files giving them are read from here):
+    shutil.copy(f,f.name)
+    return f.name
+
 assert len(badfiles)==10
 
 def testtool(args,testnone=False):
@@ -132,7 +137,7 @@ testtool([test_data_dir.joinpath('ref','reffile_uw.mcpl.gz')])
 testtool([test_data_dir.joinpath('ref','reffile_empty.mcpl.gz')])
 testtool([test_data_dir.joinpath('ref','reffile_empty.mcpl')])
 testtool([test_data_dir.joinpath('ref','reffile_truncated.mcpl')])
-testtool([test_data_dir.joinpath('ref','reffile_truncated.mcpl.gz')])
+testtool([local_copy(test_data_dir.joinpath('ref','reffile_truncated.mcpl.gz'))])
 testtool([test_data_dir.joinpath('ref','reffile_encodings.mcpl.gz'),'-basciidata'])
 testtool([test_data_dir.joinpath('ref','reffile_encodings.mcpl.gz'),'-butf8data'])
 
@@ -179,7 +184,7 @@ loadbad('bla.txt')
 loadbad(123)
 loadbad(None)
 for bf in badfiles:
-    loadbad(bf)
+    loadbad(local_copy(bf))
 
 from numpy import asarray as np_asarray # noqa E402
 
