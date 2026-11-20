@@ -19,12 +19,9 @@
 ##                                                                            ##
 ################################################################################
 
-"""The histograms of values calculated with expressions from the particles in
-MCPL files, as plain data: the fillers, which make them from blocks of
-particles, and the classes of their results. Plots of them are made by
-_histfigures, and the public API (mcpl.histogram) wraps the results, see
-_histogram. This module does not use the plotting module (so it can be used
-where plots are never shown, like in background threads)."""
+#Histograms of expression values of particles, as plain data, and the
+#fillers making them from blocks. Does not use the plotting module (so it
+#can be used where plots are never shown, like in background threads).
 
 __all__ = []
 
@@ -50,11 +47,9 @@ from ._reader import MCPLFile
 
 
 def _is_file( s ):
-    """Whether s is an opened file (an MCPLFile, or a view of one)"""
     return hasattr(s,'particle_blocks') and hasattr(s,'_filename')
 
 def _as_files( sources ):
-    """List of (label,source) for a file or a list of files"""
     if isinstance(sources,(str,bytes,os.PathLike)) or _is_file(sources):
         sources = [ sources ]
     res = []
@@ -66,8 +61,6 @@ def _as_files( sources ):
     return res
 
 def _blocks( source, flt ):
-    """Iterate over (picked) particle blocks in a file (an MCPLFile, or the
-    name of a file, which is then closed when done)"""
     if not _is_file(source):
         with MCPLFile(source) as f:
             yield from _blocks(f,flt)
@@ -76,8 +69,6 @@ def _blocks( source, flt ):
         yield b[flt(b)] if flt is not None else b
 
 class _DisplayByValue:
-    """Values of the expression of display_by, which give the curves of the
-    particles"""
     def __init__( self, expr ):
         self._v = _as_expression(ParticleValue,expr)
         self.expression = self._v.expression
@@ -86,8 +77,6 @@ class _DisplayByValue:
     def __call__( self, block ):
         return self._v(block)
     def keys( self, values ):
-        """The distinct values (at most 1000), and the index of each value in
-        them"""
         if len(values):
             #(labels as a condition only if all values, in all blocks, are 0 or 1):
             b01 = bool(np.all((values==0)|(values==1)))
@@ -99,8 +88,6 @@ class _DisplayByValue:
         return keys, index.ravel()
 
 def _display_by_label( display_by, key, unicode = False ):
-    """Label of the curve of a value of the expression of display_by (with
-    symbols for plots if unicode is set, see _pdg_symbols)"""
     if display_by is None or key is None:
         #No display_by, or no particles (so no values of its expression):
         return None
@@ -112,10 +99,6 @@ def _display_by_label( display_by, key, unicode = False ):
     return f'{display_by.expression} = {key:g}'
 
 class _HistData:
-    """Common basis of the results of the fillers (_Hist1DData, _HistDiscreteData,
-    _Hist2DData, and _PointSet3DData): the title (the pick, for instance),
-    whether the values are sums of weights, what their plots show (see
-    _histfigures), and the text tables"""
     def __init__( self, weighted, title ):
         self.weighted = weighted
         self.title = title
@@ -129,8 +112,6 @@ class _HistData:
         return self._plot_labels.get(label,label)
 
     def _add_label( self, label, plot_label, color = None ):
-        """Note the label of a curve or bar in plots (if it differs) and its
-        colour (if any, see the colors of the subclasses)"""
         if plot_label != label:
             self._plot_labels[label] = plot_label
         if color is not None:
@@ -145,13 +126,8 @@ class _HistData:
         return lines + [ f'# values: {values}', '# ' + ' | '.join(columns) ]
 
 class _Hist1DData(_HistData):
-    """1D histogram of the values of an expression (the result of
-    _Hist1DFiller). The bin edges are in edges (in the unit, a text like "cm",
-    for expressions with units), and the contents (sums of weights, or numbers
-    of particles if unweighted) in the dictionary contents, with one entry per
-    curve (keyed by label, None for a single curve, see display_by). The sums
-    of squared weights are in sumw2, and the sums of weights below and above
-    the edges are in underflow and overflow (with the same keys)."""
+    #contents (and sumw2, underflow, and overflow) have one entry per curve,
+    #keyed by label (None for a single curve); edges are in the unit (if any).
     def __init__( self, expression, edges, *, logx, weighted, lethargy, title, unit = None ):
         super().__init__(weighted,title)
         self.expression = expression
@@ -169,14 +145,9 @@ class _Hist1DData(_HistData):
 
     @property
     def label( self ):
-        """The expression, with the unit (as in "x [cm]") and note (as in
-        "(neutrons and gammas only)" for wavelengths)"""
         return _with_unit(self.expression,self.unit,self.note)
 
     def values( self, label = None ):
-        """Values to plot: the contents (of the curve with the label, or of all
-        curves together without a label), or for lethargy plots the contents
-        divided by the bin widths in lethargy (ln(E2/E1))."""
         c = self.contents[label] if label in self.contents else (
             sum(self.contents.values()) if label is None and self.contents
             else self.contents[label] )
@@ -186,11 +157,9 @@ class _Hist1DData(_HistData):
 
     @property
     def ylabel( self ):
-        """Label of the values (e.g. "weights per bin")"""
         return f'{self._what} per {"unit lethargy" if self.lethargy else "bin"}'
 
     def to_text( self ):
-        """Text table with the histogram contents."""
         labels = list(self.contents)
         lines = self._text_header(f'histogram of: {self.label}',self.ylabel,
                                   [ 'lower edge', 'upper edge' ]
@@ -202,11 +171,6 @@ class _Hist1DData(_HistData):
         return '\n'.join(lines)
 
 class _HistDiscreteData(_HistData):
-    """Histogram of the values of an expression with whole numbers (the result
-    of _HistDiscreteFiller), plotted as bars. The contents are the sums of weights
-    (or numbers of particles if unweighted) of the bars, by their labels (the
-    values, or names like "n (2112)" for pdgcode values), and _value_sums
-    those of all values."""
     def __init__( self, expression, *, weighted, title ):
         super().__init__(weighted,title)
         self.expression = expression
@@ -217,20 +181,13 @@ class _HistDiscreteData(_HistData):
 
     @property
     def label( self ):
-        """The expression, with its note (see _Hist1DData.label)"""
         return _with_unit(self.expression,None,self.note)
 
     def to_text( self ):
-        """Text table with the contents."""
         lines = self._text_header(f'bars of: {self.label}',self._what,[ 'bar', 'value' ])
         return '\n'.join( lines + [ f'{lbl} | {v:.8g}' for lbl, v in self.contents.items() ] )
 
 class _Hist2DData(_HistData):
-    """2D histogram of the values of two expressions (the result of
-    _Hist2DFiller). The contents (with shape (len(xedges)-1, len(yedges)-1))
-    are sums of weights, or numbers of particles if unweighted. For
-    expressions with units, the edges are in the units xunit and yunit (texts
-    like "cm", else None)."""
     def __init__( self, xexpression, yexpression, xedges, yedges, *, weighted, title,
                   xunit = None, yunit = None, logx = False, logy = False ):
         super().__init__(weighted,title)
@@ -247,16 +204,13 @@ class _Hist2DData(_HistData):
 
     @property
     def xlabel( self ):
-        """The x expression, with its unit and note (see _Hist1DData.label)"""
         return _with_unit(self.xexpression,self.xunit,self.xnote)
 
     @property
     def ylabel( self ):
-        """The y expression, with its unit and note (see _Hist1DData.label)"""
         return _with_unit(self.yexpression,self.yunit,self.ynote)
 
     def to_text( self ):
-        """Text table with the histogram contents."""
         lines = self._text_header(f'2D histogram of: {self.xlabel} : {self.ylabel}',
                                   f'{self._what} per bin',
                                   [ 'x lower edge', 'x upper edge', 'y lower edge',
@@ -269,13 +223,7 @@ class _Hist2DData(_HistData):
         return '\n'.join(lines)
 
 class _PointSet3DData(_HistData):
-    """The values of three expressions for particles chosen at random (the
-    result of _PointSet3DFiller: as many as points, chosen with their weights,
-    unless unweighted, so they are distributed as the particles), in
-    groups (label -> array of shape (n,3), with the label None for one group,
-    see display_by). For expressions with units, the values are in the units
-    (texts like "cm", else None). The same particles are always chosen for the
-    same particles of a file (see _index_random)."""
+    #The same particles of a file are always sampled (see _index_random).
     def __init__( self, expressions, *, weighted, title, units, nparticles ):
         super().__init__(weighted,title)
         self.expressions, self.units = list(expressions), list(units)
@@ -286,12 +234,9 @@ class _PointSet3DData(_HistData):
 
     @property
     def labels( self ):
-        """The labels of the axes, with their units and notes (see
-        _Hist1DData.label)"""
         return [ _with_unit(e,u,n) for e, u, n in zip(self.expressions,self.units,self.notes) ]
 
     def to_text( self ):
-        """Text table with the points."""
         n = sum( len(p) for p in self.groups.values() )
         lines = self._text_header(f'3D plot of: {" : ".join(self.labels)}',
                                   f'{n} points (of {self.nparticles} particles)',
@@ -302,7 +247,6 @@ class _PointSet3DData(_HistData):
         return '\n'.join(lines)
 
 def _with_unit( expression, unit, note = None ):
-    """Axis label of an expression, with its unit and note (see _DomainNote)"""
     label = f'{expression} [{unit}]' if unit else expression
     return f'{label} {note}' if note else label
 
@@ -313,10 +257,8 @@ _fixed_colors = { 'pdgcode' : _pdg_colors }
 _reserved_colors = { 'pdgcode' : { _pdg_colors[c] for c in ( 2112, 22, 11, 2212 ) } }
 
 def _value_colors( field, keys ):
-    """Colours of the values (keys) of the field, if it has fixed colours (as
-    {key : colour index}, see _figures.StepHist): the other values get the
-    colours which are not used in the plot (cyan first, and not the reserved
-    ones), and then those of the next cycles (with dashed or dotted lines)"""
+    #Colour indices (see _figures._line_style): the values without fixed
+    #colours get the unused ones, cyan (9) first, then those of the next cycles.
     fixed = _fixed_colors.get(field)
     if fixed is None:
         return {}
@@ -330,19 +272,12 @@ def _value_colors( field, keys ):
     return res
 
 def _top_keys( sums, limit ):
-    """The keys of the dict of sums with the limit largest sums (in order), and
-    the others, which are combined into one shown as 'other' (if there are
-    more than limit keys, the shown ones are then the limit-1 largest)"""
     keys = sorted( sums, key = lambda k : ( -sums[k], str(k) ) )
     if len(keys) <= limit:
         return keys, []
     return keys[:limit-1], keys[limit-1:]
 
 class _DomainNote:
-    """Collects for which particles the values of a _PlotValue were defined
-    (for expressions defined only for some, like wavelengths), for the note in
-    the axis label, like "(neutrons and gammas only)", if any particles were
-    left out"""
     def __init__( self, value ):
         self._v, self._seen, self._left_out = value, {}, False
     def add( self, b ):
@@ -356,10 +291,8 @@ class _DomainNote:
         return self._v.domain_note(self._seen,unicode) if self._left_out else None
 
 def _bin_index( v, edges, log ):
-    """The bins of the values v, which are within the edges (as for
-    np.histogram, the last bin includes the upper edge): from the even
-    spacing of the edges (in log for logarithmic bins), corrected with the
-    edges (so the rounding of the calculation does not matter)"""
+    #From the even spacing of the edges, then corrected with the edges, so
+    #rounding does not matter (the last bin includes the upper edge):
     n = len(edges) - 1
     lo, hi = ( np.log(edges[0]), np.log(edges[-1]) ) if log else ( edges[0], edges[-1] )
     x = np.log(v) if log else v
@@ -373,12 +306,8 @@ def _bin_index( v, edges, log ):
 _nice_waste = 0.075
 
 def _nice_range( lo, hi ):
-    """The range from lo to hi (lo < hi) of values on a linear axis, extended
-    to 0 if all values have the same sign and the one closest to 0 is within
-    a quarter of the range from 0 (e.g. from 0.3 to 20.5 becomes 0 to 20.5),
-    and then outwards to multiples of the largest round step (1, 2, 2.5 or 5
-    times a power of 10) which adds at most _nice_waste of the range (so 0 to
-    20.5 becomes 0 to 21)"""
+    #E.g. 0.3 to 20.5 becomes 0 to 20.5 (extended to 0), then 0 to 21 (round
+    #steps of 1, 2, 2.5, or 5 times a power of 10, adding at most _nice_waste).
     if 0 <= lo < hi / 4:
         lo = 0.0
     elif lo / 4 < hi <= 0:
@@ -399,9 +328,6 @@ def _nice_range( lo, hi ):
     return lo, hi
 
 def _make_edges( rng, bins, logx, name = 'range', auto = False ):
-    """The bins+1 edges of bins from lo to hi of the range rng (with equal
-    widths, or in log for logx), or MCPLError if the range (option name,
-    with automatic bins if auto) is too narrow for them to differ"""
     lo, hi = rng
     if logx:
         if not lo > 0:
@@ -415,11 +341,8 @@ def _make_edges( rng, bins, logx, name = 'range', auto = False ):
     return edges
 
 def _nice_nbins( maxbins ):
-    """A number of bins which is at most maxbins and has many divisors (the
-    largest number of divisors among the numbers of the form 2^a*3^b*5^c
-    between 85% of maxbins and maxbins), so a histogram with that many bins
-    can later be merged into fewer bins in many ways. Below 10 bins, maxbins
-    itself is returned."""
+    #Numbers 2^a*3^b*5^c with many divisors, so the bins can later be merged
+    #into fewer bins in many ways:
     maxbins = int(maxbins)
     if maxbins < 10:
         return max(1,maxbins)
@@ -435,36 +358,25 @@ def _nice_nbins( maxbins ):
     return best[1] if best else maxbins
 
 def _auto_nbins( neff, nbins, ndim = 1 ):
-    """Number of bins (per axis) for showing a histogram made with nbins bins
-    of data with an effective number of entries neff: neff^(1/(ndim+1)), which
-    is the square-root rule for ndim=1, and for ndim=2 gives bins with as many
-    entries on average as there are bins per axis (as for the square-root
-    rule), clamped to [10,400], and then the closest divisor of nbins (in log
-    distance, so the bins can be merged exactly)."""
+    #nentries^(1/(ndim+1)): the square-root rule for ndim=1, and for ndim=2 as
+    #many entries per bin as bins per axis. Then the closest divisor of nbins,
+    #so the bins can be merged exactly.
     target = max( 1.0, neff ) ** ( 1.0 / ( ndim + 1 ) )
     target = max( 10, min( 400, round(target) ) )
     divs = [ d for d in _range(1,nbins+1) if nbins % d == 0 ]
     return min( divs, key = lambda d : abs(math.log(d/target)) )
 
 def _neff( sumw, sumw2 ):
-    """Effective number of entries (sum of weights squared over sum of squared
-    weights, which is the number of entries for unit weights)"""
     return sumw * sumw / sumw2 if sumw2 > 0.0 else 0.0
 
 _range = range#(the name range is shadowed by arguments below)
 
 def _selection_title( pick = None, edit = None, display_only = None ):
-    """The title of a plot of the particles picked and edited with these
-    expressions (as texts, or None), and of those shown (display_only): one
-    line each, or None"""
     return '\n'.join( f'{what}: {e}' for what, e in ( ('pick',pick), ('edit',edit),
                                                       ('display_only',display_only) )
                       if e is not None ) or None
 
 def _fill( files, o, pick = None, _maxbins = None, selection = ( None, None ) ):
-    """The histogram of the particles in the files, with the options o (see
-    _parse_hist), with the selection (the expressions of the pick and edit
-    applied to the particles of the files, for the title)"""
     files = _as_files(files)
     filler = _filler_for(o,pick = pick,labels = [ fl for fl,_ in files ],_maxbins = _maxbins)
     filler._selection = selection
@@ -480,9 +392,6 @@ def _fill( files, o, pick = None, _maxbins = None, selection = ( None, None ) ):
     return filler.result()
 
 def _filler_for( o, pick = None, labels = ( None, ), _maxbins = None ):
-    """The filler of a histogram with the options o (see _parse_hist): blocks of
-    (picked) particles of the files with the labels are given to it as in
-    _fill, and its result() is the histogram of the blocks so far."""
     bins = o['bins'] or 'auto'
     #(with several files, 1D histograms have a curve for each file, unless
     #display_by is given, instead of one for each particle type in each file,
@@ -514,13 +423,8 @@ def _filler_for( o, pick = None, labels = ( None, ), _maxbins = None ):
                          display_only = display_only)
 
 class _Filler:
-    """Common basis of the fillers, which make histograms from blocks of (picked)
-    particles of files: if needs_range, the blocks are first given to
-    add_range (to find the ranges of the values), and then, after start_fill,
-    to add. The labels are those of the files, and result() is the histogram
-    of the blocks given to add so far. With display_only (a pick, see
-    ParticleFilter, the option display_only of histogram strings), only those
-    particles of the blocks are used."""
+    #If needs_range, blocks go first to add_range (to find the ranges), and
+    #after start_fill to add. result() is the histogram of the blocks so far.
     needs_range = False
     def __init__( self, expressions, pick, unweighted, labels, display_only = None ):
         self.pick = _as_expression(ParticleFilter,pick)
@@ -547,12 +451,6 @@ class _Filler:
                                 self._only and self._only.expression)
 
     def _curves( self, sums, limit, field, name, flabel = None ):
-        """The curves (or bars) of the values with the sums (a dict by key):
-        those of the limit largest sums, and one of the others (if any), as
-        (keys, label, plot label, colour index or None), with labels from
-        name(key, unicode) (see _HistData._plot_labels), or 'other', and the
-        colours of the values of the field (if any), or with the label flabel
-        of the file before the labels (of several files, without colours)"""
         shown, rest = _top_keys(sums,limit)
         entries = [ ( [ k ], k ) for k in shown ] + ( [ ( rest, 'other' ) ] if rest else [] )
         colors = ( {} if field is None or flabel is not None
@@ -566,19 +464,12 @@ class _Filler:
         return res
 
     def _display_by_values( self, dby, b, defined ):
-        """The values of the expression of display_by (see _DisplayByValue) of
-        the particles of the block b with defined values (see _values)"""
         return np.asarray(dby(b),dtype=float)[defined]
 
     def _used( self, b ):
-        """The mask of the particles of the block which are used (see
-        display_only), or None for all"""
         return None if self._only is None else np.asarray(self._only(b),dtype=bool)
 
     def _values( self, b ):
-        """The values of the expressions, and the weights, of the particles of
-        the block which are used and for which the expressions are defined (and
-        the mask of those)"""
         used = self._used(b)
         for n in self._notes:
             n.add(b if used is None else b[used])
@@ -606,9 +497,6 @@ class _Filler:
                 lim[0], lim[1] = min(lim[0],x.min()), max(lim[1],x.max())
 
     def _found_range( self, i, log = False, nice = True ):
-        """The range of the values of expression i found by add_range (for
-        linear axes extended to round values, unless nice is False, see
-        _nice_range)"""
         lo, hi = self._lims[i]
         if not lo <= hi:
             only = ( f', or none with display_only={self._only.expression}'
@@ -620,7 +508,6 @@ class _Filler:
         return ( lo, hi ) if log or not nice else _nice_range(lo,hi)
 
     def _range_of( self, rng, i, name ):
-        """The given range (see _as_range) of expression i, in the units of MCPL"""
         rng = _as_range(rng,name)
         _check_range(rng,self._vals[i],name)
         if rng is not None and self._vals[i].dim == _dim_unknown:
@@ -629,7 +516,6 @@ class _Filler:
         return ( rng.lo, rng.hi ) if rng is not None else None
 
 class _Hist1DFiller(_Filler):
-    """Makes the histogram of histogram() (see _Filler)"""
     def __init__( self, expression, pick = None, bins = 'auto', range = None,
                   logx = False, unweighted = False, display_by = None,
                   lethargy = False, max_curves = 8, logy = False,
@@ -726,8 +612,6 @@ class _Hist1DFiller(_Filler):
         return h
 
 class _HistDiscreteFiller(_Filler):
-    """Makes the histograms of whole numbers of the histogram strings with the
-    option bar (see _Filler; no range is needed)"""
     def __init__( self, expression, pick = None, limit = 10, unweighted = False,
                   logy = None, labels = ( None, ), display_only = None ):
         super().__init__([ expression ],pick,unweighted,labels,display_only)
@@ -774,8 +658,6 @@ class _HistDiscreteFiller(_Filler):
         return h
 
 class _Hist2DFiller(_Filler):
-    """Makes the histogram of histogram2d() (see _Filler; the files are
-    combined)"""
     def __init__( self, xexpression, yexpression, pick = None, bins = 'auto',
                   xrange = None, yrange = None, unweighted = False,
                   _maxbins = None, logz = True, equal = False, display_only = None,
@@ -870,9 +752,8 @@ class _Hist2DFiller(_Filler):
         return h
 
 def _index_random( fileidx ):
-    """Random numbers in (0,1) for the particles at these positions in the file
-    (a fixed hash of the positions, splitmix64), so a particle always gets the
-    same number, whatever else is read or picked"""
+    #A fixed hash (splitmix64) of the positions in the file, so a particle
+    #always gets the same number, whatever else is read or kept:
     with np.errstate(over='ignore'):
         x = np.asarray(fileidx,dtype=np.uint64) + np.uint64(0x9E3779B97F4A7C15)
         x = ( x ^ ( x >> np.uint64(30) ) ) * np.uint64(0xBF58476D1CE4E5B9)
@@ -881,10 +762,8 @@ def _index_random( fileidx ):
     return ( ( x >> np.uint64(11) ).astype(np.float64) + 0.5 ) / 9007199254740992.0
 
 class _PointSet3DFiller(_Filler):
-    """The filler of 3D plots (see _PointSet3DData): particles chosen at random
-    with their weights (the method of Efraimidis and Spirakis: those with the
-    largest u^(1/w), with u from the positions of the particles in the file, see
-    _index_random), which needs no ranges"""
+    #Weighted sampling of Efraimidis and Spirakis: the particles with the
+    #largest u^(1/w), with u from _index_random.
     def __init__( self, expressions, pick = None, points = None, unweighted = False,
                   display_by = None, max_curves = 8, display_only = None ):
         super().__init__(list(expressions),pick,unweighted,( None, ),display_only)

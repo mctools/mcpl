@@ -19,9 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""The --stats, --window, and --terminal modes of mcpltool, separate from _cli
-so that the other modes do not load the code for statistics, histograms, and
-plots."""
+#The -S and -H modes of mcpltool, apart from _cli so that the other modes
+#do not load the code of statistics, histograms, and plots.
 
 __all__ = []
 
@@ -33,7 +32,6 @@ from ._reader import MCPLFile
 
 
 def _view( filename, skip, limit, pick, edit ):
-    """The particles of a file to use, after -s, -l, -p, and -E"""
     from ._reader import _FileView
     f = MCPLFile(filename)
     if not ( skip or limit or pick is not None or edit is not None ):
@@ -41,9 +39,6 @@ def _view( filename, skip, limit, pick, edit ):
     return _FileView(f,skip,limit,pick,edit)
 
 def _plot_backend( outfn, terminal, color = None, allow_overwrite = False ):
-    """Backend object for showing the histogram of mcpltool -w (in a window)
-    or -t (in the terminal, with the --color setting), or saving it in outfn
-    (with -o, where an existing file is only overwritten if allowed)"""
     from ._plotregistry import _save_backend, _show_backend
     if outfn:
         if not allow_overwrite and os.path.lexists(outfn):
@@ -65,9 +60,6 @@ def mcpltool_stats(filename,skip,limit,pick,edit,bad):
 
 def mcpltool_hist(filelist,hist,skip,limit,pick,edit,outfn,terminal,bad,color=None,
                   allow_overwrite=False):
-    """The histogram of mcpltool -w or -t (shown with matplotlib, or in the
-    terminal if terminal is set), printed with the print option, or else
-    plotted (in the file outfn with -o, or else shown)"""
     from ._histfill import _fill
     from ._histstring import _parse_hist
     if not filelist:

@@ -19,11 +19,6 @@
 ##                                                                            ##
 ################################################################################
 
-"""The syntax of particle expressions (see _expressions): the parser giving
-trees of ast nodes, and the writer of their (normalised) texts. The names of
-the units are given to the parser, which otherwise knows nothing about the
-meaning of the expressions."""
-
 __all__ = []
 
 import ast
@@ -51,10 +46,6 @@ def _expr_check_ops( expr ):
                             f' "{example}"), in expression "{expr}"')
 
 def _expr_parse( expr, mode = 'eval', context = None, *, units ):
-    """Parse an expression (mode 'eval') or an edit statement (mode 'exec') to
-    a tree of ast nodes, with _ExprParser, where units are the names of the
-    units (which are _Unit nodes). For a statement of an edit, context is (the
-    edit, the position of the statement in it), for messages."""
     _expr_check_ops(expr)
     try:
         return _ExprParser(expr,units).parse(mode)
@@ -66,8 +57,6 @@ def _expr_parse( expr, mode = 'eval', context = None, *, units ):
                         f' {e.what}{hint}') from None
 
 def _expr_where( expr, pos ):
-    """Where the position pos in the expression is, for messages: at the start,
-    at the end, or after the text before it (the end of it, if it is long)"""
     before = expr[:pos].rstrip()
     if not before:
         return 'at the start'
@@ -78,13 +67,9 @@ def _expr_where( expr, pos ):
     return f'after "{before}"'
 
 class _Unit(ast.expr):
-    """A unit with a power (e.g. cm^2) in a parsed expression, standing for its
-    value (as 1cm^2 would)"""
     _fields = ( 'unit', 'power' )
 
 class _ExprSyntaxError(Exception):
-    """A syntax error at the position pos of the expression, with a short
-    description (what)"""
     def __init__( self, pos, what ):
         super().__init__(what)
         self.pos, self.what = pos, what
@@ -127,16 +112,6 @@ _op_of_node[ast.Pow] = ( _op_power[0], _prec_power )
 _op_of_node.update( { cls : ( s, None ) for s, cls in ( *_op_cmp.items(), *_op_unary.items() ) } )
 
 class _ExprParser:
-    """Parser of expressions and edit statements, reading the tokens of Python
-    (see _token_regex) and giving trees of ast nodes. The precedences are, from
-    the lowest: or, and, not, comparisons (which can be chained, as in
-    0 < x < 2cm, and "in" or "not in" a list of values, as in
-    pdgcode in (neutron,gamma), which can not), |, &, + and -, *, / and //, unary
-    - and +, the multiplication by a unit directly after a number or a closing
-    parenthesis (as in 25meV or 2^(ekin/MeV)MeV), and ^ (or **, which is
-    right-associative, with unary - and + allowed in exponents). Units are values (MeV is 1MeV), and a power
-    directly after a unit applies to the unit only (as in 4cm^2 or cm^(1/2)),
-    and must be a constant."""
     def __init__( self, expr, units ):
         self._expr, self._units = expr, frozenset(units)
         #(the tokens, as (kind, text), with their positions in the expression):
@@ -166,7 +141,6 @@ class _ExprParser:
     #Tokens:
 
     def _error( self, what ):
-        """The syntax error at the next token (or at the end)"""
         pos = self._pos[self._i] if self._i < len(self._pos) else len(self._expr)
         return _ExprSyntaxError(pos,what)
 
@@ -330,8 +304,6 @@ class _ExprParser:
         return ast.Name( id = s, ctx = ast.Load() )
 
     def _parts( self, node ):
-        """The value of a vector, as in pos.x or pos.at(0) (counting from 0),
-        as a Subscript node with the index"""
         while self._accept('op','.'):
             kind, name = self._peek()
             if kind == 'name' and name in _vector_parts:
@@ -348,9 +320,6 @@ class _ExprParser:
         return node
 
     def _userdata( self ):
-        """A field of the userdata (after the name userdata), as one name
-        "userdata.NAME", or "userdata.NAME.at(INDEX)" for a value of an array
-        (counting from 0), see _ExprEvaluator.name"""
         self._take()#(the ".")
         kind, field = self._peek()
         if kind != 'name':
@@ -365,7 +334,6 @@ class _ExprParser:
         return ast.Name( id = f'userdata.{field}.at({index})', ctx = ast.Load() )
 
     def _at_index( self, what ):
-        """The index of .at(INDEX) (after "at"), of what (for errors)"""
         self._expect('op','(')
         kind, index = self._peek()
         if kind != 'number' or not index.isdigit():
@@ -375,8 +343,6 @@ class _ExprParser:
         return int(index)
 
     def _number( self, s ):
-        """Value of a number: a decimal integer, a hexadecimal one (like 0x1f), or a
-        floating point number (like 0.5, .5, 5., or 1e-3), all as in C"""
         if re.fullmatch(_number_forms,s):
             return int(s,16) if s[1:2] in 'xX' and s[:1] == '0' else ast.literal_eval(s)
         if s[:1] == '0' and s.isdigit():
@@ -420,7 +386,6 @@ class _ExprParser:
         return int(v) if float(v).is_integer() else float(v)
 
     def _constant( self, node ):
-        """Value of a constant power of a unit, like (1/2)"""
         if isinstance(node,ast.Constant):
             return node.value
         if isinstance(node,ast.UnaryOp) and isinstance(node.op,(ast.USub,ast.UAdd)):
@@ -437,16 +402,9 @@ class _ExprParser:
                         f' expression "{self._expr}"')
 
 def _expr_unparse( tree ):
-    """Expression text (with the syntax of expressions) of a parsed tree (of an
-    expression, or of the statements of an edit)"""
     return _ExprWriter().text(tree)
 
 class _ExprWriter:
-    """Writes the text of parsed expressions and edit statements (as read by
-    _ExprParser), without spaces except around and, or, and not, and with
-    parentheses only where they are needed. Multiplications by units are
-    written as implied multiplications where possible (as in 25meV)."""
-
     def text( self, node ):
         if isinstance(node,ast.Module):
             return ';'.join( self.text(st) for st in node.body )
@@ -472,7 +430,6 @@ class _ExprWriter:
         return self._sub(node,_prec_power)
 
     def _write( self, node ):
-        """(text, precedence)"""
         if isinstance(node,ast.Constant):
             return repr(node.value), _prec_atom
         if isinstance(node,ast.Name):
@@ -515,9 +472,6 @@ class _ExprWriter:
         raise MCPLError(f'Can not write expression with {type(node).__name__}')
 
     def _implied( self, node ):
-        """Text of a multiplication by a unit written as an implied
-        multiplication (as in 25meV), if it can be (after a number or a closing
-        parenthesis), else None"""
         if not ( isinstance(node.op,ast.Mult) and isinstance(node.right,_Unit) ):
             return None
         if isinstance(node.left,_Unit) or ( isinstance(node.left,ast.BinOp) and

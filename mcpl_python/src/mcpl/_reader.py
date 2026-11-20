@@ -19,8 +19,6 @@
 ##                                                                            ##
 ################################################################################
 
-"""Reading of MCPL files."""
-
 __all__ = ['MCPLFile', 'dump_file']
 
 import os
@@ -47,10 +45,6 @@ _header_too_many_msg = ( 'File header has too many comments and blobs (more'
                          ' than 1000000)' )
 
 def blobkey_problem( key ):
-    """Problem with a blob key (bytes), or None if it is valid: keys must be
-    non-empty, ASCII, no non-printable characters, whitespace, backslash, or
-    quotation marks (including backtick). This is required in format version
-    4, and when adding keys to new files."""
     if not key:
         return 'empty keys are not allowed'
     if any( c > 127 for c in key ):
@@ -369,13 +363,10 @@ class MCPLFile:
 
     @property
     def _filtered(self):
-        """Whether the particles are picked, edited, or in a range"""
         return not ( self._flt is None and self._edt is None
                      and not self._skip and self._limit is None )
 
     def _picked_blocks(self):
-        """Blocks of picked and edited particles (in the range of skip and
-        limit), merging small picks"""
         start, end = _particle_range(self.nparticles,self._skip,self._limit)
         #(the blocks before the range are not read):
         first = start // self._blocklength
@@ -424,8 +415,6 @@ class MCPLFile:
         return self._currentblock
 
     def _warn_if_nonfinite(self, block):
-        """Warn (once per file) if block (from this file) has NaN or infinite
-        values"""
         if self._warned_nonfinite:
             return
         masks = _nonfinite_masks(block,self.opt_polarisation)
@@ -437,9 +426,6 @@ class MCPLFile:
                      ' They can not be added to other MCPL files.')
 
     def _warn_nonfinite(self, local_idx = None, first = 0):
-        """Warn (once per file) if the current block (or the particle in it at
-        local_idx, or its particles from the index first) has NaN or infinite
-        values."""
         m = self._nonfinite_mask
         if m is None or ( local_idx is not None and not m[local_idx] ):
             return
@@ -993,8 +979,6 @@ class MCPLFile:
         return flt, fcts
 
 def _picked_particles(mcplfile,pick,skip=0):
-    """Iterate over picked particles in file, skipping the first skip of
-    them."""
     flt = None
     if pick is not None:
         from ._expressions import _as_filter
@@ -1009,16 +993,10 @@ def _picked_particles(mcplfile,pick,skip=0):
 
 
 def _particle_range( n, skip, limit ):
-    """The range of particles (first, end) of a file of n particles, without
-    the first skip of them and with at most limit (all if limit is None; the
-    -l option of mcpltool, where 0 means all, is given as limit or None)"""
     first = min( skip or 0, n )
     return first, n if limit is None else min( n, first + limit )
 
 def _blocks_in_range( blocks, first, end ):
-    """The parts of the blocks (of a file, in their order) with the particles
-    from first to end (see _particle_range), as new blocks, since the blocks of
-    files are reused by the next read"""
     for b in blocks:
         off = b.file_offset
         if off + len(b) <= first:
@@ -1028,11 +1006,6 @@ def _blocks_in_range( blocks, first, end ):
         yield b[max(0,first-off):min(len(b),end-off)]
 
 class _FileView:
-    """Read-only view of the particles of an MCPLFile, for the -s, -l, -p and
-    -E options of mcpltool: in a range of the file (without the first skip
-    particles, and with at most limit particles, all if limit is None or 0),
-    then picked with pick (a ParticleFilter, or None), then edited with edit
-    (a ParticleEdit, or None)."""
     def __init__(self, mcplfile, skip = 0, limit = None, pick = None,
                  edit = None):
         self._f = mcplfile

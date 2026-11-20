@@ -19,9 +19,6 @@
 ##                                                                            ##
 ################################################################################
 
-"""The core of the particle expressions (see _expressions): the names
-which can be used in them, their checks, and their evaluation"""
-
 __all__ = []
 
 import ast
@@ -100,11 +97,6 @@ _expr_functions = dict( sqrt = np.sqrt, atan2 = np.arctan2, mod = np.mod,
                         **_expr_functions_samedim )
 
 def _angle_highres( a, b ):
-    """Angles between the vectors a and b (given as tuples of components),
-    precise also for small angles (unlike acos of the dot product of the
-    normalised vectors). Based on the formula on page 47 of "How Futile are
-    Mindless Assessments of Roundoff in Floating-Point Computation?" by W.
-    Kahan (2006), like NCrystal::Vector::angle_highres."""
     a = [ np.asarray(c,dtype=np.float64) for c in a ]
     b = [ np.asarray(c,dtype=np.float64) for c in b ]
     na = np.sqrt( a[0]*a[0] + a[1]*a[1] + a[2]*a[2] )
@@ -120,8 +112,6 @@ def _angle_highres( a, b ):
 _forbidden_chars = '"\'{}[]#$`\\'
 
 def _check_chars( text, what = 'expression' ):
-    """Check that the text only has printable ASCII characters (and ASCII
-    whitespace, including newlines), and none of the forbidden characters."""
     for c in text:
         if c in _forbidden_chars:
             raise MCPLError(f'The character {c} can not be used in {what}s'
@@ -135,8 +125,6 @@ def _ascii_repr( text ):
     return text.encode('ascii','backslashreplace').decode('ascii')
 
 def _expr_normalise( expr ):
-    """Expression with all whitespace (including newlines, e.g. in long
-    expressions written over several lines) normalised to single spaces."""
     if not isinstance(expr,str):
         raise MCPLError(f'Expressions must be strings (got {type(expr).__name__})')
     _check_chars(expr)
@@ -144,8 +132,6 @@ def _expr_normalise( expr ):
 
 
 def _expr_check( node, expr, variables = () ):
-    """Check that only supported constructs are used in parsed expression
-    (variables are names of variables defined in edits)"""
     ok_nodes = ( ast.Expression, ast.BoolOp, ast.And, ast.Or, ast.UnaryOp,
                  ast.Not, ast.USub, ast.UAdd, ast.BinOp, ast.Add,
                  ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Pow,
@@ -179,11 +165,6 @@ def _expr_check( node, expr, variables = () ):
                             + ', '.join(_expr_fields) + ')')
 
 class _Expr:
-    """A parsed (and checked) expression of a value or condition: the common
-    basis of ParticleFilter, ParticleValue, and the values in ParticleEdit,
-    with the properties derived from its tree, and its evaluation. The tree
-    is given for parts of other expressions (like the values assigned in
-    edits, with their variables), and the text is then used in messages."""
     def __init__( self, text, tree = None, variables = () ):
         self.text = _expr_normalise(text)
         self.tree = _expr_parse(self.text,units = _expr_units) if tree is None else ast.Expression(body = tree)
@@ -191,18 +172,14 @@ class _Expr:
 
     @functools.cached_property
     def canonical( self ):
-        """The normalised text, generated from the tree (see _expr_canonical)"""
         return _expr_unparse(self.tree)
 
     @functools.cached_property
     def names( self ):
-        """All names used (fields, variables, constants, and functions)"""
         return frozenset( n.id for n in ast.walk(self.tree) if isinstance(n,ast.Name) )
 
     @property
     def fields( self ):
-        """The particle fields used (including fileidx, and those of the
-        vectors used, as x for pos)"""
         vectors = [ _expr_vectors[n] for n in self.names if n in _expr_vectors ]
         vectors += [ _expr_vectors[v] for n in self.names if n in _expr_functions_flight
                      for v in _expr_functions_flight[n] ]
@@ -210,44 +187,29 @@ class _Expr:
 
     @property
     def field( self ):
-        """The field if the expression is just a field (as "pdgcode"), else None"""
         body = self.tree.body
         return body.id if isinstance(body,ast.Name) and body.id in _expr_fields else None
 
     @property
     def domains( self ):
-        """Where the expression is defined, if only for some particles (as for
-        wavelengths): a list of (field, values) which must all hold (see
-        _expr_field_domains)"""
         return [ _expr_field_domains[f] for f in sorted(self.fields) if f in _expr_field_domains ]
 
     def value_label( self, value, unicode = False ):
-        """Label of a value of the expression if it is a field whose values have
-        names (as "n (2112)" for pdgcode, see _expr_value_names), else None"""
         names = _expr_value_names.get(self.field)
         return names[0](value,unicode) if names else None
 
     def domain_mask( self, block ):
-        """Mask of the particles of the block for which the expression is
-        defined"""
         mask = np.ones(len(block),dtype=bool)
         for field, values in self.domains:
             mask &= np.isin(np.broadcast_to(getattr(block,field),(len(block),)),list(values))
         return mask
 
     def evaluate( self, block, active = None ):
-        """The value (a _Q) for the particles of the block (for those of the mask
-        active, if given)"""
         ev = _ExprEvaluator(block,self.text)
         ev.active = active
         return ev.scalar(ev(self.tree),'the value of an expression')
 
 class _Q:
-    """Value with dimension (length,energy,time,temperature) in an expression.
-    Values without units (like plain numbers, or ux) have dimension None. A
-    plain 0 (zero is the same in all units) is marked with zero=True, and can
-    be used with any units. Integers are numpy arrays with the integer types of
-    C after its integer promotions (int32, uint32, int64, or uint64)."""
     __slots__ = ('d','v','zero')
     def __init__( self, v, d = None, zero = False ):
         self.v, self.d = v, ( None if d == _dim_none else d )
@@ -264,15 +226,12 @@ def _is_int( v ):
     return np.asarray(v).dtype.kind in 'iu'
 
 def _ctype( dtype ):
-    """The type of integers (or booleans) after the integer promotions of C"""
     dt = np.dtype(dtype)
     if dt.kind == 'b' or dt.itemsize < 4:
         return np.dtype(np.int32)
     return np.dtype(_int_types[(dt.itemsize,dt.kind == 'u')])
 
 def _common_ctype( *dtypes ):
-    """The type of results of integers with these types (the usual arithmetic
-    conversions of C)"""
     res = None
     for dt in dtypes:
         dt = _ctype(dt)
@@ -288,8 +247,6 @@ def _common_ctype( *dtypes ):
     return res
 
 def _int_constant( v ):
-    """Integer constants typed like in C (as int if they fit, then as int64,
-    then as uint64), or None if they are too large"""
     for t in ( np.int32, np.int64, np.uint64 ):
         info = np.iinfo(t)
         if info.min <= v <= info.max:
@@ -297,14 +254,11 @@ def _int_constant( v ):
     return None
 
 class _V:
-    """A vector in an expression: its values (_Q, two or three, with the same
-    units, except that plain zeros fit any units)"""
     __slots__ = ('c',)
     def __init__( self, c ):
         self.c = list(c)
     @property
     def d( self ):
-        """The units (of the values which are not plain zeros)"""
         return next( ( q.d for q in self.c if not q.zero ), None )
     def describe( self ):
         return f'a {len(self.c)}D vector' + ( f' of {_dimstr(self.d)}s' if self.d else '' )
@@ -319,8 +273,6 @@ def _dimstr( d ):
     return '*'.join(res)
 
 def _userdata_unit( layout, field ):
-    """The size (in the units of expressions) and dimension of the unit of the
-    field of the userdata layout, as (1.0, None) for fields without a unit"""
     from ._userdata import userdata_units
     unit = userdata_units(layout).get(field)
     factor, dim = 1.0, [ 0, 0, 0, 0 ]
@@ -338,7 +290,6 @@ def _unit_hint( d ):
     return f' (add units, e.g. 2{u})' if u else ''
 
 class _ExprEvaluator:
-    """Evaluates parsed expression on a block of particles with numpy"""
     def __init__( self, block, expr, state = None ):
         self._block = block
         self._expr = expr
@@ -383,9 +334,6 @@ class _ExprEvaluator:
                  if n.startswith('userdata.') else f'The particle field {n} has' )
         return self.finite(self._cache[n],what)
     def _userdata( self, field, index = None ):
-        """The values of the field of the userdata (with the unit of the field
-        in the layout, if any), or of the value with the index (from 0) of a
-        field with an array of values"""
         if isinstance(self._block,_EmptyBlock):
             #(all fields, when checked without a file, with unknown units, and
             #as integers, which can be used in all places):
@@ -431,8 +379,6 @@ class _ExprEvaluator:
             self._cache['wavelength'] = q
         return self._cache['wavelength']
     def finite( self, q, what ):
-        """Raise MCPLError if q has NaN or infinite values (for the active
-        particles)"""
         if isinstance(q,_V):
             for c in q.c:
                 self.finite(c,what)
@@ -448,12 +394,8 @@ class _ExprEvaluator:
                             ' so pick those before using it, e.g. "pdgcode =='
                             f' neutron and wavelength > 1.8Aa" (in expression "{self._expr}")')
     def _any_active( self, mask ):
-        """Whether the mask is true for any of the active particles (see
-        _with_active)"""
         return bool(np.any( mask if self.active is None else mask & self.active ))
     def _with_active( self, mask, node ):
-        """Evaluate node, for the particles where mask is true (and which are
-        currently active)"""
         prev = self.active
         mask = np.asarray(mask,dtype=bool)
         self.active = mask if prev is None else ( prev & mask )
@@ -462,15 +404,11 @@ class _ExprEvaluator:
         finally:
             self.active = prev
     def common( self, args, what ):
-        """Check that the values have the same dimension (where a plain 0 has
-        any, see _Q), and return their values and the dimension"""
         ref = next( ( q for q in args if not q.zero ), args[0] )
         res = [ self.same(ref,q,what) for q in args ]
         d = _dim_unknown if any( r[2] == _dim_unknown for r in res ) else ref.d
         return [ r[1] for r in res ], d
     def same( self, a, b, what ):
-        """Check that a and b have the same dimension (for +, -, comparisons,
-        etc.) and return their values and the dimension."""
         if _dim_unknown in ( a.d, b.d ):
             return a.v, b.v, _dim_unknown
         if a.d != b.d and ( a.zero or b.zero ):
@@ -612,17 +550,13 @@ class _ExprEvaluator:
         return _Q(v.astype(np.float64),q.d,zero=q.zero) if v.dtype.kind in 'iub' else q
     @staticmethod
     def muldim( da, db, sign ):
-        """Dimension of products (sign=1) and quotients (sign=-1)"""
         if _dim_unknown in ( da, db ):
             return _dim_unknown
         da, db = da or _dim_none, db or _dim_none
         return tuple( i + sign * j for i,j in zip(da,db) )
     def masked( self, bad ):
-        """The values of bad for the particles in use"""
         return bad if self.active is None else ( bad & self.active )
     def int_operands( self, values, what ):
-        """The type of the result of integers (like in C) and the values in
-        that type, which must not be negative for unsigned types"""
         values = [ np.asarray(v) for v in values ]
         rt = _common_ctype(*( v.dtype for v in values ))
         if rt.kind == 'u':
@@ -639,9 +573,6 @@ class _ExprEvaluator:
             self.error(f'{what} of integers gives values outside the range of'
                        f' the result ({desc})')
     def int_arith( self, op, a, b, what ):
-        """+, -, *, and // of integers, like in C, but with errors instead of
-        wrapping around (// only divides non-negative integers, where Python
-        and C agree)"""
         if isinstance(op,(ast.Add,ast.Sub)):
             _, _, d = self.same(a,b,'arithmetic')
         else:
@@ -690,7 +621,6 @@ class _ExprEvaluator:
         #Integer division (of non-negative integers, see int_arith):
         return np.floor_divide(x,y)
     def negate( self, q ):
-        """-q (of integers like in C, but with errors instead of wrapping around)"""
         if np.asarray(q.v).dtype.kind not in 'iub':
             return _Q(-q.v,q.d,zero=q.zero)
         #(conditions are 32-bit integers, as in C, so -(x > 0cm) is -1 or 0):
@@ -705,13 +635,10 @@ class _ExprEvaluator:
         self.int_overflow( v == np.iinfo(rt).min,rt,what)
         return -v
     def compare( self, fct, a, b ):
-        """Comparisons, of integers like in C, but where unsigned integers can
-        not be compared with negative values"""
         if np.asarray(a).dtype.kind in 'iub' and np.asarray(b).dtype.kind in 'iub':
             _, ( a, b ) = self.int_operands((a,b),'a comparison')
         return fct(a,b)
     def bitwise( self, op, a, b ):
-        """& and | of integers, like in C"""
         sym = '&' if isinstance(op,ast.BitAnd) else '|'
         for q in (a,b):
             if not _is_int(q.v):
@@ -720,8 +647,6 @@ class _ExprEvaluator:
         _, ( x, y ) = self.int_operands((a.v,b.v),f'the operation {sym}')
         return _Q(np.bitwise_and(x,y) if sym == '&' else np.bitwise_or(x,y))
     def dimpow( self, d, e, what ):
-        """The dimension d to the power e, which must give whole or half powers
-        of the units (as in sqrt(ekin))"""
         if d is None or d == _dim_unknown:
             return d
         res = []
@@ -796,22 +721,17 @@ class _ExprEvaluator:
                 res = fct(res,y)
             return _Q(res,d)
     def scalar( self, q, what ):
-        """q, if it is not a vector"""
         if isinstance(q,_V):
             self.error(f'A vector can not be {what} (here {q.describe()}; abs(v) is its'
                        ' length, and v.x or v.at(0) its first value)')
         return q
     def vector( self, values ):
-        """The vector of the values (two or three, with the same units)"""
         for q in values:
             self.scalar(q,'a value of a vector')
         for q in values[1:]:
             self.same(values[0],q,'a vector')
         return _V(values)
     def vbinop( self, op, a, b ):
-        """Arithmetic with vectors: sums and differences of vectors (of the
-        same size and units), vectors multiplied or divided by numbers, and v^2
-        (the length squared)"""
         va, vb = isinstance(a,_V), isinstance(b,_V)
         if isinstance(op,(ast.Add,ast.Sub)):
             if not ( va and vb ) or len(a.c) != len(b.c):
@@ -831,7 +751,6 @@ class _ExprEvaluator:
                    ' and v^2 gives their lengths squared (dot(v,w) and cross(v,w) give'
                    ' their dot and cross products)')
     def vcall( self, fname, args ):
-        """The functions of vectors: dot, cross, angle, and abs (the length)"""
         if fname == 'abs':
             v = args[0]
             return _Q(np.sqrt(sum( np.square(c.v) for c in v.c )),v.d)
@@ -854,9 +773,6 @@ class _ExprEvaluator:
         sub = lambda i, j : self.binop(ast.Sub(),mult(v.c[i],w.c[j]),mult(v.c[j],w.c[i]))
         return _V([ sub(1,2), sub(2,0), sub(0,1) ])
     def through_sphere( self, args ):
-        """Whether the line of flight of the particles (through their
-        positions, along their directions, in both directions) passes through
-        the sphere with the center and radius"""
         what = ( 'through_sphere(center,radius) takes the center (a 3D vector) and the'
                  ' radius of the sphere, as in through_sphere((0,0,1m),5cm)' )
         if ( len(args) != 2 or not isinstance(args[0],_V) or len(args[0].c) != 3
@@ -875,7 +791,6 @@ class _ExprEvaluator:
         d = self.vcall('cross',[to_center,self.name('dir')])
         return _Q(np.less_equal(self.vcall('dot',[d,d]).v,np.square(self.as_float(radius).v)))
     def int_call( self, fname, args, what ):
-        """mod, abs, round, floor, ceil, min, max, and clamp of integers"""
         if fname == 'mod':
             if len(args) != 2:
                 self.error('mod(a,b) takes two arguments')
@@ -921,7 +836,6 @@ class _ExprEvaluator:
         return np.asarray(q.v).astype(bool) if np.asarray(q.v).dtype != bool else q.v
 
 class _EmptyBlock:
-    """Block without particles, for checking expressions before use"""
     def __len__( self ):
         return 0
     def __getattr__( self, name ):

@@ -19,7 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""Operations on whole MCPL files."""
+#Operations on whole MCPL files.
 
 __all__ = [
     'can_merge',
@@ -51,8 +51,6 @@ def _open_raw(filename, **kw):
     return MCPLFile(filename, raw_strings = True, **kw)
 
 def _comment_positions(f):
-    """Positions in the file of the comment strings of MCPLFile f (pairs of
-    position and comment)"""
     h = f._hdr
     pos = 8 + 8 + 32 + (8 if f.opt_universalweight else 0)
     if h['userdata_layout'] is not None:
@@ -66,14 +64,11 @@ def _comment_positions(f):
     return res
 
 def _nparticles_bytes(f, n):
-    """The number of particles n encoded for the header of MCPLFile f (in the
-    byte order of the file)"""
     import struct
     return struct.pack('<Q' if f.endianness == 'L' else '>Q', n)
 
 def _statsum_entries(f):
-    """List of (comment index, key, value) for the stat:sum entries of MCPLFile f
-    (value is -1.0 when not available)"""
+    #(value -1.0 when not available)
     res = []
     for i,c in enumerate(f._hdr['comments']):
         if c.startswith(b'stat:sum:'):
@@ -84,10 +79,7 @@ def _statsum_entries(f):
     return res
 
 def _merge_incompat_reason(f1, f2):
-    """Why two files (MCPLFile objects opened with raw strings) can not be
-    merged, i.e. the first difference found in their headers, or None if they
-    can be merged (like mcpl_internal_merge_compat in mcpl.c, with the same
-    messages)."""
+    #As mcpl_internal_merge_compat in mcpl.c, with the same messages:
     #Very strict checking of everything except nparticles. Even order of blobs
     #and comments must be preserved:
     def trunc(b):
@@ -168,8 +160,7 @@ def _error_on_dups(files):
                 raise MCPLError('Merging file with itself')
 
 def _stablesum_add(s, x):
-    """Numerically stable summation (Neumaier's algorithm, like in mcpl.c). s is
-    a list [naive sum, correction]."""
+    #Neumaier summation (as in mcpl.c), with s = [naive sum, correction]:
     import math
     t = s[0] + x
     if ( ( math.isinf(t) or math.isinf(s[0]) or math.isinf(x) )
@@ -526,8 +517,6 @@ def name_helper(filename, mode):
     return res if mode.isupper() else res.replace('\\','/').rsplit('/',1)[-1]
 
 def _mpi_final_name(filename):
-    """The final output file of the MPI helpers (gzipped for names ending with
-    .mcpl.gz)"""
     return _namehelper(filename, 0, 'G' if filename.endswith('.mcpl.gz') else 'M')
 
 def create_outfile_mpi(filename, iproc, nproc, *, allow_overwrite = False, **kwargs):

@@ -19,8 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""numpy (with a helpful error message if it is missing), and a few numpy
-utilities."""
+#numpy (with a helpful error message if it is missing), and a few numpy
+#utilities.
 
 __all__ = []
 
@@ -52,9 +52,6 @@ def _fma_exact( a, b, c ):
     return float( Fraction(a) * Fraction(b) + Fraction(c) )
 
 def np_fma( a, b, c ):
-    """Fused multiply-add, a*b+c with a single rounding (like fma() in C), for
-    numpy arrays. Uses math.fma (Python 3.13+), or slower exact rational
-    arithmetic for older Python versions."""
     import math
     fct = getattr(math,'fma',_fma_exact)
     return np.frompyfunc(fct,3,1)(a,b,c).astype(float)

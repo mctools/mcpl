@@ -19,9 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""Conversion of particles to scipp data arrays (see MCPLFile.to_scipp and
-MCPLParticleBlock.to_scipp). Only imported when used, and scipp is only
-imported by the functions here."""
+#Conversion of particles to scipp data arrays (only imported when used).
 
 __all__ = []
 
@@ -46,9 +44,7 @@ def _import_scipp():
     return scipp
 
 def _int_coord_values( a, name ):
-    """Values for a scipp coordinate of an integer field (scipp has no unsigned
-    types, so unsigned values are converted to signed ones, which must be
-    large enough)."""
+    #scipp has no unsigned integer types.
     a = np.asarray(a)
     if a.dtype.kind == 'u':
         if a.dtype.itemsize >= 8:
@@ -62,13 +58,9 @@ def _int_coord_values( a, name ):
     return a
 
 def _scipp_unit( sc, unit ):
-    """The scipp unit of a unit of a userdata field (e.g. "cm^2.MeV"), or None"""
     return None if unit is None else sc.Unit(unit.replace('.','*').replace('^','**'))
 
 def _unit_of_dim( sc, d ):
-    """scipp unit of a quantity with dimension d (powers of length, energy,
-    time and temperature, in which the values are in the units of MCPL: cm,
-    MeV and ms, and in K)."""
     u = sc.Unit('dimensionless')
     if d is not None:
         for name, e in zip(('cm','MeV','ms','K'),d):
@@ -77,10 +69,8 @@ def _unit_of_dim( sc, d ):
     return u
 
 class _Columns:
-    """The columns of a data array, collected block by block. Extra
-    coordinates are given as a dictionary of names and functions returning
-    the values for a block and their dimension (see
-    _expressions._quantity_functions)."""
+    #coord_functions: {name: function giving the values of a block and their
+    #dimension}, as from _expressions._quantity_functions.
 
     def __init__( self, coord_functions, vectors, variances, dim ):
         self._exprs = dict(coord_functions or {})
@@ -182,8 +172,6 @@ class _Columns:
 
 def file_scipp_blocks( mcplfile, flt = None, coord_functions = None,
                        vectors = False, variances = True, dim = 'particle' ):
-    """See MCPLFile.scipp_blocks (flt is a ParticleFilter or None, and
-    coord_functions are as for _Columns)."""
     sc = _import_scipp()#(here, so a missing scipp is reported immediately)
     def blocks():
         for b in mcplfile.particle_blocks:
@@ -199,8 +187,6 @@ def file_scipp_blocks( mcplfile, flt = None, coord_functions = None,
 def file_to_scipp( mcplfile, skip = 0, limit = None, flt = None,
                    coord_functions = None, vectors = False, variances = True,
                    dim = 'particle' ):
-    """See MCPLFile.to_scipp (flt is a ParticleFilter or None, and
-    coord_functions are as for _Columns)."""
     sc = _import_scipp()
     skip = int(skip)
     if skip < 0:

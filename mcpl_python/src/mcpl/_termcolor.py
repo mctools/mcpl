@@ -19,10 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""Colours in terminals: whether to use them (from the --color setting, the
-NO_COLOR, FORCE_COLOR, TERM, and COLORTERM environment variables, and whether
-the output is a terminal), and the escape sequences for 8, 256 or 2^24
-colours."""
+#Colours in terminals: whether to use them, and the escape sequences.
 
 __all__ = []
 
@@ -40,10 +37,6 @@ def _check_setting( when ):
     return when
 
 def _ncolors( when = 'auto', stream = None ):
-    """Number of colours to use for output to the stream (default
-    sys.stdout): 0 (no colours), 8, 256 or 16777216. With when='auto', colours
-    are used for terminals, unless NO_COLOR is set (to a non-empty value) or
-    TERM is "dumb", and always if FORCE_COLOR is set (like in CPython)."""
     _check_setting(when)
     if when == 'never':
         return 0
@@ -95,7 +88,6 @@ def _curve_rgb( i ):
     return _tab10[ i % len(_tab10) ]
 
 def _map_rgb( f ):
-    """Colour of the value f (from 0 to 1) in a 2D map"""
     f = min( 1.0, max( 0.0, float(f) ) ) * ( len(_viridis) - 1 )
     i = min( int(f), len(_viridis) - 2 )
     t = f - i
@@ -116,8 +108,6 @@ def _code256( rgb ):
     return 16 + 36 * idx[0] + 6 * idx[1] + idx[2]
 
 def _sgr( rgb, ncolors, background = False ):
-    """Parameters of the escape sequence setting the foreground (or
-    background) colour"""
     if ncolors >= 16777216:
         return f'{48 if background else 38};2;{rgb[0]};{rgb[1]};{rgb[2]}'
     if ncolors >= 256:
@@ -129,7 +119,6 @@ def _sgr( rgb, ncolors, background = False ):
     return str( ( 40 if background else 30 ) + k )
 
 def _paint( text, ncolors, fg = None, bg = None ):
-    """Text with foreground and background colours (given as (r,g,b), or None)"""
     if not ncolors or ( fg is None and bg is None ) or not text:
         return text
     codes = [ _sgr(c,ncolors,b) for c, b in ( (fg,False), (bg,True) ) if c is not None ]

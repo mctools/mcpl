@@ -20,7 +20,7 @@
 ################################################################################
 
 
-"""Messages and warnings to the user, printed or sent to the logger "mcpl"."""
+#Messages and warnings to the user, printed or sent to the logger "mcpl".
 
 __all__ = ['use_logging']
 
@@ -49,8 +49,6 @@ def use_logging( enable = True ):
         _logger = None
 
 class _ForcePrinting:
-    """Context manager for printing messages, even if use_logging() was
-    called."""
     def __enter__(self):
         global _logger
         self._orig, _logger = _logger, None

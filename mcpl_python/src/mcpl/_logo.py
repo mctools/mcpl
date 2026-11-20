@@ -19,12 +19,10 @@
 ##                                                                            ##
 ################################################################################
 
-"""The MCPL logo, with the name and tagline, for plots.
-
-The image is this file, reduced to 256 colours (with Pillow:
-Image.quantize(colors=256), saved with optimize=True) and encoded with base64:
-
-https://github.com/mctools/mcpl-logo/blob/main/png/logo/mcpl-logo-256h.png"""
+#The MCPL logo and window icons from github.com/mctools/mcpl-logo:
+#png/logo/mcpl-logo-256h.png reduced to 256 colours (Pillow
+#quantize(colors=256), saved with optimize=True), and
+#png/icon/mcpl-icon-32.png and mcpl-icon-256.png unchanged.
 
 __all__ = []
 
@@ -33,7 +31,6 @@ import functools
 
 @functools.cache
 def logo_png():
-    """The logo as PNG data (decoded once)"""
     import base64
     return base64.b64decode(_logo_base64)
 

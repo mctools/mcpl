@@ -19,7 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""Particles and blocks of particles read from MCPL files."""
+#Particles and blocks of particles read from MCPL files.
 
 __all__ = ['MCPLParticle', 'MCPLParticleBlock']
 
@@ -409,9 +409,6 @@ class MCPLParticleBlock:
         return self._ekin
 
     def _double( self, field ):
-        """Values of a field of the packed data as native double precision
-        numbers (like in the C API, also for files storing single precision
-        numbers), cached for the block"""
         v = self._f64.get(field)
         if v is None:
             v = self._f64[field] = np.asarray(self._data[field],dtype=np.float64)
@@ -506,7 +503,6 @@ for _f in _block_fields:
 del _f
 
 def _concat_blocks(blocks):
-    """Merge blocks (without edits) of particles from the same file"""
     if len(blocks) == 1:
         return blocks[0]
     res = MCPLParticleBlock(*blocks[0]._ctor_args)
@@ -515,8 +511,6 @@ def _concat_blocks(blocks):
     return res
 
 class _UserdataView:
-    """A block of particles with other userdata (e.g. for picks and edits of
-    particles added to MCPLOutFile with new userdata)."""
     def __init__(self, block, userdata, udlayout):
         self._block = block
         self.userdata = userdata
@@ -527,9 +521,6 @@ class _UserdataView:
         return getattr(self._block,name)
 
 class _ArrayBlock:
-    """Block-like object with particle fields given as arrays (for selecting
-    and editing particles added to MCPLOutFile as arrays), with the userdata
-    (structured array) and userdata layout of the file, if any."""
     def __init__(self, cols, n, defaults, userdata = None, udlayout = None):
         self._n = n
         self.userdata = userdata
@@ -551,8 +542,6 @@ class _ArrayBlock:
 
 def record_dtype( singleprec, polarisation, universalweight, universalpdgcode,
                   userflags, userdata = None ):
-    """The numpy dtype of the particle records of files with these options (in
-    native byte order), with userdata the dtype of the userdata (or None)"""
     fp = 'f4' if singleprec else 'f8'
     fields = []
     if polarisation:
@@ -571,18 +560,13 @@ def record_dtype( singleprec, polarisation, universalweight, universalpdgcode,
     return np.dtype(fields)
 
 def _surely_finite( b ):
-    """Quick check that the raw data of a block read from a file has no NaN or
-    infinite values (False means that it might have some, which must then be
-    checked with _nonfinite_masks, which is much slower). This never triggers
-    floating point exceptions (unlike e.g. summing the values)."""
+    #Fast, and never triggers floating point exceptions; False means there
+    #might be NaN or inf values (check them with the slower _nonfinite_masks).
     d = b._data
     return all( np.isfinite(d[n]).all() for n in d.dtype.names
                 if d.dtype[n].kind == 'f' )
 
 def _nonfinite_masks( b, check_polarisation = True, check_weight = True ):
-    """Masks of the particles in block b with NaN or infinite values, for each
-    field (named as in error messages, in the order checked by the C library),
-    for the fields which have any."""
     res = {}
     def add( name, *arrays ):
         mask = np.zeros(len(b),dtype=bool)

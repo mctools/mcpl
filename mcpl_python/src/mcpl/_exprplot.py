@@ -19,7 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""Values of expressions for plots and coordinates, and their units"""
+#Values of expressions for plots, and their units.
 
 __all__ = []
 
@@ -31,10 +31,6 @@ from ._numpy import np
 
 
 class _PlotValue:
-    """Values of an expression for plots, which can have units (the axes of the
-    plots show the units, see _plot_unit): the values are in the units of
-    MCPL (cm, MeV, ms, and K, also for wavelengths), with the dimension dim (None
-    for values without units)."""
     def __init__( self, expression ):
         if isinstance(expression,(ParticleValue,_PlotValue)):
             expression = expression.expression
@@ -46,8 +42,6 @@ class _PlotValue:
         self.dim = q.d
         self.wavelength = 'wavelength' in self._e.fields
     def __call__( self, block ):
-        """The values for the particles of the block (NaN where the expression
-        is not defined, see _Expr.domains)"""
         if not self._e.domains:
             q = self._e.evaluate(block)
         else:
@@ -62,8 +56,6 @@ class _PlotValue:
         return v
 
     def domain_values( self, block ):
-        """The values of the fields deciding where the expression is defined,
-        for the particles of the block where it is (as {field : set})"""
         if not self._e.domains:
             return {}
         mask = self._e.domain_mask(block)
@@ -71,15 +63,10 @@ class _PlotValue:
                  for field, _ in self._e.domains }
 
     def domain_note( self, seen, unicode = False ):
-        """Note for labels on the particles for which the values are defined,
-        like "(n/gamma only)", given the values of domain_values seen (or None if
-        defined for all particles, see _expr_value_names for unicode)"""
         return _domain_note([ ( field, [ v for v in values if v in seen.get(field,()) ] )
                               for field, values in self._e.domains ],unicode)
 
 def _domain_note( domains, unicode = False ):
-    """Note for labels on the values of fields for which values are defined
-    (a list of (field, values)), like "(n/gamma only)", or None"""
     names = [ _expr_value_names[field][1](v,unicode) for field, values in domains
               for v in values ]
     return f'({"/".join(names)} only)' if names else None
@@ -94,14 +81,6 @@ _plot_units_mcpl = ( 'cm', 'MeV', 'ms', 'K' )
 _plot_wl_range = ( 0.5e-3, 5e3 )
 
 def _plot_unit( dim, lo, hi, log = False, wavelength = False ):
-    """The unit for showing values with the dimension dim from lo to hi (in the
-    units of MCPL), as (text, scale), where scale is the size of the unit in the
-    units of MCPL (values are divided by it), or (None, 1.0) for values without
-    units.
-    For a single base dimension (with a power, as for x^2 or sqrt(ekin)):
-    wavelengths from 0.5e-3 to 5e3 Aa are in Aa, logarithmic axes are in m, eV,
-    s, or K, and linear axes in the largest unit in which the largest absolute
-    value is at least 1. Other dimensions are in the units of MCPL."""
     if dim is None or dim == _dim_unknown:#(the latter if no particles were read)
         return None, 1.0
     powers = [ ( i, e ) for i, e in enumerate(dim) if e ]
@@ -128,8 +107,6 @@ def _plot_unit( dim, lo, hi, log = False, wavelength = False ):
     return text(units), _expr_units[unit][0] ** e
 
 def _range_value( text ):
-    """The value (in the units of MCPL) and dimension of a constant in the range
-    of a histogram, like 10cm or -2.5"""
     e = _Expr(text)
     if e.fields:
         raise MCPLError(f'Ranges of histograms must be constants (not "{text}")')

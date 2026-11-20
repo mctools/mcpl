@@ -19,8 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""The dimensions and units of the quantities in particle expressions (see
-_expressions)."""
+#The dimensions and units of the quantities in particle expressions, and
+#their exact sizes.
 
 __all__ = []
 

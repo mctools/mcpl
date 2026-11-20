@@ -19,9 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""Histogram strings, as in mcpltool -w and -t: an expression (or two separated
-by ":" for 2D histograms, or three for 3D plots), followed by options
-NAME=VALUE separated by ";", like "ekin/MeV;logx;bins=50"."""
+#Histogram strings, as in mcpltool -H, like "ekin/MeV;logx;bins=50". The
+#option display_edit is last, and its value is all of the rest.
 
 __all__ = []
 
@@ -47,7 +46,6 @@ _hist_implied = { 'logx' : '1', 'logy' : '1', 'logz' : '1', 'lethargy' : '1', 'u
 _bool_words = ( 'true', 'false', 'on', 'off', 'yes', 'no' )
 
 def _hist_bool( name, value, text, auto = False ):
-    """The value of a boolean option (1 or 0, or auto if allowed)"""
     if value in ( '1', '0' ):
         return value == '1'
     if auto and value == 'auto':
@@ -60,8 +58,6 @@ def _hist_bool( name, value, text, auto = False ):
                     f' in "{text}"')
 
 def _hist_count( name, value, text ):
-    """The value of an option giving a number of curves or bars: a number of at
-    least 2, or auto (None), or 0 for bar=0 (False)"""
     if value == 'auto':
         return None
     if name == 'bar' and value == '0':
@@ -73,20 +69,12 @@ def _hist_count( name, value, text ):
                     f' (not "{value}"), in "{text}"')
 
 def _hist_defaults( exprs ):
-    """The options of a histogram of the expressions (one, two for 2D
-    histograms, or three for 3D plots) when none are given"""
     return { 'exprs' : list(exprs), 'bins' : None, 'range' : None, 'xrange' : None,
              'yrange' : None, 'logx' : False, 'logy' : None, 'logz' : None, 'lethargy' : False,
              'display_by' : None, 'unweighted' : False, 'print' : False,
              'bar' : False, 'points' : None, 'equal' : False, 'display_only' : None }
 
 def _parse_hist( text ):
-    """Parse a histogram string: an expression (or two separated by ":" for 2D
-    histograms, or three for 3D plots of particles chosen at random), followed
-    by options NAME=VALUE separated by ";", like
-    "ekin/MeV;logx;bins=50" or "x/cm : y/cm;xrange=-10:10". Returns a
-    dict with the expressions (a list of one, two, or three), and the options (with
-    defaults for those not given)."""
     from ._exprcore import _check_chars
     _check_chars(text,'histogram')
     exprs = _hist_exprs(text)
@@ -137,8 +125,6 @@ def _parse_hist( text ):
     return res
 
 def _check_range_option( name, nexprs, text ):
-    """Check that the option range, xrange, or yrange can be used for a
-    histogram of nexprs expressions"""
     if nexprs == 3:
         raise MCPLError(f'Histogram option "{name}" can not be used for 3D plots,'
                         f' in "{text}"')
@@ -149,8 +135,6 @@ def _check_range_option( name, nexprs, text ):
                         f' (use {use}), in "{text}"')
 
 def _bins_arg( bins, nexprs ):
-    """The argument bins of a histogram of nexprs expressions (None for auto)
-    as the option bins (see _parse_hist), checked"""
     if bins is None:
         return None
     nb = list(bins) if isinstance(bins,( tuple, list )) else [ bins ]
@@ -166,10 +150,6 @@ def _bins_arg( bins, nexprs ):
 _single = ( 'single', '1' )
 
 def _display_by( o ):
-    """The expression whose values get a curve each, of a histogram with the
-    options o (see _parse_hist): that of display_by, or by default pdgcode
-    (a curve of each particle type) if the histogram can have several curves
-    (not 2D histograms or bar charts), or None for one curve"""
     value = o['display_by']
     if value in _single:
         return None
@@ -179,9 +159,6 @@ def _display_by( o ):
 
 
 def _display_only_condition( value, text = None ):
-    """The condition of the option display_only (a single condition, as in
-    picks, without variables, since the options are separated by ";", or the
-    name of a particle type, like neutron for pdgcode == neutron), checked"""
     from ._expressions import ParticleFilter
     from ._particles import _particle_names
     cond = f'pdgcode == {value}' if value in _particle_names else value
@@ -195,13 +172,9 @@ def _display_only_condition( value, text = None ):
     return cond
 
 def _auto_logx( lo, hi ):
-    """Whether values from lo to hi get a logarithmic axis with logx='auto':
-    if they are positive and span more than two decades"""
     return bool( lo > 0 and hi > 100 * lo )
 
 def _check_hist_options( o, text ):
-    """Check that the options o (see _parse_hist) of the histogram text can be
-    used together"""
     if len(o['exprs']) == 2:
         for name in ('lethargy','display_by','bar'):
             if o[name] and o[name] not in _single:
@@ -232,15 +205,11 @@ def _check_hist_options( o, text ):
                         f' for 2D histograms, in "{text}"')
 
 class _Range:
-    """Range of an axis of a histogram: lo and hi in the units of MCPL, with
-    the dimension dim (None for values without units)"""
+    #lo and hi in the units of MCPL; dim None for values without units.
     def __init__( self, lo, hi, dim ):
         self.lo, self.hi, self.dim = lo, hi, dim
 
 def _as_range( rng, name = 'range', text = None ):
-    """The _Range of a range given as text LOW:HIGH (with units for
-    expressions with units, as in 0cm:10cm) or as a tuple (low,high) of numbers
-    or texts (or None)"""
     if rng is None or isinstance(rng,_Range):
         return rng
     where = f', in "{text}"' if text else ''
@@ -262,7 +231,6 @@ def _as_range( rng, name = 'range', text = None ):
     return _Range(lo,hi,dlo)
 
 def _check_range( rng, vals, name ):
-    """Check that the range has the units of the expression"""
     if rng is None or rng.dim == vals.dim or vals.dim == _dim_unknown:
         return
     if rng.dim is None:
@@ -278,9 +246,6 @@ def _check_range( rng, vals, name ):
 
 
 def _hist_parts( text ):
-    """The expressions of a histogram string, and its options as a list of
-    (name, value text), as written (value None for an option without a
-    value)"""
     parts = [ e.strip() for e in text.split(';') ]
     opts = []
     for opt in parts[1:]:
@@ -290,15 +255,11 @@ def _hist_parts( text ):
     return parts[0], opts
 
 def _hist_exprs( text ):
-    """The expressions of a histogram string (one, two, or three, as written)"""
     return [ e.strip() for e in _hist_parts(text)[0].split(':') ]
 
 
 
 def _hist_with_args( expression, given ):
-    """The options (as from _parse_hist) of a histogram of the expression,
-    which can be a histogram string with options, and the options given as
-    arguments (those which are not None or False)"""
     o = _parse_hist(expression) if isinstance(expression,str) else _hist_defaults([ expression ])
     for name, v in given.items():
         if v is None or v is False:

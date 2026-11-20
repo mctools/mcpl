@@ -19,7 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""Physics data and conversions, like descriptions of PDG codes and wavelengths."""
+#Names and labels of PDG codes, and wavelength conversions.
 
 __all__ = []
 
@@ -30,8 +30,6 @@ from .constants import hc_eV_Aa, neutron_mass_energy
 
 _db_elem = None
 def _pdg_database(pdgcode):
-    """Name of a particle type, from the table of particle types with names (see
-    _particles), or for ions (PDG codes 10LZZZAAAI), like "C12" (or None)"""
     global _db_elem
     r = _pdg_names.get(pdgcode)
     if r is not None:
@@ -72,29 +70,19 @@ def _pdg_database(pdgcode):
 
 
 def _pdg_name( pdgcode, unicode = False ):
-    """Name of a particle type, like "n" (with the symbol for plots, like "\u03b3", if
-    unicode is set), or None if unknown"""
     name = _pdg_database(int(pdgcode))
     return _pdg_symbols.get(name,name) if unicode else name
 
 def _pdg_label( pdgcode, unicode = False ):
-    """Label of a particle type, like "n (2112)" (or "2112" if unknown, see
-    _pdg_name for unicode)"""
     name = _pdg_name(pdgcode,unicode)
     return f'{name} ({int(pdgcode)})' if name else str(int(pdgcode))
 
 def _ascii_symbols( text ):
-    """The text with the symbols of particles for plots (see _pdg_symbols)
-    replaced by their names, for plots in ASCII"""
     for name, sym in sorted( _pdg_symbols.items(), key = lambda kv : -len(kv[1]) ):
         text = text.replace(sym,name)
     return text
 
 def wavelength_from_ekin(ekin, pdgcode = 2112):
-    """Convert kinetic energy [MeV] to (de Broglie) wavelength [Aa] for
-    neutrons (pdgcode 2112) and gammas (pdgcode 22), using the CODATA 2022
-    constants in mcpl.constants (and relativistic kinematics for neutrons).
-    Returns NaN for other particles. Works with numbers or numpy arrays."""
     e = np.asarray(ekin,dtype=float)
     pdg = np.asarray(pdgcode)
     with np.errstate(divide='ignore',invalid='ignore'):
@@ -105,10 +93,6 @@ def wavelength_from_ekin(ekin, pdgcode = 2112):
     return res if res.ndim else float(res)
 
 def ekin_from_wavelength(wavelength, pdgcode = 2112):
-    """Convert (de Broglie) wavelength [Aa] to kinetic energy [MeV] for
-    neutrons (pdgcode 2112) and gammas (pdgcode 22), using the CODATA 2022
-    constants in mcpl.constants (and relativistic kinematics for neutrons).
-    Returns NaN for other particles. Works with numbers or numpy arrays."""
     wl = np.asarray(wavelength,dtype=float)
     pdg = np.asarray(pdgcode)
     mc2 = neutron_mass_energy
@@ -121,9 +105,6 @@ def ekin_from_wavelength(wavelength, pdgcode = 2112):
     return res if res.ndim else float(res)
 
 def wavelength_checked(ekin, pdgcode):
-    """Like wavelength_from_ekin, but raising MCPLError instead of returning NaN
-    or infinite values (for particles which are not neutrons or gammas, or which
-    have zero kinetic energy)."""
     pdg = np.asarray(pdgcode)
     notng = ~np.isin(pdg,_wavelength_pdgcodes)
     if np.any(notng):

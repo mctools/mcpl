@@ -19,7 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""Rotation matrices of the rotations of edits (see _expressions)"""
+#Rotation matrices of the rotations in edit expressions.
 
 __all__ = []
 
@@ -29,9 +29,6 @@ from ._numpy import np
 _rotate_frame_tolerance = 1e-6
 
 def _exact_cos_sin( angle ):
-    """The cos and sin of the angles (in radians), exact (0 and +-1) for
-    multiples of 90 degrees (whose cos and sin in radians are not exactly 0
-    and +-1)"""
     q = np.asarray(angle,dtype=float) / ( 0.5 * np.pi )
     k = np.round(q)
     quarter = np.abs( q - k ) <= 8 * np.finfo(float).eps * np.maximum( 1.0, np.abs(k) )
@@ -41,12 +38,9 @@ def _exact_cos_sin( angle ):
     return c, s
 
 def _rotation_matrix( fname, args ):
-    """The rotation matrices (shape (n,3,3), or (1,3,3) for constants) of
-    rotate_around(ax,ay,az,angle) or of rotate_frame(v,vout,u,uout) (12
-    numbers), from the values of the arguments (arrays or numbers), or a text
-    saying what is wrong with them. Matrix elements within 1e-15 of 0 or +-1
-    are exactly 0 or +-1, so rotations around the axes by multiples of 90
-    degrees are exact."""
+    #Matrices of shape (n,3,3), or (1,3,3) for constants, or a text saying
+    #what is wrong. Elements within 1e-15 of 0 or +-1 are set to exactly that,
+    #so rotations by multiples of 90 degrees are exact.
     a = [ np.atleast_1d(np.asarray(x,dtype=float)) for x in args ]
     n = np.broadcast_shapes(*( x.shape for x in a ))[0]
     vec = lambda i : np.stack([ np.broadcast_to(x,(n,)) for x in a[i:i+3] ],axis=-1)

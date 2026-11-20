@@ -20,8 +20,8 @@
 ################################################################################
 
 
-"""The histograms of the public API (mcpl.histogram): read-only views of the
-histograms of _histfill, which can be plotted."""
+#The histograms of the public API (mcpl.histogram): read-only views of
+#those of _histfill, which can be plotted.
 
 #(the classes of the results are made by histogram, not directly):
 __all__ = [ 'Hist1D', 'Hist2D', 'HistDiscrete', 'PointSet3D', 'histogram' ]
@@ -38,7 +38,6 @@ from ._numpy import np
 
 
 def _readonly( a ):
-    """Read-only array with the values of a"""
     v = np.array(a,dtype=float)
     v.flags.writeable = False
     return v
