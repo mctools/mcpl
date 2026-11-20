@@ -92,6 +92,20 @@ def main():
     #The same with the C library:
     print('C library: same dump:', clib.dump(name) == rv.stdout.replace(b'\r\n',b'\n'))
 
+    #Without polarisation, with the long and short forms of the option:
+    sizes = []
+    for opt in ('--nopol','-n'):
+        out = f'nopol{opt.strip("-")}.dmp'
+        rv = subprocess.run( [ mcpl2phits_cmd, opt, f, out ],
+                             capture_output = True, check = False )
+        if rv.stderr or rv.returncode:
+            sys.stdout.buffer.write(rv.stdout+rv.stderr)
+            raise SystemExit(1)
+        sizes.append( pathlib.Path(out).stat().st_size )
+    withpol = pathlib.Path(f'f{oslash}{oslash}/hell{oslash}.dmp').stat().st_size
+    print( 'Without polarisation (--nopol and -n): same and smaller file:',
+           sizes[0] == sizes[1] and sizes[0] < withpol )
+
     print("All ok",flush=True)
 
 if __name__ == '__main__':

@@ -136,16 +136,16 @@ class MCPLOutFile:
         filename if it does not already end with it, and files with names
         ending with ".mcpl.gz" are written without ".gz" and gzipped when
         closed (other names ending with ".gz" are not allowed). It is an error
-        if the file (or one of these two files) already exists, unless
-        allow_overwrite is True. The other keyword arguments correspond to calling the methods
+        if the file already exists (for names ending with ".mcpl.gz", also if
+        the uncompressed file exists), unless allow_overwrite is True. The
+        other keyword arguments correspond to calling the methods
         hdr_set_srcname, hdr_add_comment (for each comment), hdr_add_data (for
         each key,value in blobs), hdr_add_stat_sum (for each key,value in
-        stat_sum), enable_userflags, enable_polarisation, enable_doubleprec
-        (if opt_singleprec is False), enable_universal_pdgcode,
-        enable_universal_weight and enable_userdata (with the given
-        userdata_layout). The blocklength parameter controls how many
-        particles added with add_particle(..) are buffered before being
-        written.
+        stat_sum), enable_userflags, enable_polarisation, enable_doubleprec (if
+        opt_singleprec is False), enable_universal_pdgcode,
+        enable_universal_weight, and enable_userdata (with the given
+        userdata_layout). The blocklength parameter controls how many particles
+        added with add_particle(..) are buffered before being written.
 
         If pick (an expression or a ParticleFilter) is given, only the
         picked particles are written, and if edit (an expression or a
@@ -259,7 +259,7 @@ class MCPLOutFile:
     @property
     def sourcename(self):
         """Name of the generating application (None if not set). Like the other
-        header properties, it is decoded like by MCPLFile."""
+        header properties, it is decoded as by MCPLFile."""
         return None if self._srcname is None else _decode(self._srcname)
 
     @property
@@ -402,7 +402,7 @@ class MCPLOutFile:
             raise MCPLError(f'{fctname} called too late.')
 
     def hdr_set_srcname(self, srcname):
-        """Name of the generating application"""
+        """Set the name of the generating application"""
         self._check_hdr_notwritten('hdr_set_srcname')
         self._srcname = self._to_bytes(srcname,'Source name')
 
@@ -632,7 +632,7 @@ class MCPLOutFile:
 
     def hdr_scale_stat_sums(self, scale):
         """Scale all stat:sum values with a given factor which must be a finite
-        number >0.0 or -1 (see the C API for details)."""
+        number >0.0 or -1 (see the guidelines for stat:sum entries)."""
         import math
         scale = float(scale)
         if math.isnan(scale):
@@ -665,16 +665,16 @@ class MCPLOutFile:
                      ' to indicate that a precise result is not available.')
 
     def transfer_metadata(self, source, *, editable = False):
-        """Transfer all settings, blobs, and comments from an MCPLFile object (or
-        the file with the given name). Note that if splitting files rather
+        """Transfer all settings, blobs, and comments from an MCPLFile object
+        (or the file with the given name). Note that if splitting files rather
         than filtering them, hdr_scale_stat_sums should be called afterwards
-        (see the C API for details). With editable=True, the settings copied
-        may then be changed before the first particle is added: with the
-        enable_ methods, e.g. enable_doubleprec(False) for single precision
-        or enable_universal_weight(None), and hdr_add_data may replace blobs.
-        The comments, blobs, and stat:sum entries can also be changed without
-        editable=True (see hdr_set_comments, hdr_remove_data, and
-        hdr_remove_stat_sum)."""
+        (see the guidelines for stat:sum entries). With editable=True, the
+        settings copied may then be changed before the first particle is added:
+        with the enable_ methods, e.g. enable_doubleprec(False) for single
+        precision or enable_universal_weight(None), and hdr_add_data may
+        replace blobs. The comments, blobs, and stat:sum entries can also be
+        changed without editable=True (see hdr_set_comments, hdr_remove_data,
+        and hdr_remove_stat_sum)."""
         if not isinstance(source,MCPLFile):
             with MCPLFile(source) as f:
                 return self.transfer_metadata(f,editable=editable)
@@ -804,10 +804,10 @@ class MCPLOutFile:
         array with shape (N,3)) or x, y, z; direction or ux, uy, uz;
         polarisation or polx, poly, polz; ekin, time, weight, pdgcode,
         userflags. Values can be numpy arrays of length N or scalars (which
-        apply to all particles), and missing fields default to 0. Fields which
-        the file does not store must be 0 (userflags and polarisation, unless
-        enabled), and pdgcode and weight must be 0 or the universal values of
-        the file (if any).
+        apply to all particles), and missing fields default to 0 (so the
+        direction must always be given). Fields which the file does not store
+        must be 0 (userflags and polarisation, unless enabled), and pdgcode and
+        weight must be 0 or the universal values of the file (if any).
 
         Instead of ekin, the wavelength [Aa] can be specified for neutrons and
         gammas.
@@ -907,10 +907,11 @@ class MCPLOutFile:
     def add_particle(self, particle = None, **fields):
         """Add single particle. Takes the same arguments as add_particles(..),
         but with scalar values (or vectors of length 3), or a single
-        MCPLParticle read with MCPLFile. Particles are internally buffered and
-        written in blocks for efficiency. Userdata (see add_particles) is given
-        for the single particle, e.g. userdata = { 'temp' : 293.0, 'tags' :
-        [1,2,3] }."""
+        MCPLParticle read with MCPLFile (which can not be combined with field
+        arguments, unlike in add_particles). Particles are internally buffered
+        and written in blocks for efficiency. Userdata (see add_particles) is
+        given for the single particle, e.g.
+        userdata = { 'temp' : 293.0, 'tags' : [1,2,3] }."""
         self._check_open()
         if 'userdata' in fields:
             #(particles with userdata are added via add_particles):

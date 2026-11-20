@@ -35,9 +35,8 @@ from ._common import MCPLError, _output_bytearray_raw
 from ._messages import _warning
 from ._numpy import np
 
-#The MCPL format allows implementations to refuse headers larger than 1.9GB,
-#or with more than 1000000 comments and blobs (together), and headers are
-#limited to that here (as in the C library):
+#The MCPL format limits headers to 1.9GB and 1000000 comments and blobs
+#(together):
 _max_header_size = 1900000000
 _max_header_entries = 1000000
 _header_too_large_msg = 'File header is too large (more than 1.9GB)'
@@ -242,13 +241,13 @@ class MCPLFile:
         #which is why the slightly odd order of some checks below.
 
         if os.path.isdir(filename):
-            raise MCPLError('Is a directory and not a file!')
+            raise MCPLError(f'"{filename}" is a directory')
         try:
             fh = open(filename,'rb')  # noqa: SIM115
         except OSError:
             fh = None#(not found, or no permission)
         if not fh:
-            raise MCPLError('Unable to open file!')
+            raise MCPLError(f'can not open "{filename}"')
 
         self._fileclose()
         self._fileclose = lambda : fh.close()
@@ -287,9 +286,7 @@ class MCPLFile:
         else:
             #gzipped input - read bytes via filehandle and use np.frombuffer to decode
 
-            #list of exception types that might indicate read errors (TypeError
-            #and struct.error are in the list due to bugs in the python 3.3 gzip
-            #module):
+            #list of exception types that might indicate read errors:
             read_errors=[ IOError, OSError, EOFError, TypeError]
             import struct
             if hasattr(struct,'error'):
@@ -403,7 +400,8 @@ class MCPLFile:
             to_read = self.nparticles%self._blocklength#last block is shorter
         x = self._fileread(dtype=self._pdt,count=to_read)
         if len(x)!=to_read:
-            raise MCPLError('Errors encountered while attempting to read particle data.')
+            raise MCPLError(f'can not read the particles of "{self._filename}"'
+                            ' (the file may be truncated or damaged)')
         self._currentblock._set_data(x,self._iblock*self._blocklength)
         self._iblock += 1
         self._nonfinite_mask = None
@@ -507,7 +505,8 @@ class MCPLFile:
 
     @property
     def particles(self):
-        """Use to iterate over all particles in file:
+        """Iterate over all particles of the file (from the start, as the file
+        is rewound first):
 
            for p in thefile.particles:
                print(p.x,p.y,p.z)
@@ -521,8 +520,9 @@ class MCPLFile:
 
     @property
     def particle_blocks(self):
-        """Use to iterate over all particles in file, returning a block of
-        particles each time for efficiency:
+        """Iterate over all particles of the file (from the start, as the file
+        is rewound first), returning a block of particles each time for
+        efficiency:
 
            for p in thefile.particle_blocks:
                #(the fields are arrays)
@@ -636,19 +636,20 @@ class MCPLFile:
         h=self._hdr
         x=self._fileread(dtype='u1',count=8)
         if len(x)>=4 and not all(x[0:4]==(77,67,80,76)):
-            raise MCPLError('File is not an MCPL file!')
+            raise MCPLError(f'"{self._filename}" is not an MCPL file')
         if len(x)!=8:
-            raise MCPLError('Error while reading first bytes of file!')
+            raise MCPLError(f'"{self._filename}" is too short to be an MCPL file')
         x=list(map(chr,x[4:]))
         if not all( c in '0123456789' for c in x[0:3] ):
-            raise MCPLError('File is in an unsupported MCPL version!')
+            raise MCPLError(f'"{self._filename}" is not an MCPL file')
         version = int(''.join(x[0:3]))
         if version not in (2,3,4):
-            raise MCPLError('File is in an unsupported MCPL version!')
+            raise MCPLError(f'"{self._filename}" is in format MCPL-{version}, which this'
+                            ' release of MCPL does not support')
         h['version']=version
         endianness = x[3]
         if endianness not in ('L','B'):
-            raise MCPLError('Unexpected value in endianness field!')
+            raise MCPLError(f'"{self._filename}" is not an MCPL file')
         h['endianness']=endianness
         dt= np.dtype("u8,5u4,i4,2u4").newbyteorder(endianness)
         y = self._fileread(dtype=dt,count=1)
@@ -718,7 +719,7 @@ class MCPLFile:
             cont = self._fileread(dtype='u1',count=ll)
             if len(cont)!=ll:
                 raise MCPLError('Errors encountered while attempting to read header')
-            return cont.tobytes() if hasattr(cont,'tobytes') else cont.tostring()
+            return cont.tobytes()
 
         def readstr():
             #(strings must not contain null characters)
@@ -749,7 +750,6 @@ class MCPLFile:
         for i in range(ncomments):
             comments += [readstr()]
         blobs={}
-        #blobs_user={}
         blobkeys = []#to keep order available to dump_hdr
         for i in range(nblobs):
             blobkeys += [readstr()]
@@ -929,18 +929,18 @@ class MCPLFile:
         The result has one entry per particle, along the dimension dim. Its
         data are the weights (with variances weight^2, unless variances is
         False), and its coordinates are x, y, z [cm], ux, uy, uz, ekin [MeV],
-        time [ms] and pdgcode, plus polx, poly, polz (if the file has
-        polarisation), userflags (if the file has userflags) and the fields
+        time [ms], and pdgcode, plus polx, poly, polz (if the file has
+        polarisation), userflags (if the file has userflags), and the fields
         of the userdata (if any, with array fields split into one coordinate
-        per element, e.g. tags_0, tags_1, ..., and a warning and the prefix
-        "userdata_" for fields named like one of the other coordinates). With
+        per element, e.g. tags_0, tags_1, ...; a coordinate name used more
+        than once is an error). With
         vectors=True, the positions, directions, and polarisations are instead
         3-vectors named position, direction, and polarisation.
 
         Extra coordinates can be calculated with expressions (see
         ParticleFilter), given as a dictionary of names and expressions. The
         units of the values follow from the expressions (in combinations of
-        cm, MeV, and ms, which scipp can convert), for instance:
+        cm, MeV, ms, and K, which scipp can convert), for instance:
 
            da = f.to_scipp( coords = { 'wavelength' : 'wavelength',
                                        'r' : 'hypot(x,y)' } )

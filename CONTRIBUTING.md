@@ -39,7 +39,7 @@ Contributions made with the help of AI tools are welcome, but commits and pull
 requests must be authored by people, not by agent or bot accounts. The author is
 responsible for the contribution, and must understand and have tested it.
 Please do not use `Co-Authored-By` lines or "Generated with" lines in commits
-with AI tools, use `Assisted-by` instead, for example:
+made with AI tools. Use `Assisted-by` instead, for example:
 
 ```
 Assisted-by: claude-code:claude-opus-5.5

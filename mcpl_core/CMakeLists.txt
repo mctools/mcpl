@@ -191,9 +191,8 @@ set( STRICT_CSTD OFF )
 
 if ( MCPL_BUILD_STRICT )
 
-  #We also want to test the C-example with strict C standard (90, 99, 11). For
-  #simplicity we simply pick a C standard value based on the provided c++
-  #standard, in a way which allows us to cover the various C standards.
+  #Strict builds can also select the C standard (99, 11, 17, or 23; ON means
+  #99):
   if ( MCPL_BUILD_STRICT STREQUAL "99" OR MCPL_BUILD_STRICT STREQUAL "ON" )
     set( STRICT_CSTD 99 )
   elseif ( MCPL_BUILD_STRICT STREQUAL "11" )
@@ -205,7 +204,7 @@ if ( MCPL_BUILD_STRICT )
     set( STRICT_CSTD 17 )
   elseif ( MCPL_BUILD_STRICT STREQUAL "23" )
     if( "${CMAKE_VERSION}" VERSION_LESS "3.21" )
-      message(FATAL_ERROR "MCPL_BUILD_STRICT=17 requires cmake 3.21")
+      message(FATAL_ERROR "MCPL_BUILD_STRICT=23 requires cmake 3.21")
     endif()
     set( STRICT_CSTD 23 )
   else()
@@ -335,7 +334,7 @@ endif()
 #NB: Important we do any configure_file AFTER all variables used have been set!
 include(CMakePackageConfigHelpers)
 #NB: We choose COMPATIBILITY AnyNewerVersion, since we mostly aim for API (but
-#not ABI) compatiblity even when bumping major versions. Otherwise client code
+#not ABI) compatibility even when bumping major versions. Otherwise client code
 #would break whenever we update major versions:
 write_basic_package_version_file(
   "${PROJECT_BINARY_DIR}/MCPLConfigVersion.cmake"
@@ -350,7 +349,7 @@ else()
   set( MCPL_libname "$<TARGET_IMPORT_FILE_NAME:mcpl>" )
 endif()
 
-#First generated a configured version of the template:
+#First generate a configured version of the template:
 configure_file(
   "${PROJECT_SOURCE_DIR}/cmake/MCPLConfig.cmake.in"
   "${PROJECT_BINARY_DIR}/MCPLConfig.cmake.pregen.in" @ONLY
@@ -395,7 +394,7 @@ if ( DEFINED SKBUILD_PROJECT_NAME )
              DESTINATION "${mcplcore_pymodname}/cmake" )
   endforeach()
   unset( _tmp_fwd )
-  #First generated a configured version of the template:
+  #First generate a configured version of the template:
   if ( mcpl_skbuild_shlib_in_wheel_scripts )
     #dll is over in the wheel scripts dir, at an unknown relative location.
     set( mcpl_pymod_shlib_in_scripts "1" )#non-empty string

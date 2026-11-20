@@ -114,7 +114,7 @@ if ( WIN32 )
   #most packages do it on conda-forge).
   set(MCPLEXTRA_SHLIBDIR "${MCPLEXTRA_BINDIR}")
   if ( DEFINED SKBUILD_PROJECT_NAME )
-    #For wheels we will place the mcpl.dll into the scripts folder, since
+    #For wheels we will place the DLLs into the scripts folder, since
     #that seems to be the only way to get the dll onto the PATH.
     set(MCPLEXTRA_SHLIBDIR "${SKBUILD_SCRIPTS_DIR}")
     set(mcplextra_skbuild_shlib_in_wheel_scripts "ON")
@@ -131,9 +131,8 @@ endif()
 
 set( STRICT_CSTD OFF )
 if ( MCPLEXTRA_BUILD_STRICT )
-  #We also want to test the C-example with strict C standard (90, 99, 11). For
-  #simplicity we simply pick a C standard value based on the provided c++
-  #standard, in a way which allows us to cover the various C standards.
+  #Strict builds can also select the C standard (99, 11, 17, or 23; ON means
+  #99):
   if ( MCPLEXTRA_BUILD_STRICT STREQUAL "99" OR MCPLEXTRA_BUILD_STRICT STREQUAL "ON" )
     set( STRICT_CSTD 99 )
   elseif ( MCPLEXTRA_BUILD_STRICT STREQUAL "11" )
@@ -145,7 +144,7 @@ if ( MCPLEXTRA_BUILD_STRICT )
     set( STRICT_CSTD 17 )
   elseif ( MCPLEXTRA_BUILD_STRICT STREQUAL "23" )
     if( "${CMAKE_VERSION}" VERSION_LESS "3.21" )
-      message(FATAL_ERROR "MCPLEXTRA_BUILD_STRICT=17 requires cmake 3.21")
+      message(FATAL_ERROR "MCPLEXTRA_BUILD_STRICT=23 requires cmake 3.21")
     endif()
     set( STRICT_CSTD 23 )
   else()
@@ -154,7 +153,7 @@ if ( MCPLEXTRA_BUILD_STRICT )
   endif()
 endif()
 
-#MCPL library and header files, including optional built-in modules if enabled:
+#Converter libraries and applications:
 set(
   mcplsswlib_src_files
   "src/ssw/common/sswread.h"  "src/ssw/common/sswread.c"

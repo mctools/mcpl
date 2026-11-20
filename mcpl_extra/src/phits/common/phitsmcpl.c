@@ -24,7 +24,7 @@
 //  phitsmcpl : Code for converting between MCPL and binary PHITS dump files. //
 //                                                                            //
 //  Compilation of phitsmcpl.c can proceed via any compliant C-compiler using //
-//  -std=c99 later.                                                           //
+//  -std=c99 or later.                                                        //
 //                                                                            //
 // Note that usage of PHITS-related utilities might require additional        //
 // permissions and licenses from third-parties, which is not within the scope //
@@ -448,7 +448,7 @@ int mcpl2phits_app_usage( const char** argv, const char * errmsg ) {
   printf("  %s [options] <input.mcpl> [phits.dmp]\n\n",progname);
   printf("Converts the Monte Carlo particles in the input MCPL file to binary PHITS\n"
          "dump file format and stores the result in the designated output file\n"
-         "(defaults to \"phitsdata_dmp\"). The file can be read in PHITS using\n"
+         "(defaults to \"phits.dmp\"). The file can be read in PHITS using\n"
          "a configuration of (assuming the filename is \"phits.dmp\"):\n"
          "     dump = 13\n"
          "     1 2 3 4 5 6 7 8 9 10 14 15 16\n"
@@ -522,6 +522,8 @@ int mcpl2phits_parse_args( int argc,const char **argv, const char** inmcplfile,
     } else if (n==6 && strcmp(a,"--help")==0) {
       mcpl2phits_app_usage(argv,0);
       return -1;
+    } else if (strcmp(a,"--nopol")==0) {
+      *nopolarisation = 1;
     } else if (strcmp(a,"--allow-overwrite")==0) {
       *allow_overwrite = 1;
     } else if (n>=1&&a[0]!='-') {

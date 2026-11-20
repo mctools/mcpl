@@ -30,7 +30,7 @@ mcpltool --dry-run --extract a1.mcpl a2.mcpl: exit code 1, real run did not chan
    | 
    | Run with -h or --help for usage information
 mcpltool --dry-run --extract nosuch.mcpl out.mcpl: exit code 1, real run did not change files
-   | MCPL ERROR: Unable to open file!
+   | MCPL ERROR: can not open "nosuch.mcpl"
 mcpltool --dry-run --merge out.mcpl a1.mcpl a2.mcpl a3.mcpl.gz: exit code 0, real run changed files
    | MCPL: dry run, nothing was written
 mcpltool --dry-run --merge out.mcpl.gz a1.mcpl a2.mcpl: exit code 0, real run changed files

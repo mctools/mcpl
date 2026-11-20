@@ -28,13 +28,13 @@
 //  events between various Monte Carlo simulation applications.               //
 //                                                                            //
 //  Client code including mcpl.h does not need any special build flags and    //
-//  can be compiled with any complient compiler and any current C or C++      //
+//  can be compiled with any compliant compiler and any current C or C++      //
 //  standard.                                                                 //
 //                                                                            //
 //  Compilation of mcpl.c on the other hand is currently not supported for    //
 //  C89, although this could be revisited. Thus, compilation of mcpl.c can    //
-//  proceed using any complient C-compiler using -std=c99 or -std=c11 or any  //
-//  complient C++ compiler using any version of the C++ standard, and the     //
+//  proceed using any compliant C-compiler using -std=c99 or -std=c11 or any  //
+//  compliant C++ compiler using any version of the C++ standard, and the     //
 //  resulting code must always be linked with libm (using -lm).               //
 //                                                                            //
 //  Find more information and updates at https://mctools.github.io/mcpl/      //
@@ -114,11 +114,10 @@
 #include "mcpl_fileutils.h"
 
 #define MCPLIMP_NPARTICLES_POS 8
-//The MCPL format allows implementations to refuse headers larger than 1.9GB,
-//or with more than 1000000 comments and blobs (together), and headers are
-//limited to that here, so all sizes and positions in them, and the memory
-//needed to read them, stay below 2^31 (also protecting against corrupted or
-//malicious files, e.g. small gzipped files with huge headers):
+//The MCPL format limits headers to 1.9GB and 1000000 comments and blobs
+//(together), so all sizes and positions in them, and the memory needed to read
+//them, stay below 2^31 (also protecting against corrupted or malicious files,
+//e.g. small gzipped files with huge headers):
 #define MCPLIMP_MAX_HEADER_SIZE 1900000000
 #define MCPLIMP_MAX_HEADER_ENTRIES 1000000
 #define MCPLIMP_HEADER_TOO_LARGE_MSG                                    \
@@ -583,11 +582,11 @@ MCPL_LOCAL const char * mcpl_internal_udlayout_parse( const char * layout,
       if ( !( ( ch >= 'a' && ch <= 'z' ) || ( ch >= '0' && ch <= '9' )
               || ch == '_' ) )
         return ( "field names must only contain lowercase letters,"
-                 " digits and underscores" );
+                 " digits, and underscores" );
     }
     if ( mcpl_internal_udname_reserved( fld.name, fld.lname ) )
       return ( "reserved field name (the names of particle fields, like x, ekin,"
-               " position or wavelength, can not be used)" );
+               " position, or wavelength, can not be used)" );
     if ( mcpl_internal_udname_reserved_other( fld.name, fld.lname ) )
       return "reserved field name";
     //type and optional array size:
@@ -2632,8 +2631,9 @@ MCPL_LOCAL int mcpl_internal_transfer_metadata_es( mcpl_file_t source,
                                                    mcpl_outfile_t target,
                                                    mcpl_errstate_t * es )
 {
-  //Note that MCPL format version 2 and 3 have the same meta-data in the header,
-  //except of course the version number itself.
+  //Note that MCPL format versions 2, 3, and 4 have the same meta-data in the
+  //header, except the version number itself (and version 4 adds the userdata
+  //layout).
 
   if (mcpl_hdr_little_endian(source) != mcpl_platform_is_little_endian())
     return mcpl_internal_raise_runtime( es, "mcpl_transfer_metadata can only"
@@ -2765,6 +2765,7 @@ int mcpl_closeandgzip_outfile(mcpl_outfile_t of)
 typedef struct {
   FILE * file;
   gzFile filegz;
+  char * filename;//for error messages
   char * hdr_srcprogname;
   unsigned format_version;
   int opt_userflags;
@@ -3010,6 +3011,8 @@ MCPL_LOCAL void mcpl_internal_cleanup_file(mcpl_fileinternal_t * f)
 {
   if (!f)
     return;
+  free(f->filename);
+  f->filename = NULL;
   if ( f->hdr_srcprogname ) {
     free(f->hdr_srcprogname);
     f->hdr_srcprogname = NULL;
@@ -3079,6 +3082,18 @@ MCPL_LOCAL void mcpl_internal_cleanup_file(mcpl_fileinternal_t * f)
 //Raise error and return 0 from mcpl_internal_open_file:
 #define MCPLIMP_OPENFAIL(code,msg) return mcpl_internal_raise( es, code, msg )
 
+//Error messages naming a file, as in: BEFORE"FILENAME"AFTER
+MCPL_LOCAL const char * mcpl_internal_filemsg( char * buf, size_t n,
+                                               const char * before,
+                                               const char * filename,
+                                               const char * after )
+{
+  snprintf( buf, n, "%s\"%.900s\"%s", before, filename, after );
+  return buf;
+}
+#define MCPLIMP_FILEMSG(before,filename,after)                          \
+  mcpl_internal_filemsg( ebuf, sizeof(ebuf), before, filename, after )
+
 //Opens the file and reads the header into f, returning 0 in case of errors
 //(after which the caller must clean up f):
 MCPL_LOCAL int mcpl_internal_open_file( mcpl_fileinternal_t * f,
@@ -3090,22 +3105,25 @@ MCPL_LOCAL int mcpl_internal_open_file( mcpl_fileinternal_t * f,
   //open file (with gzopen if filename ends with .gz):
   f->file = NULL;
   f->filegz = NULL;
+  if ( !mcpl_store_string_es( &(f->filename), filename, es ) )
+    return 0;
+  char ebuf[1024];
   {
     //(directories can be opened on some platforms, and then fail to be read):
     mcu8str fn = mcu8str_view_cstr( filename );
     if ( mctools_is_dir( &fn ) )
-      MCPLIMP_OPENFAIL(MCPL_ERROR_IO,"Is a directory and not a file!");
+      MCPLIMP_OPENFAIL( MCPL_ERROR_IO,
+                        MCPLIMP_FILEMSG( "", filename, " is a directory" ) );
   }
   const char * lastdot = strrchr(filename, '.');
   if (lastdot && strcmp(lastdot, ".gz") == 0) {
     f->filegz = mcpl_gzopen( filename, "rb" );
-    if (!f->filegz)
-      MCPLIMP_OPENFAIL(MCPL_ERROR_IO,"Unable to open file!");
   } else {
     f->file = mcpl_internal_fopen(filename,"rb");
-    if (!f->file)
-      MCPLIMP_OPENFAIL(MCPL_ERROR_IO,"Unable to open file!");
   }
+  if ( !f->filegz && !f->file )
+    MCPLIMP_OPENFAIL( MCPL_ERROR_IO,
+                      MCPLIMP_FILEMSG( "can not open ", filename, "" ) );
 
   //First read and check magic word, format version, and endianness.
   unsigned char start[8];// = {'M','C','P','L','0','0','0','L'};
@@ -3116,23 +3134,38 @@ MCPL_LOCAL int mcpl_internal_open_file( mcpl_fileinternal_t * f,
     nb = fread(start, 1, sizeof(start), f->file);
   if (nb>=4&&nb<=sizeof(start)
       &&(start[0]!='M'||start[1]!='C'||start[2]!='P'||start[3]!='L'))
-    MCPLIMP_OPENFAIL(MCPL_ERROR_RUNTIME,"File is not an MCPL file!");
+    MCPLIMP_OPENFAIL( MCPL_ERROR_RUNTIME,
+                      MCPLIMP_FILEMSG( "", filename, " is not an MCPL file" ) );
   if (nb!=sizeof(start)) {
-    mcpl_internal_readerr( f, "Error while reading first bytes of file!", es );
+    mcpl_internal_readerr( f, MCPLIMP_FILEMSG( "", filename,
+                                               " is too short to be an MCPL file" ),
+                           es );
     return 0;
   }
   for ( int i = 4; i < 7; ++i )
     if ( start[i] < '0' || start[i] > '9' )
-      MCPLIMP_OPENFAIL(MCPL_ERROR_RUNTIME,"File is in an unsupported MCPL version!");
+      MCPLIMP_OPENFAIL( MCPL_ERROR_RUNTIME,
+                        MCPLIMP_FILEMSG( "", filename, " is not an MCPL file" ) );
   f->format_version = (start[4]-'0')*100 + (start[5]-'0')*10 + (start[6]-'0');
-  if (f->format_version<2||f->format_version>4)
-    MCPLIMP_OPENFAIL(MCPL_ERROR_RUNTIME,"File is in an unsupported MCPL version!");
+  if (f->format_version<2||f->format_version>4) {
+    char after[96];
+    snprintf( after, sizeof(after), " is in format MCPL-%u, which this release"
+              " of MCPL does not support", f->format_version );
+    MCPLIMP_OPENFAIL( MCPL_ERROR_RUNTIME,
+                      MCPLIMP_FILEMSG( "", filename, after ) );
+  }
   f->is_little_endian = mcpl_platform_is_little_endian();
   if (start[7]!=(f->is_little_endian?'L':'B')) {
     if (start[7]=='L'||start[7]=='B')
-      MCPLIMP_OPENFAIL(MCPL_ERROR_RUNTIME,"Endian-ness of current platform is different than the one used to write the file.");
+      MCPLIMP_OPENFAIL( MCPL_ERROR_RUNTIME,
+                        MCPLIMP_FILEMSG( "", filename, start[7]=='B'
+                                         ? " is big-endian, which the MCPL C library can"
+                                           " not read on this little-endian platform"
+                                         : " is little-endian, which the MCPL C library can"
+                                           " not read on this big-endian platform" ) );
     else
-      MCPLIMP_OPENFAIL(MCPL_ERROR_RUNTIME,"Unexpected value in endianness field!");
+      MCPLIMP_OPENFAIL( MCPL_ERROR_RUNTIME,
+                        MCPLIMP_FILEMSG( "", filename, " is not an MCPL file" ) );
   }
   int64_t current_pos = sizeof(start);
 
@@ -3827,8 +3860,11 @@ const mcpl_particle_t* mcpl_read_es( mcpl_file_t ff, mcpl_errstate_t * es )
   else
     nb = fread(pbuf, 1, lbuf, f->file);
   if (nb!=lbuf) {
-    mcpl_internal_readerr( f, "Errors encountered while attempting to read"
-                           " particle data.", es );
+    char ebuf[1024];
+    mcpl_internal_readerr( f, MCPLIMP_FILEMSG( "can not read the particles of ",
+                                               f->filename, " (the file may be"
+                                               " truncated or damaged)" ),
+                           es );
     mcpl_internal_file_failed( f, es );
     return NULL;
   }
@@ -5974,8 +6010,10 @@ mcpl_generic_filehandle_t mcpl_generic_fopen_try( const char * filename )
 mcpl_generic_filehandle_t mcpl_generic_fopen( const char * filename )
 {
   mcpl_generic_filehandle_t res = mcpl_generic_fopen_try(filename);
-  if (!res.internal)
-    mcpl_error("Unable to open file!");
+  if (!res.internal) {
+    char ebuf[1024];
+    mcpl_error( MCPLIMP_FILEMSG( "can not open ", filename, "" ) );
+  }
   return res;
 }
 

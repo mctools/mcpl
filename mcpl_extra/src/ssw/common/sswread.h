@@ -25,7 +25,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 //                                                                            //
 // Code for reading SSW files from MCNP(X). Not all versions of the format    //
-// has been tested, but it is the hope that this will at the very least       //
+// have been tested, but it is the hope that this will at the very least      //
 // provide reliable functionality for extracting the particle information     //
 // within.                                                                    //
 //                                                                            //

@@ -84,7 +84,7 @@ int phits2mcpl2( const char * phitsdumpfile, const char * mcplfile,
 //
 // If the limit parameter is non-zero, it will provide an upper limit on the
 // number of particles put into the resulting phits file. Finally, the reclen
-// parameters control whether the hidden Fortran record markers in the produced
+// parameter controls whether the hidden Fortran record markers in the produced
 // file use 32bit (reclen=4) or 64bit (reclen=8) integers. The correct choice is
 // almost always to use reclen=4. An existing phitsdumpfile is only overwritten
 // if allow_overwrite is 1.

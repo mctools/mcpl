@@ -271,7 +271,7 @@ index     pdgcode   ekin[MeV]       x[cm]       y[cm]       z[cm]          ux   
     2        2112           0           0           0           0     0.61152     0.73811    -0.28504           0
 ---- -> ok
 ---- dump reffile_bad1.mcpl (parts 0, skip 0, limit 3)
----- -> error: File is not an MCPL file! (when opening)
+---- -> error: "reffile_bad1.mcpl" is not an MCPL file (when opening)
 ---- dump reffile_notreallygz.mcpl.gz (parts 0, skip 0, limit 3)
 
   Basic info
@@ -300,9 +300,9 @@ index     pdgcode   ekin[MeV]       x[cm]       y[cm]       z[cm]          ux   
     2        2112       1.234           0           0        0.02        0.02           0      0.9998           0           1
 ---- -> ok
 ---- dump nosuchfile.mcpl (parts 0, skip 0, limit 0)
----- -> I/O error: Unable to open file! (when opening)
+---- -> I/O error: can not open "nosuchfile.mcpl" (when opening)
 ---- dump adirectory.mcpl (parts 0, skip 0, limit 0)
----- -> I/O error: Is a directory and not a file! (when opening)
+---- -> I/O error: "adirectory.mcpl" is a directory (when opening)
 can merge a and b: 1
 ---- merge a.mcpl b.mcpl.gz into ab.mcpl
 ---- -> ok
@@ -345,7 +345,7 @@ can merge a and reffile_16: 0
 ---- merge a.mcpl b.mcpl.gz into a.mcpl
 ---- -> error: The output file "a.mcpl" is also one of the input files
 ---- merge a.mcpl nosuchfile.mcpl into missing.mcpl
----- -> I/O error: Unable to open file!
+---- -> I/O error: can not open "nosuchfile.mcpl"
 can merge a and a missing file: -1
 ---- merge rf16_fmt2.mcpl reffile_16.mcpl into mixed.mcpl
 MCPL WARNING: Merging files from older MCPL format. Output will be in latest format.
@@ -812,7 +812,7 @@ MCPL: Successfully repaired file with 7 particles.
 ---- repair repaired_empty.mcpl
 ---- -> error: File does not appear to be broken.
 ---- repair nosuchfile.mcpl
----- -> I/O error: Unable to open file!
+---- -> I/O error: can not open "nosuchfile.mcpl"
 ---- gzip tozip.mcpl
 MCPL: Compressing file tozip.mcpl
 MCPL: Compressed file into tozip.mcpl.gz

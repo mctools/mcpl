@@ -370,16 +370,14 @@ void mcplcfg_show_help( nccfgstate* state )
   printf("  -h, --help            Show this help message and exit\n");
   printf("\n");
   printf("  -v, --version         Show the MCPL version number and exit\n");
-  printf("  -i, --intversion      Show MCPL version encoded into single integral\n");
-  printf("                        number (e.g. v3.9.7 is 3009007) and exit.\n");
+  printf("  -i, --intversion      Show the MCPL version encoded as a single integer\n");
+  printf("                        (e.g. v3.9.7 is 3009007) and exit\n");
   printf("\n");
-  printf("  -s, --summary         Print summary information about installation and exit.\n");
-  printf("                        This displays all the information that is otherwise\n");
-  printf("                        available via the --show flag.\n");
+  printf("  -s, --summary         Show all information about the installation (all\n");
+  printf("                        items of --show) and exit\n");
   printf("\n");
-  printf("  --show ITEM           Print value of the requested information ITEM for the\n");
-  printf("                        current MCPL installation and exit. Run with\n");
-  printf("                        \"--show list\" to get a list of available ITEM values.\n");
+  printf("  --show ITEM           Show the information ITEM about the installation and\n");
+  printf("                        exit (\"--show list\" lists the items)\n");
   mcu8str_dealloc(&cmdname);
 }
 

@@ -8,8 +8,8 @@
 MCPL - Monte Carlo Particle Lists
 =================================
 
-MCPL files, with extensions `.mcpl` and `.mcpl.gz` is a binary format for usage
-in physics particle simulations. It contains lists of particle state
+MCPL is a binary format (files with extensions `.mcpl` and `.mcpl.gz`) for
+usage in physics particle simulations. It contains lists of particle state
 information, and can be used to interchange or reuse particles between various
 Monte Carlo simulation applications. The format itself is formally described in:
 
@@ -37,7 +37,7 @@ The `mcpl-core` package provides:
   command-line utility are provided.
 
 In addition to the links above, several examples of how to use the C/C++ API,
-including how to configure a downstream CMake-based project, is provided in the
+including how to configure a downstream CMake-based project, are provided in the
 https://github.com/mctools/mcpl/tree/HEAD/examples directory.
 
 Note that it is recommended for most users to simply install the package named
@@ -78,7 +78,7 @@ MCNP[X/5/6]). Users of Geant4 might wish to install the `mcpl-geant4` package,
 which provides C++ classes (and CMake configuration code) for integrating MCPL
 I/O into Geant4 simulations. Finally, many Monte Carlo applications have
 directly integrated support for MCPL I/O into their codes. At the time of
-writing, the list of applications with known support from MCPL I/O includes:
+writing, the list of applications with known support for MCPL I/O includes:
 
 * McStas (built in)
 * McXtrace (built in)
@@ -93,4 +93,4 @@ writing, the list of applications with known support from MCPL I/O includes:
 
 Note that instructions for installation and setup of third-party products like
 those listed above are beyond the scope of the MCPL project. Please refer to the
-products own instructions for more information.
+products' own instructions for more information.

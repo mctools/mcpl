@@ -66,9 +66,9 @@ jobs:
 
   basic_functionality_test:
     #Very basic testing only, we might have decided to publish a release even
-    #with some tests showing spurious failures or similar. However, we always
-    #tell users that "nctool --test" can be used to test that everything works,
-    #so at least that should always work.
+    #with some tests showing spurious failures or similar. However, the basic
+    #functionality (installing, running mcpltool, and importing mcpl) should
+    #always work.
     needs: [ preparations ]
     strategy:
       matrix:

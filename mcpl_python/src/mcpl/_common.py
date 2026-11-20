@@ -49,7 +49,7 @@ def _output_bytearray_raw(b):
 
 
 class MCPLError(Exception):
-    """The exception raised for errors in the mcpl module"""
+    """The exception raised for errors in the mcpl package"""
 
 def _native_endianness():
     return 'L' if sys.byteorder == 'little' else 'B'

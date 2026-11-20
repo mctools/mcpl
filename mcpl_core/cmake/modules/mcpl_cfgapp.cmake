@@ -40,7 +40,7 @@ function( mcplcfgapp_create_mcplconfig_h targetfile expects_shlibdir_override )
   set( t2 "1000 * ${MCPL_VERSION_MINOR}" )
   set( t3 "${MCPL_VERSION_PATCH}" )
   math(EXPR mcplcfgapp_intversion "(${t1})+(${t2})+(${t3})" )
-  #First generated a configured version of the template:
+  #First generate a configured version of the template:
   configure_file(
     "${MCPL_SOURCE_DIR}/cmake/template_mcplconfig.h"
     "${PROJECT_BINARY_DIR}/template_mcplconfig.h.configured"

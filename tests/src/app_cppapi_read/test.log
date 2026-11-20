@@ -63,20 +63,20 @@ a(particle with shorter userdata) = 0 (fields within the userdata can be used)
 j(particle 1 of another file) = 1e+100
 
 ==> Errors:
-MCPLFile("nosuchfile.mcpl") -> MCPL::IOError: Unable to open file!
-MCPLFile("") -> MCPL::IOError: Unable to open file!
+MCPLFile("nosuchfile.mcpl") -> MCPL::IOError: can not open "nosuchfile.mcpl"
+MCPLFile("") -> MCPL::IOError: can not open ""
 MCPL: Compressing file trunc_gz.mcpl
 MCPL: Compressed file into trunc_gz.mcpl.gz
 MCPLFile("trunc_hdr.mcpl") -> MCPL::Error: Errors encountered while attempting to read header
-MCPLFile("garbage.mcpl") -> MCPL::Error: File is not an MCPL file!
+MCPLFile("garbage.mcpl") -> MCPL::Error: "garbage.mcpl" is not an MCPL file
 MCPLFile("trunc_data.mcpl") -> MCPL::Error: Input file is truncated (it has fewer particles than given in its header)
 trunc_gz.mcpl.gz opened, reading: 1 2 3 4
-  -> MCPL::Error: Errors encountered while attempting to read particle data.
-read() after the error -> MCPL::Error: Errors encountered while attempting to read particle data.
-rewind() after the error -> MCPL::Error: Errors encountered while attempting to read particle data.
-seek(0) after the error -> MCPL::Error: Errors encountered while attempting to read particle data.
-skip_forward(0) after the error -> MCPL::Error: Errors encountered while attempting to read particle data.
-dump() after the error -> MCPL::Error: Errors encountered while attempting to read particle data.
+  -> MCPL::Error: can not read the particles of "trunc_gz.mcpl.gz" (the file may be truncated or damaged)
+read() after the error -> MCPL::Error: can not read the particles of "trunc_gz.mcpl.gz" (the file may be truncated or damaged)
+rewind() after the error -> MCPL::Error: can not read the particles of "trunc_gz.mcpl.gz" (the file may be truncated or damaged)
+seek(0) after the error -> MCPL::Error: can not read the particles of "trunc_gz.mcpl.gz" (the file may be truncated or damaged)
+skip_forward(0) after the error -> MCPL::Error: can not read the particles of "trunc_gz.mcpl.gz" (the file may be truncated or damaged)
+dump() after the error -> MCPL::Error: can not read the particles of "trunc_gz.mcpl.gz" (the file may be truncated or damaged)
 header data still available: nparticles=5
 
 ==> Moving and closing:

@@ -428,13 +428,13 @@ MCPL ERROR: Merging file with itself
 ----------------------------------------------
 Running mcpltool -m --inplace dupmerge.mcpl ./dupmerge.mcpl
 ----------------------------------------------
-MCPL ERROR: Unable to open file!
+MCPL ERROR: can not open "dupmerge.mcpl"
 
 ===> Command failed!
 ----------------------------------------------
 Running mcpltool -m --inplace dupmerge.mcpl dupmerge.mcpl
 ----------------------------------------------
-MCPL ERROR: Unable to open file!
+MCPL ERROR: can not open "dupmerge.mcpl"
 
 ===> Command failed!
 ----------------------------------------------
@@ -1355,19 +1355,19 @@ index     pdgcode   ekin[MeV]       x[cm]       y[cm]       z[cm]          ux   
 ----------------------------------------------
 Running mcpltool fake.mcpl
 ----------------------------------------------
-MCPL ERROR: File is not an MCPL file!
+MCPL ERROR: "fake.mcpl" is not an MCPL file
 
 ===> Command failed!
 ----------------------------------------------
 Running mcpltool fake.mcpl.gz
 ----------------------------------------------
-MCPL ERROR: Error while reading first bytes of file!
+MCPL ERROR: "fake.mcpl.gz" is too short to be an MCPL file
 
 ===> Command failed!
 ----------------------------------------------
 Running mcpltool fake2.mcpl.gz
 ----------------------------------------------
-MCPL ERROR: File is not an MCPL file!
+MCPL ERROR: "fake2.mcpl.gz" is not an MCPL file
 
 ===> Command failed!
 ----------------------------------------------
@@ -2069,7 +2069,7 @@ Run with -h or --help for usage information
 ----------------------------------------------
 Running mcpltool -j merged_comment_3.mcpl
 ----------------------------------------------
-MCPL ERROR: Unable to open file!
+MCPL ERROR: can not open "merged_comment_3.mcpl"
 
 ===> Command failed!
 ----------------------------------------------
@@ -2503,67 +2503,67 @@ index     pdgcode   ekin[MeV]       x[cm]       y[cm]       z[cm]          ux   
     9          22      1.7629      90.021     -89.494      4.3127           0           0           1      24.006        7.98
 
 ----------------------------------------------
-Running mcpltool '<TESTDATADIR>/ref/reffile_bad1.mcpl'
+Running mcpltool reffile_bad1.mcpl
 ----------------------------------------------
-MCPL ERROR: File is not an MCPL file!
+MCPL ERROR: "reffile_bad1.mcpl" is not an MCPL file
 
 ===> Command failed!
 ----------------------------------------------
-Running mcpltool '<TESTDATADIR>/ref/reffile_bad2.mcpl'
+Running mcpltool reffile_bad2.mcpl
 ----------------------------------------------
-MCPL ERROR: File is in an unsupported MCPL version!
+MCPL ERROR: "reffile_bad2.mcpl" is in format MCPL-1, which this release of MCPL does not support
 
 ===> Command failed!
 ----------------------------------------------
-Running mcpltool '<TESTDATADIR>/ref/reffile_bad3.mcpl'
+Running mcpltool reffile_bad3.mcpl
 ----------------------------------------------
-MCPL ERROR: File is in an unsupported MCPL version!
+MCPL ERROR: "reffile_bad3.mcpl" is in format MCPL-999, which this release of MCPL does not support
 
 ===> Command failed!
 ----------------------------------------------
-Running mcpltool '<TESTDATADIR>/ref/reffile_bad4.mcpl'
+Running mcpltool reffile_bad4.mcpl
 ----------------------------------------------
-MCPL ERROR: Unexpected value in endianness field!
+MCPL ERROR: "reffile_bad4.mcpl" is not an MCPL file
 
 ===> Command failed!
 ----------------------------------------------
-Running mcpltool '<TESTDATADIR>/ref/reffile_bad1.mcpl.gz'
+Running mcpltool reffile_bad1.mcpl.gz
 ----------------------------------------------
-MCPL ERROR: File is not an MCPL file!
+MCPL ERROR: "reffile_bad1.mcpl.gz" is not an MCPL file
 
 ===> Command failed!
 ----------------------------------------------
-Running mcpltool '<TESTDATADIR>/ref/reffile_bad2.mcpl.gz'
+Running mcpltool reffile_bad2.mcpl.gz
 ----------------------------------------------
-MCPL ERROR: File is in an unsupported MCPL version!
+MCPL ERROR: "reffile_bad2.mcpl.gz" is in format MCPL-1, which this release of MCPL does not support
 
 ===> Command failed!
 ----------------------------------------------
-Running mcpltool '<TESTDATADIR>/ref/reffile_bad3.mcpl.gz'
+Running mcpltool reffile_bad3.mcpl.gz
 ----------------------------------------------
-MCPL ERROR: File is in an unsupported MCPL version!
+MCPL ERROR: "reffile_bad3.mcpl.gz" is in format MCPL-999, which this release of MCPL does not support
 
 ===> Command failed!
 ----------------------------------------------
-Running mcpltool '<TESTDATADIR>/ref/reffile_bad4.mcpl.gz'
+Running mcpltool reffile_bad4.mcpl.gz
 ----------------------------------------------
-MCPL ERROR: Unexpected value in endianness field!
-
-===> Command failed!
-----------------------------------------------
-Running mcpltool bla.txt
-----------------------------------------------
-MCPL ERROR: Unable to open file!
+MCPL ERROR: "reffile_bad4.mcpl.gz" is not an MCPL file
 
 ===> Command failed!
 ----------------------------------------------
 Running mcpltool bla.txt
 ----------------------------------------------
-MCPL ERROR: File is not an MCPL file!
+MCPL ERROR: can not open "bla.txt"
 
 ===> Command failed!
 ----------------------------------------------
-Running mcpltool '<TESTDATADIR>/ref/reffile_truncated.mcpl.gz'
+Running mcpltool bla.txt
+----------------------------------------------
+MCPL ERROR: "bla.txt" is not an MCPL file
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool reffile_truncated.mcpl.gz
 ----------------------------------------------
 Opened MCPL file reffile_truncated.mcpl.gz:
 
@@ -2589,7 +2589,7 @@ Opened MCPL file reffile_truncated.mcpl.gz:
     Storage            : 32 bytes/particle
 
 index     pdgcode   ekin[MeV]       x[cm]       y[cm]       z[cm]          ux          uy          uz    time[ms]
-MCPL ERROR: Errors encountered while attempting to read particle data.
+MCPL ERROR: can not read the particles of "reffile_truncated.mcpl.gz" (the file may be truncated or damaged)
 
 ===> Command failed!
 ----------------------------------------------

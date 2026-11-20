@@ -28,8 +28,9 @@ _logger = None
 
 def use_logging( enable = True ):
     """Send messages and warnings from MCPL to the logger named "mcpl" (as
-    logging.INFO and logging.WARNING records), instead of printing them to
-    stdout (prefixed with "MCPL:" and "MCPL WARNING:"), which is the default.
+    logging.INFO, logging.WARNING, and logging.ERROR records), instead of
+    printing them to stdout (prefixed with "MCPL:", "MCPL WARNING:", or "MCPL
+    ERROR:"), which is the default.
     After that, they are controlled by the logging configuration of the
     application, e.g.:
 

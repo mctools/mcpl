@@ -3,7 +3,7 @@
 merge_files (no input files) -> ERROR RUNTIME: mcpl_merge_files must be called with at least one input file
 merge_files (NULL input file) -> ERROR RUNTIME: Merging files with null string as filename
 merge_files (same file twice) -> ERROR RUNTIME: Merging file with itself
-merge_files (missing input file) -> ERROR IO: Unable to open file!
+merge_files (missing input file) -> ERROR IO: can not open "nosuchfile.mcpl"
 merge_files (incompatible files) -> ERROR RUNTIME: Attempting to merge incompatible files (FP precision: single vs double).
 merge_files (output file exists) -> ERROR RUNTIME: The output file "m2.mcpl" already exists
 merge_files (output file exists with .mcpl) -> ERROR RUNTIME: The output file "m1.mcpl" is also one of the input files
@@ -37,20 +37,20 @@ merge_files (format 2) -> ok
 ==> Checking if files can be merged:
 can_merge(m1.mcpl,m2.mcpl) = 1 -> ok
 can_merge(m1.mcpl,m3_dp.mcpl) = 0 -> ok
-can_merge(m1.mcpl,nosuchfile.mcpl) = 0 -> ERROR IO: Unable to open file!
+can_merge(m1.mcpl,nosuchfile.mcpl) = 0 -> ERROR IO: can not open "nosuchfile.mcpl"
 can_merge(NULL,m1.mcpl) = 0 -> ERROR RUNTIME: mcpl_open_file called with null string
 
 ==> Forced merges:
 forcemerge_files (no input files) -> ERROR RUNTIME: mcpl_forcemerge_files must be called with at least one input file
 forcemerge_files (same file twice) -> ERROR RUNTIME: Merging file with itself
-forcemerge_files (missing input file) -> ERROR IO: Unable to open file!
+forcemerge_files (missing input file) -> ERROR IO: can not open "nosuchfile.mcpl"
 forcemerge_files (output file exists) -> ERROR RUNTIME: The output file "m2.mcpl" already exists
 forcemerge_files (output file exists with .mcpl) -> ERROR RUNTIME: The output file "m1.mcpl" is also one of the input files
 MCPL force-merge: Files have different FP precision (single and double), using double
 MCPL force-merge: Discarding comments and blobs of the input files
 MCPL force-merge: Transferring 2 particles from file m3_dp.mcpl
 MCPL force-merge: Transferring 2 particles from file m2_trunc.mcpl.gz
-forcemerge_files (truncated input file) -> ERROR RUNTIME: Errors encountered while attempting to read particle data.
+forcemerge_files (truncated input file) -> ERROR RUNTIME: can not read the particles of "m2_trunc.mcpl.gz" (the file may be truncated or damaged)
   output left unfinished:
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 3 particles.
   file fout.mcpl: nparticles=3 srcname="mcpl_forcemerge_files (from MCPL)" doubleprec=1
@@ -89,7 +89,7 @@ MCPL: Compressing file i1_gz.mcpl
 MCPL: Compressed file into i1_gz.mcpl.gz
 merge_inplace (NULL file) -> ERROR RUNTIME: mcpl_merge_inplace called with null string as filename
 merge_inplace (same file) -> ERROR RUNTIME: Merging file with itself
-merge_inplace (missing file) -> ERROR IO: Unable to open file!
+merge_inplace (missing file) -> ERROR IO: can not open "nosuchfile.mcpl"
 merge_inplace (incompatible files) -> ERROR RUNTIME: Attempting to merge incompatible files (FP precision: single vs double).
 merge_inplace (different format versions) -> ERROR RUNTIME: Attempting to merge incompatible files (can not mix MCPL format versions when merging inplace)
 merge_inplace (gzipped file) -> ERROR RUNTIME: direct modification of gzipped files is not supported.
@@ -119,7 +119,7 @@ merge_inplace (valid) -> ok
 
 ==> Repairing files:
 repair (NULL) -> ERROR RUNTIME: mcpl_open_file called with null string
-repair (missing file) -> ERROR IO: Unable to open file!
+repair (missing file) -> ERROR IO: can not open "nosuchfile.mcpl"
 repair (not broken) -> ERROR RUNTIME: File does not appear to be broken.
 repair (gzipped and broken) -> ERROR RUNTIME: Input file is indeed broken, but must be gunzipped before it can be repaired.
 repair (gzipped) -> ERROR RUNTIME: File must be gunzipped before it can be checked and possibly repaired.
@@ -254,10 +254,10 @@ dump_file(parts=3) -> ERROR RUNTIME: mcpl_dump_file got forbidden value for argu
 dump_file(parts=1) after these errors -> ok
   check_error without errors -> ok
 dump_file(d1_trunc.mcpl,parts=1) -> ok
-dump_file(d1_trunc.mcpl,parts=2) -> ERROR RUNTIME: Errors encountered while attempting to read particle data.
+dump_file(d1_trunc.mcpl,parts=2) -> ERROR RUNTIME: can not read the particles of "d1_trunc.mcpl.gz" (the file may be truncated or damaged)
 index     pdgcode   ekin[MeV]       x[cm]       y[cm]       z[cm]          ux          uy          uz    time[ms]      weight
     0        2112       0.001           1           0           0           0           0           1           0           1
     1          22       0.002           2           0           0           0           0           1           0           2
     2        2112       0.003           3           0           0           0           0           1           0           3
     3          22       0.004           4           0           0           0           0           1           0           4
-dump_file(d1_trunc.mcpl,parts=1) afterwards -> ERROR RUNTIME: Errors encountered while attempting to read particle data.
+dump_file(d1_trunc.mcpl,parts=1) afterwards -> ERROR RUNTIME: can not read the particles of "d1_trunc.mcpl.gz" (the file may be truncated or damaged)

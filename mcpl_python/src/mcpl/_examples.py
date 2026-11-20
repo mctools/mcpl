@@ -119,7 +119,7 @@ _userdata_layout = 'nscat:uint8,pathlength:float32,origin:uint32'
 def _polarised_beam( rng, n ):
     wl = rng.normal(1.8,0.1,n)
     pol = np.array(_isotropic(rng,n)) * rng.uniform(0.5,1.0,n)
-    pol[2] = np.abs(pol[2])#(mostly along +z)
+    pol[2] = np.abs(pol[2])#(polz >= 0)
     ux, uy = rng.normal(0.0,0.005,n), rng.normal(0.0,0.005,n)
     userdata = { 'nscat' : np.minimum(rng.poisson(1.2,n),255),
                  'pathlength' : rng.gamma(2.0,50.0,n),

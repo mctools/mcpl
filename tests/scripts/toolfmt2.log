@@ -428,13 +428,13 @@ MCPL ERROR: Merging file with itself
 ----------------------------------------------
 Running mcpltool -m --inplace dupmerge.mcpl ./dupmerge.mcpl
 ----------------------------------------------
-MCPL ERROR: Unable to open file!
+MCPL ERROR: can not open "dupmerge.mcpl"
 
 ===> Command failed!
 ----------------------------------------------
 Running mcpltool -m --inplace dupmerge.mcpl dupmerge.mcpl
 ----------------------------------------------
-MCPL ERROR: Unable to open file!
+MCPL ERROR: can not open "dupmerge.mcpl"
 
 ===> Command failed!
 ----------------------------------------------
@@ -1051,19 +1051,19 @@ MCPL ERROR: File does not appear to be broken.
 ----------------------------------------------
 Running mcpltool fake.mcpl
 ----------------------------------------------
-MCPL ERROR: File is not an MCPL file!
+MCPL ERROR: "fake.mcpl" is not an MCPL file
 
 ===> Command failed!
 ----------------------------------------------
 Running mcpltool fake.mcpl.gz
 ----------------------------------------------
-MCPL ERROR: Error while reading first bytes of file!
+MCPL ERROR: "fake.mcpl.gz" is too short to be an MCPL file
 
 ===> Command failed!
 ----------------------------------------------
 Running mcpltool fake2.mcpl.gz
 ----------------------------------------------
-MCPL ERROR: File is not an MCPL file!
+MCPL ERROR: "fake2.mcpl.gz" is not an MCPL file
 
 ===> Command failed!
 ----------------------------------------------

@@ -28,7 +28,7 @@
 //
 // This file (and its corresponding implementation file) are deliberately
 // written as to be possible to use in both C and C++ projects (the latter
-// should set MCFILEUTILS_CPPNAMESPACE to an appropriate namespace.
+// should set MCFILEUTILS_CPPNAMESPACE to an appropriate namespace).
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
@@ -189,13 +189,13 @@ namespace MCFILEUTILS_CPPNAMESPACE {
   //Turn path into absolute path (does not resolve symlinks):
   mcu8str mctools_absolute_path( const mcu8str* );
 
-  //On unix this expands a leading '~/' to the users home directory (only if the
+  //On unix this expands a leading '~/' to the user's home directory (only if the
   //HOME env var is set), and on Windows this expands paths with short 8.3-form
   //filenames to their long form. It also affects slashes and drive letters like
   //mctools_pathseps_platform:
   mcu8str mctools_expand_path( const mcu8str* );
 
-  //Portable version of_fopen. As usual, this returns null ptr on failure and
+  //Portable version of fopen. As usual, this returns null ptr on failure and
   //otherwise a FILE handle:
 #ifdef MCFILEUTILS_CPPNAMESPACE
   typedef std::FILE MCTOOLS_FILE_t;

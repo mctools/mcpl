@@ -229,7 +229,7 @@ class _TextBackend(PlotBackend):
             elif isinstance(item,Text):
                 out += [ _center(line,self._width) for line in item.text.split('\n') ]
         if any( isinstance(i,Scatter3D) for i in panel.items ):
-            out.append(_center('(3D plots can only be shown in windows)',self._width))
+            out.append(_center('(3D plots can only be shown in GUI windows)',self._width))
             return out
         if panel.xlabel and not steps and not any( isinstance(i,Hist2D) for i in panel.items ):
             out += [ _center(line,self._width) for line in panel.xlabel.split('\n') ]

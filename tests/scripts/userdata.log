@@ -15,7 +15,7 @@ Got expected MCPL ERROR: Invalid userdata layout "p:": unknown type (must be one
 Got expected MCPL ERROR: Invalid userdata layout ":int8": empty field name
 Got expected MCPL ERROR: Invalid userdata layout "X:int8": field names must start with a lowercase letter
 Got expected MCPL ERROR: Invalid userdata layout "1x:int8": field names must start with a lowercase letter
-Got expected MCPL ERROR: Invalid userdata layout "p-q:int8": field names must only contain lowercase letters, digits and underscores
+Got expected MCPL ERROR: Invalid userdata layout "p-q:int8": field names must only contain lowercase letters, digits, and underscores
 Got expected MCPL ERROR: Invalid userdata layout "p:int9": unknown type (must be one of int8, uint8, int16, uint16, int32, uint32, int64, uint64, float32, float64)
 Got expected MCPL ERROR: Invalid userdata layout "p:int8,": empty field
 Got expected MCPL ERROR: Invalid userdata layout ",p:int8": empty field
@@ -32,14 +32,14 @@ Got expected MCPL ERROR: Invalid userdata layout "p:int8[3]q": invalid array siz
 Got expected MCPL ERROR: Invalid userdata layout "p:uint8[65536]": too large userdata (at most 65535 bytes are allowed)
 Got expected MCPL ERROR: Invalid userdata layout "p:uint8[65535],q:int8": too large userdata (at most 65535 bytes are allowed)
 Got expected MCPL ERROR: Invalid userdata layout "p:float64[8192]": too large userdata (at most 65535 bytes are allowed)
-Got expected MCPL ERROR: Invalid userdata layout "p :int8": field names must only contain lowercase letters, digits and underscores
+Got expected MCPL ERROR: Invalid userdata layout "p :int8": field names must only contain lowercase letters, digits, and underscores
 Got expected MCPL ERROR: Invalid userdata layout "p:int8, q:int8": field names must start with a lowercase letter
 Got expected MCPL ERROR: Invalid userdata layout "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:int8": too long field name
-Got expected MCPL ERROR: Invalid userdata layout "x:float32": reserved field name (the names of particle fields, like x, ekin, position or wavelength, can not be used)
-Got expected MCPL ERROR: Invalid userdata layout "a:int8,ekin:float64": reserved field name (the names of particle fields, like x, ekin, position or wavelength, can not be used)
-Got expected MCPL ERROR: Invalid userdata layout "position:float32[3]": reserved field name (the names of particle fields, like x, ekin, position or wavelength, can not be used)
-Got expected MCPL ERROR: Invalid userdata layout "wavelength:float32": reserved field name (the names of particle fields, like x, ekin, position or wavelength, can not be used)
-Got expected MCPL ERROR: Invalid userdata layout "userflags:uint32": reserved field name (the names of particle fields, like x, ekin, position or wavelength, can not be used)
+Got expected MCPL ERROR: Invalid userdata layout "x:float32": reserved field name (the names of particle fields, like x, ekin, position, or wavelength, can not be used)
+Got expected MCPL ERROR: Invalid userdata layout "a:int8,ekin:float64": reserved field name (the names of particle fields, like x, ekin, position, or wavelength, can not be used)
+Got expected MCPL ERROR: Invalid userdata layout "position:float32[3]": reserved field name (the names of particle fields, like x, ekin, position, or wavelength, can not be used)
+Got expected MCPL ERROR: Invalid userdata layout "wavelength:float32": reserved field name (the names of particle fields, like x, ekin, position, or wavelength, can not be used)
+Got expected MCPL ERROR: Invalid userdata layout "userflags:uint32": reserved field name (the names of particle fields, like x, ekin, position, or wavelength, can not be used)
 layout "xx:float32,ekin2:float32,pos:int8" has size 9
 === Offsets
 offset of temp (float32) in "temp:float32,origin:int32,tags:uint8[3],big:float64" is 0
