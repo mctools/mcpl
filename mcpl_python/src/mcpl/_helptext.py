@@ -19,19 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""Help texts as blocks, shown as plain text (in terminals and by mcpltool -p
-help) or formatted (in the windows of the viewer). The blocks are tuples of a
-kind and its texts:
-
-  ('text', TEXT)            a paragraph (with its line breaks for plain text)
-  ('gap',)                  an empty line (in plain text)
-  ('section', TITLE)        the title of a section
-  ('subsection', TITLE)     the title of a part of a section (e.g. of examples)
-  ('note', TEXT)            a paragraph at the start of a section
-  ('bullet', TEXT)          a point of a list
-  ('item', NAME, TEXT)      the description of a name (e.g. a function)
-  ('key', KEYS, TEXT)       the description of keys
-  ('examples', ROWS)        examples, as rows of (code, what it does)"""
+#Help texts as blocks (tuples of a kind and its texts, like ('text', TEXT)),
+#shown as plain text or formatted in the windows of the viewer.
 
 __all__ = []
 
@@ -39,7 +28,6 @@ import textwrap
 
 
 def plain_text( blocks, width = 79 ):
-    """The blocks as plain text, with lines of at most width characters"""
     lines = []
     def wrap( text, first, rest ):
         lines.extend(textwrap.wrap(text,width = width,initial_indent = first,

@@ -19,7 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""The mcpltool command."""
+#The mcpltool command.
 
 __all__ = ['app_mcpltool', 'app_pymcpltool']
 
@@ -148,8 +148,6 @@ _option_help = { '--pick' : 'Run with "-p help" for how to pick particles with e
                  '--hist' : 'Run with "--hist-help" for how to write histograms' }
 
 def _mcpltool_usage(progname,errmsg=None,full=False,option=None):
-    """Print the usage information, or the error (in the value of the option,
-    if given, see _option_help) and exit"""
     if errmsg:
         print(f"ERROR: {errmsg}\n")
         print(_option_help.get(option,"Run with -h or --help for usage information"))
@@ -201,8 +199,6 @@ _removed_opts = {
 }
 
 def _long_option( arg, bad ):
-    """The long option given by arg (as --name or --name=value), also when
-    abbreviated (unique), as (name, '=' or '', value)"""
     name, eq, value = arg.partition('=')
     names = ( *_value_opts.values(), *_long_value_opts, *_optional_value_opts.values(),
               *_flag_opts, *_removed_opts, '--create-examples' )
@@ -215,12 +211,6 @@ def _long_option( arg, bad ):
     return name, eq, value
 
 def _optional_value( name, value, files ):
-    """The value of -w or -t (by long name): as given with '=', or else the
-    argument right after the option, if more arguments which are not options
-    follow (the files, as a histogram is given before them), or None. files
-    is the list of the arguments which are not options, as (the long name of
-    the option right before it, or None, argument), from which the value is
-    removed."""
     if value is not None:
         return value
     i = next( ( i for i, ( after, _ ) in enumerate(files) if after == name ), None )

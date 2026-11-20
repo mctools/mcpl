@@ -19,10 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""Per-particle userdata (MCPL format version 4): parsing of layouts like
-"temp:float32:K,origin:int32,tags:uint8[3]" (with the same rules and error
-messages as the C library), the corresponding numpy dtypes, and the units of
-the fields."""
+#Per-particle userdata layouts (MCPL format version 4): parsing, with the
+#same rules and error messages as the C library, numpy dtypes, and units.
 
 __all__ = []
 
@@ -55,7 +53,6 @@ _power_error = ( 'invalid power (powers are single digits from 2 to 9 or -1 to'
                  ' -9, like cm^2 or MeV^-1)' )
 
 def _unit_error( unit ):
-    """Reason for a unit of a field being invalid (or None if it is valid)"""
     #(common ways of writing units, which are not used here):
     if '(' in unit or ')' in unit:
         return ( 'parentheses are not allowed in units (give each unit its own'
@@ -86,7 +83,6 @@ def _unit_error( unit ):
     return None
 
 def _parse_error( layout ):
-    """Reason for a layout being invalid (or None if it is valid)"""
     if not layout:
         return 'empty layout'
     names = set()
@@ -139,8 +135,6 @@ def _parse_error( layout ):
     return None
 
 def _split_fields( layout ):
-    """The fields of a (valid) userdata layout, as (name, type, number of
-    values or None, unit or None)"""
     res = []
     for fld in layout.split(','):
         name, _, typespec = fld.partition(':')
@@ -150,14 +144,9 @@ def _split_fields( layout ):
     return res
 
 def userdata_fields( layout ):
-    """The fields of a (valid) userdata layout, as (name, type, number of
-    values, or None for fields of one value)"""
     return [ f[:3] for f in _split_fields(layout) ]
 
 def userdata_dtype( layout ):
-    """Numpy dtype (in native byte order) for the userdata of one particle,
-    with a field for each field of the layout. An MCPLError is raised for
-    invalid layouts."""
     dt = _cache.get(layout)
     if dt is None:
         err = _parse_error( layout ) if isinstance(layout,str) else 'not a string'
@@ -171,17 +160,13 @@ def userdata_dtype( layout ):
     return dt
 
 def userdata_units( layout ):
-    """The units of the fields of the layout, as {name : unit}, with None for
-    fields without a unit (e.g. {'temp': 'K', 'n': None})"""
     userdata_dtype(layout)#(checks the layout)
     return { name : unit for name, _, _, unit in _split_fields(layout) }
 
 def _exact_ints( v, base ):
-    """Plain Python integers (single numbers or lists) as an array of the
-    integer type base, so they are not converted to floating point numbers
-    (which can not represent all 64 bit integers exactly). Other values are
-    returned as arrays as usual (checked by the caller), and None is returned
-    for integers outside the range of base."""
+    #Plain Python integers go directly to the integer type, since floating
+    #point numbers can not represent all 64 bit integers exactly. Returns None
+    #for integers outside the range of base.
     if isinstance(v, np.ndarray):
         return v
     def all_ints( x ):
@@ -198,13 +183,6 @@ def _exact_ints( v, base ):
     return np.array(v, dtype=base) if in_range(v) else None
 
 def userdata_array( value, layout, what = 'userdata' ):
-    """Convert userdata given as a dict of field values (e.g. {'temp':temps})
-    or a numpy structured array (or record) with fields of the layout into a
-    structured array of the dtype of the layout, with missing fields being
-    zero. Values can be given for all particles (arrays with the particles
-    as first dimension), or for a single one (which then applies to all
-    particles). Returns the array and the number of particles (1 if all
-    values are for a single particle)."""
     dt = userdata_dtype(layout)
     if isinstance(value,(np.ndarray,np.void)) and value.dtype.names:
         fields = { k : value[k] for k in value.dtype.names }

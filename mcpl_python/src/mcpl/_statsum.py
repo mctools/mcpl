@@ -19,7 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""Encoding and decoding of stat:sum: comments."""
+#Parsing and checking of stat:sum: comments, and their scaling for
+#extracted particles.
 
 __all__ = ['encode_stat_sum', 'is_valid_stat_sum_key']
 
@@ -68,8 +69,6 @@ def is_valid_stat_sum_key( key ):
         return 'a' <= k0 <= 'z'
 
 def _statsum_syntax_error( comment ):
-    """Error message for invalid "stat:sum:..." comment (bytes), with the same
-    reasons as given by the C library"""
     def reason():
         c = comment[len(b'stat:sum:'):]
         i = c.find(b':')

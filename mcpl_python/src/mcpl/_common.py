@@ -19,7 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""MCPLError, the version, and small helpers used by the other modules."""
+#MCPLError, the version, and small helpers used by the other modules.
 
 __all__ = ['MCPLError']
 
@@ -55,9 +55,6 @@ def _native_endianness():
     return 'L' if sys.byteorder == 'little' else 'B'
 
 def _parse_count( text ):
-    """The whole number which the text gives, as digits (like 1000) or as a
-    decimal number which is a whole number (like 1e8 or 2.5e3), or None if it
-    gives none (also for texts like 1,000)"""
     import re
     #(not more than 64 bits, as in C):
     if re.fullmatch(r'[0-9]+',text):

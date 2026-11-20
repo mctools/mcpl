@@ -19,10 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""The plots of the histograms of _histfill, as figures (see _figures, which
-the plotting module shows and saves). This module does not use the plotting
-module (so it can be used where plots are never shown, like in background
-threads)."""
+#The figures of the histograms of _histfill. Does not use the plotting
+#module (so it can be used where plots are never shown, like in threads).
 
 __all__ = []
 
@@ -39,12 +37,9 @@ from ._numpy import np
 
 
 def figure( h ):
-    """Figure with the plot of the histogram h (of _histfill)"""
     return Figure( panels = [ panel(h) ] )
 
 def panel( h ):
-    """Panel with the plot of the histogram h (of _histfill), with the
-    logarithmic scales of its options (see the histogram strings)"""
     for cls, fct in ( ( _Hist1DData, _hist1d_panel ), ( _HistDiscreteData, _bars_of ),
                       ( _Hist2DData, _hist2d_panel ), ( _PointSet3DData, _points3d_panel ) ):
         if isinstance(h,cls):
@@ -89,8 +84,6 @@ def _points3d_panel( h ):
     return p
 
 def points_note( h ):
-    """What the points of a 3D plot (the result of _PointSet3DFiller) are: all
-    particles, or which of them"""
     n = sum( len(p) for p in h.groups.values() )
     if n >= h.nparticles:
         return f'all {h.nparticles:,} particles'
@@ -98,10 +91,6 @@ def points_note( h ):
     return f'{n:,} of {h.nparticles:,} particles, chosen at random {how}'
 
 def _xlabel( histograms ):
-    """The label of the x axis of a plot of the (1D) histograms: their
-    expression with its unit and note (see _DomainNote), or those of each
-    one if they differ, and the part of the weights (or particles) outside
-    the plot range, if any"""
     labels = dict.fromkeys( _with_unit(h.expression,h.unit,h._plot_notes.get('x',h.note))
                             for h in histograms )
     label = ', '.join(labels)
@@ -112,9 +101,6 @@ def _xlabel( histograms ):
     return label
 
 def _log_scale( flag, arrays ):
-    """Whether values (the arrays) get a logarithmic scale with the flag (of
-    the option logy): if it is on, or with 'auto', if their positive values
-    span more than two decades"""
     if flag != 'auto':
         return bool(flag)
     v = np.concatenate([ np.ravel(a) for a in arrays ]) if len(arrays) else np.zeros(0)
@@ -122,9 +108,6 @@ def _log_scale( flag, arrays ):
     return bool(len(v)) and _auto_logx(v.min(),v.max())
 
 def _bars_panel( labels, values, colors, logy, title = None, xlabel = None, ylabel = None ):
-    """Panel with horizontal bars, whose labels show their fractions of the
-    total, with a logarithmic scale of the bars if logy is True (or 'auto', if
-    suitable for the values)"""
     total = float(sum(values))
     if total > 0:
         labels = [ f'{lab} ({100.0*v/total:.2f}%)' for lab, v in zip(labels,values) ]

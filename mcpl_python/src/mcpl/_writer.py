@@ -20,8 +20,6 @@
 ################################################################################
 
 
-"""Writing of MCPL files."""
-
 __all__ = ['MCPLOutFile', 'gzip_file']
 
 import os
@@ -52,11 +50,7 @@ from ._records import (
 
 
 def _outfile_name(filename):
-    """The name of the file which MCPLOutFile writes for a filename, and whether
-    it is gzipped when closed (like in the C API): the filename with ".mcpl"
-    appended unless it already ends with ".mcpl", or for names ending with
-    ".mcpl.gz" the name without ".gz". Other names ending with ".gz" are
-    refused."""
+    #Same rules as the C API.
     if filename.endswith('.mcpl.gz'):
         return filename[:-3], True
     if filename.endswith('.gz'):
@@ -65,9 +59,6 @@ def _outfile_name(filename):
     return ( filename if filename.endswith('.mcpl') else filename + '.mcpl' ), False
 
 def _check_new_output( fn, gzip, allow_overwrite ):
-    """Error if an output file written as fn (and gzipped into fn.gz when gzip
-    is set) would overwrite an existing file, unless allowed (like in the C
-    API)"""
     import os
     if allow_overwrite:
         return
@@ -80,9 +71,6 @@ def _check_new_output( fn, gzip, allow_overwrite ):
         raise MCPLError(f'The output file "{fn}" already exists')
 
 def _check_merge_output( file_output, files, allow_overwrite ):
-    """Error unless the output file of a merge can be created (like in the C
-    API): an output file which is (or is written via) one of the input files
-    is always refused, and existing files unless allow_overwrite"""
     fn, gzip = _outfile_name(file_output)
     for f in files:
         if _is_same_file(fn, f) or ( gzip and _is_same_file(fn + '.gz', f) ):
@@ -341,8 +329,6 @@ class MCPLOutFile:
                             ' bytes zero)')
 
     def _userdata_arg(self, value, fctname):
-        """Userdata given to add_particles or add_particle, as a structured
-        array (and the number of particles)"""
         if self._udlayout is None:
             raise MCPLError(f'{fctname} called with userdata for a file without'
                             ' userdata (see enable_userdata)')
@@ -571,8 +557,6 @@ class MCPLOutFile:
         self._opt_singleprec = not enable
 
     def _check_editable(self, what, problem = None):
-        """Raise MCPLError unless the header was copied with
-        transfer_metadata(..., editable=True), so its settings may change"""
         if not self._editable:
             raise MCPLError(f'{what} {problem}' if problem else
                             f'{what} can only be used after'
@@ -723,8 +707,6 @@ class MCPLOutFile:
             self._editable = True
 
     def _fmt(self):
-        """The format of the particle records (fixed when the header is
-        written)"""
         if self._format is not None:
             return self._format
         fmt = _RecordFormat(self._opt_singleprec,self._opt_polarisation,
@@ -1003,8 +985,6 @@ class MCPLOutFile:
             self._flush_pending()
 
     def _check_unstored(self, get, universal = True):
-        """Refuse values of fields (get(name) gives the values, or None) which
-        the file does not store, as mcpl_add_particle (see add_particles)"""
         def first_bad( name, ok ):
             v = get(name)
             if v is None:
@@ -1124,7 +1104,6 @@ class MCPLOutFile:
         self._write_records(arr)
 
     def _abort(self):
-        """Close and remove the (unfinished) file, after an error"""
         if self._fh is not None:
             fh, self._fh = self._fh, None
             fh.close()
@@ -1137,9 +1116,6 @@ class MCPLOutFile:
         self._close()
 
     def _close( self, gzip_errors = True ):
-        """Close the file. For names ending with .mcpl.gz, problems compressing
-        the file are errors if gzip_errors is True, and are otherwise printed
-        (returning False)."""
         if self._fh is None:
             return True
         try:
@@ -1170,8 +1146,6 @@ class MCPLOutFile:
                         ' properly)')
 
 class _DryRunHandle:
-    """Stands in for the file handle of an MCPLOutFile in dry-run mode,
-    discarding everything written to it."""
     def write(self, data):
         pass
     def flush(self):
@@ -1193,9 +1167,6 @@ def gzip_file(filename):
     return problem is None
 
 def _gzip( filename, allow_overwrite ):
-    """Compress the file like gzip_file, returning a description of the problem
-    (or None if successful). An existing file with .gz appended is only
-    overwritten if allow_overwrite is True."""
     import gzip
     import pathlib
     import shutil
@@ -1224,6 +1195,5 @@ def _broadcast_userdata( udarr, n ):
     return np.broadcast_to(udarr,(n,))
 
 def _decode( b ):
-    """Decode bytes from the header like MCPLFile does"""
     return b.decode('utf-8','replace')
 

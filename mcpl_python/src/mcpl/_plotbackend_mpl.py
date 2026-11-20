@@ -19,8 +19,6 @@
 ##                                                                            ##
 ################################################################################
 
-"""Plotting backend using matplotlib."""
-
 __all__ = []
 
 import functools
@@ -33,8 +31,6 @@ from ._plotbackend import PlotBackend, numbered_filenames
 
 
 class Backend(PlotBackend):
-    """Plotting with matplotlib (in windows with the backend of matplotlib
-    chosen as usual, e.g. with the MPLBACKEND environment variable)."""
     name = 'matplotlib'
     formats: ClassVar[tuple] = ( 'pdf', 'png', 'svg' )
     requirement = 'matplotlib'
@@ -118,9 +114,6 @@ class Backend(PlotBackend):
         return draw_figure(figure,None if saving else self._plt)
 
 def draw_figure( figure, plt = None, logo = True ):
-    """The figure (see _figures) drawn as a matplotlib figure: one of
-    pyplot (plt), or else one which pyplot does not manage (for saving it),
-    with the MCPL logo if logo is set"""
     big = figure.nrows * figure.ncols > 1
     figsize = (15,8.5) if big else (8,6)
     if plt is None:
@@ -142,8 +135,6 @@ def draw_figure( figure, plt = None, logo = True ):
     return fig
 
 def _draw_axes( fig, axlist, figure ):
-    """Draw the panels of the figure on the axes (of the matplotlib figure
-    fig), hiding the axes which are not needed"""
     import matplotlib.ticker
     for i, panel in enumerate(figure.panels[:len(axlist)]):
         #(3D plots need axes with a 3D projection, instead of those made):
@@ -164,8 +155,6 @@ def _draw_axes( fig, axlist, figure ):
         ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 
 def _draw_panel( fig, ax, panel, several = False ):
-    """Draw the panel on the axes ax (with fewer labels on colour bars if one of
-    several)"""
     import matplotlib.colors
     import matplotlib.ticker
     has_legend = False
@@ -251,11 +240,9 @@ def _draw_panel( fig, ax, panel, several = False ):
     ax.grid(alpha=0.3)
 
 def _positive( interval ):
-    """Whether the interval of the data (lo, hi) has positive values"""
     return bool( np.isfinite(interval[1]) and interval[1] > 0 )
 
 def _has_decade( lo, hi ):
-    """Whether there is a power of 10 between lo and hi (lo > 0)"""
     import math
     return math.floor(math.log10(hi)) >= math.ceil(math.log10(lo))
 
@@ -263,13 +250,10 @@ _logo_inches = 0.4#(height of the logo, in inches)
 _logo_margin = 0.06#(margin around the logo, in inches)
 
 def logo_height( fig ):
-    """The height of the logo with its margins, as a fraction of the height of
-    the matplotlib figure"""
     return ( _logo_inches + 2 * _logo_margin ) / fig.get_figheight()
 
 @functools.cache
 def _logo_image():
-    """The MCPL logo as an image for matplotlib (decoded once, read-only)"""
     import io
 
     import matplotlib.image
@@ -280,8 +264,6 @@ def _logo_image():
     return img
 
 def add_logo( fig, left = False ):
-    """Add the MCPL logo at the top right (or left) of the matplotlib
-    figure"""
     img = _logo_image()
     fw, fh = fig.get_figwidth(), fig.get_figheight()
     w = _logo_inches * img.shape[1] / img.shape[0]

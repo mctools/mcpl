@@ -19,7 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""Conversion of MCPL files to a simple ASCII-based text format."""
+#Conversion of MCPL files to a simple ASCII-based text format.
 
 
 __all__ = ['convert2ascii']

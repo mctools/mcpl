@@ -20,8 +20,8 @@
 ################################################################################
 
 
-"""The conversion of particle fields to the records of MCPL files (with their
-checks), when writing."""
+#The conversion of particle fields to the records of MCPL files being
+#written, with their checks.
 
 __all__ = []
 
@@ -42,9 +42,6 @@ _fields_all = frozenset( [ v for v,_ in _fields_vector ]
 
 
 class _RecordFormat:
-    """The particle records of a file being written: its options (the universal
-    pdgcode and weight, 0 if not used, and the dtype of the userdata, or None),
-    the dtype of the records, and the packing and checks of particles"""
     def __init__( self, singleprec, polarisation, universalweight, universalpdgcode,
                   userflags, userdata ):
         self.singleprec, self.polarisation = singleprec, polarisation
@@ -54,11 +51,7 @@ class _RecordFormat:
                                   universalpdgcode,userflags,userdata)
 
     def pack(self, n, cols, validate = True, packed_ekindir = None):
-        """Serialise particle data (dictionary of scalars or arrays of length n)
-        into structured array, exactly like the C library. The particles are
-        checked first if validate is True, and packed_ekindir gives the packed
-        kinetic energies and directions (uve1, uve2, uve3) to use as they are,
-        e.g. those of another file."""
+        #(exactly as the C library packs them)
         def col(name,default=0.0):
             v = cols.get(name)
             if v is None:
@@ -105,9 +98,6 @@ class _RecordFormat:
         return arr
 
     def validate(self, n, col):
-        """Raise MCPLError for the first invalid particle (and its first failed
-        check), like the C library does. The particle fields are given as
-        col(name) arrays of length n."""
         cols = _Columns(n,col)
         checks = [ ( m, f'attempting to add particle with NaN or infinite {name}' )
                    for name, m in _nonfinite_masks(cols,self.polarisation,
@@ -135,9 +125,7 @@ class _RecordFormat:
         _raise_first_failure(checks)
 
     def validate_one(self, v, ekin, time, weight):
-        """Like validate, for a single particle with values given as Python
-        floats (v being the position, direction, and polarisation), which is
-        much faster than numpy for single values."""
+        #(with Python floats, much faster than numpy for single particles)
         x, y, z, ux, uy, uz, polx, poly, polz = v
         groups = [ ('position',(x,y,z)), ('direction',(ux,uy,uz)) ]
         if self.polarisation:
@@ -174,9 +162,6 @@ class _RecordFormat:
         cols['ekin'] = ekin_from_wavelength( cols.pop('wavelength'), pdgcode )
 
 def collect_fields( fields ):
-    """The particle fields given as keyword arguments (see
-    MCPLOutFile.add_particles), as a dictionary of arrays of the components,
-    with their common length"""
     unknown = set(fields) - _fields_all
     if unknown:
         raise TypeError('Unknown particle field(s): '
@@ -222,7 +207,6 @@ def collect_fields( fields ):
 
 
 class _Columns:
-    """Block-like view of particle fields given by col(name)"""
     def __init__( self, n, col ):
         self._n, self._col = n, col
     def __len__( self ):
@@ -235,8 +219,6 @@ class _Columns:
 _float32_overflow = float.fromhex('0x1.ffffffp+127')
 
 def _int_field( name, v, lo, hi ):
-    """Integer value of a single particle field (like the checks of integer
-    arrays in collect_fields)."""
     if not isinstance(v,(int,np.integer)):
         f = float(v)
         if not f.is_integer():
@@ -248,9 +230,6 @@ def _int_field( name, v, lo, hi ):
     return v
 
 def _raise_first_failure( checks ):
-    """Raise MCPLError for the first particle failing any of the checks (masks
-    and messages, which can also be functions of the particle index), with the
-    message of the first check it fails."""
     checks = [ ( np.asarray(m,dtype=bool), msg ) for m, msg in checks ]
     failing = [ int(np.argmax(m)) for m, _ in checks if m.any() ]
     if not failing:

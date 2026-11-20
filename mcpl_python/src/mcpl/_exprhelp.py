@@ -19,9 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""Descriptions of the names which can be used in expressions and histogram
-strings (short ones for completion while typing, long ones for the help), and
-the help texts of mcpltool -p help, -E help, and --hist-help."""
+#Descriptions of the names usable in expressions and histogram strings
+#(for completion and help), and the help of -e help and --hist-help.
 
 __all__ = []
 
@@ -387,7 +386,6 @@ examples = {
 }
 
 def example_rows( topic ):
-    """All examples of the topic, as (expression, what it does)"""
     return [ row for _, _, rows in examples[topic] for row in rows ]
 
 _intro = {
@@ -444,8 +442,6 @@ _topic_groups = {
 }
 
 def _help_blocks( topic ):
-    """Help for -p help ('pick'), -E help ('edit'), or --hist-help ('hist'), as
-    blocks (see _helptext)"""
     head, tail = _intro[topic]
     opt = { 'pick' : '-p', 'edit' : '-E', 'hist' : '-w' }[topic]
     blocks = [ ( 'text', head ) ]
@@ -465,12 +461,10 @@ def _help_blocks( topic ):
     return blocks
 
 def _help_text( topic ):
-    """Help text for -p help ('pick'), -E help ('edit') or --hist-help ('hist')"""
     from ._helptext import plain_text
     return plain_text(_help_blocks(topic))
 
 def _short_hint( name ):
-    """Short description of a name (for completion), or None"""
     for _, n, short, _ in _hints:
         if n.split('(')[0].split('=')[0] == name:
             return short

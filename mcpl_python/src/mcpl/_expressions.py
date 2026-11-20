@@ -19,8 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""Particle expressions (picks and edits), which are evaluated with numpy
-on blocks of particles."""
+#Particle expressions (edit expressions and values): parsed, checked, and
+#normalised once, then evaluated with numpy on blocks of particles.
 
 __all__ = [ 'ParticleEdit', 'ParticleFilter', 'ParticleValue' ]
 
@@ -61,11 +61,6 @@ from ._physics import (
 
 
 def _expr_canonical( expr, edit = False ):
-    """The normalised form of an expression (or of the statements of an edit,
-    or of a pick with statements), generated from its parsed form: the same
-    for all ways of writing it which are parsed the same, e.g. "ekin/MeV" and
-    "(ekin) / MeV", or "25meV" and "25.0 meV". Raises MCPLError for invalid
-    syntax."""
     expr = _expr_normalise(expr)
     parts = _split_statements(expr,positions = True)
     if not edit and len(parts) == 1:
@@ -75,10 +70,6 @@ def _expr_canonical( expr, edit = False ):
                      for part, pos in parts )
 
 def _check_conditions( node, expr ):
-    """Raise MCPLError where a PDG code is used as a condition (in the
-    expression of a pick, or a part of it combined with and, or, and not), as
-    in "neutron" or "pdgcode and x > 0cm", which would be true for all
-    particles (other integers can be conditions, as in userflags & 0x10)"""
     if isinstance(node,ast.BoolOp):
         for v in node.values:
             _check_conditions(v,expr)
@@ -193,8 +184,6 @@ class ParticleFilter:
         return f'ParticleFilter({self._expr!r})'
 
 def _values( q, block ):
-    """The values of an evaluated expression (a _Q) for each particle of the
-    block (with 1 and 0 for true and false)"""
     v = np.asarray(q.v)
     if v.dtype == bool:
         v = v.astype(float)
@@ -236,14 +225,9 @@ class ParticleValue:
         return f'ParticleValue({self._expr!r})'
 
 def _assignable_fields():
-    """The fields (and vectors, like pos) which edits can assign"""
     return tuple( f for f in _expr_fields if f != 'fileidx' ) + tuple(_expr_vectors)
 
 class _Statements:
-    """Statements separated by ";", which edits are made of (see ParticleEdit),
-    and which picks can have before their condition (see ParticleFilter), as
-    in "r = hypot(x,y); r > 2cm", where they can only assign variables. They
-    are parsed once, and run on blocks of particles by run()."""
     _assignable = _assignable_fields()
 
     def __init__( self, expression, pick = False ):
@@ -276,7 +260,6 @@ class _Statements:
 
     @staticmethod
     def _is_assignment( part ):
-        """Whether the text is an assignment (as of a variable)"""
         try:
             stmt = _expr_parse(part, mode = 'exec', units = _expr_units).body
         except MCPLError:
@@ -284,7 +267,6 @@ class _Statements:
         return len(stmt) == 1 and isinstance(stmt[0],( ast.Assign, ast.AugAssign ))
 
     def _check_var( self, name, pick ):
-        """Check that a variable can have the name"""
         if name in _expr_fields:
             raise MCPLError(f'{name} (the position of the particles in the'
                             f' file) can not be changed, in "{self.text}"')
@@ -298,7 +280,6 @@ class _Statements:
                             ' constants, or functions can be used for variables)')
 
     def _parse( self, part, pos, pick ):
-        """Parse a statement (in a pick, only assignments of variables)"""
         variables = self.variables
         tree = _expr_parse(part, mode = 'exec', context = ( self.text, pos ), units = _expr_units)
         stmt = tree.body[0] if len(tree.body) == 1 else None
@@ -393,8 +374,6 @@ class _Statements:
         return ( fname, angle )
 
     def _check_angle( self, fname, node ):
-        """Plain numbers (other than 0) as angles of rotations are refused, as
-        they are easily meant as degrees (rotate_x(90) instead of 90deg)"""
         v = node.operand if isinstance(node,ast.UnaryOp) and isinstance(node.op,(ast.USub,ast.UAdd)) else node
         if ( isinstance(v,ast.Constant) and isinstance(v.value,(int,float))
              and not isinstance(v.value,bool) and v.value != 0 ):
@@ -404,7 +383,6 @@ class _Statements:
 
     @functools.cached_property
     def fields( self ):
-        """The particle fields used (including fileidx)"""
         exprs, names = [ self.condition ] if self.condition is not None else [], set()
         for st in self.statements:
             for v in st[1:]:
@@ -418,8 +396,6 @@ class _Statements:
 
     @functools.cached_property
     def modified( self ):
-        """Names of the fields which the statements can modify (ekin for
-        assignments of the wavelength)"""
         mod = set()
         for st in self.statements:
             if st[0] == 'assign' and st[1] in self._assignable:
@@ -436,9 +412,6 @@ class _Statements:
         return frozenset(mod)
 
     def run( self, ev, modified ):
-        """Run the statements with the evaluator ev (of a block), which gets
-        the values of the variables and of the changed fields in its state,
-        adding the names of the changed fields to the set modified"""
         state = ev.state
         for st in self.statements:
             if st[0] == 'assign':
@@ -485,7 +458,6 @@ class _Statements:
                     state[b] = _Q(rb + 0.0, vb.d)
                     modified.update((a,b))
     def _assign_field( self, ev, name, q, modified ):
-        """Assign the value q to the field"""
         d = _expr_field_dims.get(name)
         if q.d not in ( d, _dim_unknown ) and not q.zero:
             what = _dimstr(q.d) if q.d is None else f'value with {_dimstr(q.d)}'
@@ -506,8 +478,6 @@ class _Statements:
         modified.add(name)
 
     def int_field_values( self, name, v ):
-        """Values for pdgcode or userflags, which must be integers in the range
-        of their types (int32 and uint32)"""
         v = np.asarray(v)
         if v.dtype.kind not in 'iub' and not np.all( np.round(v) == v ):
             raise MCPLError(f'Non-integer values assigned to {name} in'
@@ -519,8 +489,6 @@ class _Statements:
         return v.astype(info.dtype)
 
     def _rotate_by_matrix( self, ev, fname, args, modified ):
-        """Rotate the positions, directions, and polarisations with the matrix
-        of rotate_around or rotate_frame (see _rotation_matrix)"""
         qs = [ ev(a.tree) for a in args ]
         #(3D vectors, and the angle of rotate_around):
         values = []
@@ -552,7 +520,6 @@ class _Statements:
                 modified.add(c)
 
     def _set_wavelength( self, ev, wl, modified ):
-        """Set kinetic energy from wavelength (given in cm)"""
         pdg = np.asarray(ev.name('pdgcode').v)
         if not np.all( np.isin( pdg, _wavelength_pdgcodes ) ):
             raise MCPLError('wavelength can only be assigned to neutrons'
@@ -566,8 +533,6 @@ class _Statements:
         modified.add('ekin')
 
 def _split_statements( expr, positions = False ):
-    """The statements separated by ";" (outside parentheses) of an edit or a
-    pick (with their positions in it, if positions is set)"""
     parts, depth, start = [], 0, 0
     for i, c in enumerate(expr):
         if c in '([':
@@ -670,11 +635,8 @@ class ParticleEdit:
         return f'ParticleEdit({self._expr!r})'
 
 def _quantity_functions( coords ):
-    """Functions calculating the values of expressions for a block, given as a
-    dictionary of names and expressions. Each function returns the values (an
-    array) and their dimension (powers of length, energy, time and
-    temperature, in which the values are in the units of MCPL: cm, MeV, ms
-    and K, or None for values without units)."""
+    #Each function returns (values, dimension), with values in cm, MeV, ms,
+    #and K.
     if isinstance(coords,str) or not hasattr(coords,'items'):
         raise MCPLError('The coords parameter must be a dictionary of'
                         ' coordinate names and expressions')
@@ -691,8 +653,6 @@ def _quantity_functions( coords ):
     return res
 
 def _as_expression( cls, expr ):
-    """The expression as an object of the class (ParticleFilter, ParticleEdit
-    or ParticleValue) if it is a text, else as given (e.g. None)"""
     return cls(expr) if isinstance(expr,str) else expr
 
 def _as_filter(pick):

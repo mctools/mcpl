@@ -19,8 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""Plotting backend for unit tests, which prints a description of the figures
-instead of drawing them."""
+#Plotting backend for unit tests, printing descriptions of the figures.
 
 __all__ = []
 
@@ -78,8 +77,6 @@ def describe( figures ):
     return '\n'.join(lines)
 
 class Backend(PlotBackend):
-    """Prints a description of figures (show) or writes it to a file
-    (save)."""
     name = 'test'
     formats: ClassVar[tuple] = ( 'txt', 'pdf', 'png', 'svg' )
 

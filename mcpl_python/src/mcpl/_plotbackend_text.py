@@ -19,10 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""Plotting backends drawing figures as text, with ASCII characters or with
-Unicode characters (block elements, box drawing, and braille dots, which give
-smoother plots), for showing plots in a terminal (in colour, if the terminal supports
-it) or saving them in text files."""
+#Plotting backends drawing figures as text (ASCII, or Unicode with braille
+#dots), for terminals (in colour, if supported) or text files.
 
 __all__ = []
 
@@ -52,7 +50,6 @@ from ._termcolor import _check_setting, _curve_rgb, _map_rgb, _ncolors, _paint
 
 
 class _Chars:
-    """Characters used for drawing"""
     def __init__( self, fill, hfill, shades, markers, vline, hline, origin,
                   ytick, xtick ):
         self.fill = fill#vertical fill: "" (empty), partial levels..., full
@@ -93,15 +90,13 @@ _marker_step = 8
 _ansi_re = re.compile('\x1b\\[[0-9;]*m')
 
 def _significant( v ):
-    """Mask of the positive values of the array, ignoring the tiny ones left by
-    rounding errors when bins are resampled to the characters"""
+    #(ignoring the tiny values left by rounding when bins are resampled to
+    #the characters)
     v = np.asarray(v,dtype=float)
     vmax = v.max() if v.size else 0.0
     return v > ( 1e-10 * vmax if vmax > 0 else 0.0 )
 
 def _legend_columns( entries, width ):
-    """Lines of the legend entries ((text, visible width) pairs), in as many
-    aligned columns as fit in the width"""
     colw = max( w for _, w in entries ) + 3
     ncol = max( 1, min( len(entries), ( width + 3 ) // colw ) )
     lines = []
@@ -123,8 +118,8 @@ def _fmt_y( v ):
     return s if len(s) <= _ylw else f'{v:.2g}'
 
 def _width( text ):
-    """Width of the text in the terminal (the bars of antiparticle symbols, like
-    those of _particles, are combining characters, which take no space)"""
+    #The bars of antiparticle symbols are combining characters, which take
+    #no space:
     return sum( 1 for ch in _ansi_re.sub('',text) if not unicodedata.combining(ch) )
 
 def _center( text, width ):
@@ -136,8 +131,6 @@ def _stdout_encoding():
     return getattr(sys.stdout,'encoding',None) or 'ascii'
 
 def _can_encode( c, other = '' ):
-    """Whether all the characters (of c, and the other ones) can be written to
-    standard output"""
     enc = _stdout_encoding()
     try:
         ( c.fill + c.hfill + c.shades + c.markers + c.vline + c.hline
@@ -147,12 +140,6 @@ def _can_encode( c, other = '' ):
     return True
 
 class _TextBackend(PlotBackend):
-    """Draws figures as text (with the characters in self._chars), of the
-    given width and height in characters (default is the width of the
-    terminal, up to 250, and a height of 15), and with the colour setting
-    ('auto', 'always', or 'never') of plots shown in the terminal (default
-    'auto': in terminals, unless the NO_COLOR environment variable is set, or
-    always if FORCE_COLOR is set). Files are written without colours."""
     formats: ClassVar[tuple] = ( 'txt', )
     _chars = None
     encoding = 'utf-8'
@@ -178,16 +165,12 @@ class _TextBackend(PlotBackend):
 
     @staticmethod
     def _curve_style( item, k ):
-        """Line style of a curve (see _line_style)"""
         return _line_style(_item_color(item,k))[1]
 
     def resolution( self ):
         return ( self._width - _ylw - 3, self._height )
 
     def _fit_resolution( self, bins ):
-        """Reduce the size of the plots so histograms with the given number of
-        bins (or (nx,ny) for 2D histograms) are drawn with a whole number of
-        columns (and rows) per bin."""
         ncols, nrows = self.resolution()
         nx, ny = bins if isinstance(bins,(tuple,list)) else ( bins, None )
         if nx and nx <= ncols:
@@ -214,9 +197,6 @@ class _TextBackend(PlotBackend):
         return [ filename ]
 
     def draw( self, figure, encoding = None ):
-        """Text representation of the figure, for the encoding (default: that of
-        standard output). The symbols of particles in labels (see _pdg_symbols)
-        are replaced by their names if they can not be written."""
         enc = 'ascii' if self.encoding == 'ascii' else ( encoding or _stdout_encoding() )
         try:
             ''.join(_pdg_symbols.values()).encode(enc)
@@ -277,13 +257,9 @@ class _TextBackend(PlotBackend):
 
     @staticmethod
     def _overlap_matrix( edges, lo, hi, n ):
-        """Matrix (n x nbins) with the fraction of each of the n equal cells
-        between lo and hi which is covered by each bin. Multiplied with the
-        bin values, it gives the average of the values over each cell, i.e.
-        the step function of the histogram resampled to the cells (assuming
-        the contents of each bin to be uniformly distributed inside it). The
-        rows sum to the fraction of the cell covered by any bin (at most 1).
-        Bins can extend to +-infinity (e.g. in log scale)."""
+        #Matrix (n x nbins) of the fraction of each of the n cells covered by each
+        #bin: times the bin values, it gives the histogram resampled to the cells.
+        #Bins can extend to +-infinity (e.g. in log scale).
         edges = np.asarray(edges,dtype=float)
         cellwidth = ( hi - lo ) / n
         bounds = lo + np.arange(n+1) * cellwidth
@@ -300,8 +276,6 @@ class _TextBackend(PlotBackend):
         return frac
 
     def _columns( self, edges, values, lo, hi, log, ncols ):
-        """Values of the columns, i.e. the average of the bin values over each
-        column (NaN for columns outside the range of the bins)"""
         d = self._to_display(edges,log)
         dlo, dhi = self._to_display([lo,hi],log)
         m = self._overlap_matrix(d,dlo,dhi,ncols)
@@ -310,8 +284,6 @@ class _TextBackend(PlotBackend):
         return res
 
     def _yscale( self, panel, allvals ):
-        """Function mapping values to heights (in rows, from 0 to height), and
-        the labels of the y axis (top, bottom)"""
         h = self._height
         v = np.asarray(allvals,dtype=float)
         v = v[np.isfinite(v)]
@@ -341,9 +313,6 @@ class _TextBackend(PlotBackend):
     #Drawing:
 
     def _frame( self, rows, ylabels, ncols, lo, hi, logx, xlabel ):
-        """Add y axis (with labels at top and bottom), x axis with tick labels
-        at the ends and the middle, and the x label, to the rows of the plot
-        area (top row first)"""
         c = self._chars
         top, bottom = ylabels
         lw = _ylw
@@ -425,20 +394,12 @@ class _TextBackend(PlotBackend):
         return out
 
     def _line_sample( self, s, k ):
-        """The legend symbol of the k'th curve drawn with braille dots: a piece
-        of line in its line style (in colour), or with its marker (without
-        colour)"""
         if self._nc:
             return { 'solid' : '\u2501\u2501', 'dashed' : '\u2501 \u2501',
                      'dotted' : '\u2505\u2505' }[self._curve_style(s,k)]
         return f'\u2812{self._marker(k)}\u2812'
 
     def _draw_braille( self, panel, steps, lo, hi, ncols, height, grid ):
-        """Draw the curves on the grid as lines of braille dots (2 by 4 per
-        character). Characters with dots of several curves get the average of
-        their colours, and without colour, the curves have their markers along
-        them (every _marker_step characters, staggered, so the markers of the
-        curves are not on the same columns)."""
         h = self._height
         nx, ny = 2 * ncols, 4 * h
         cells = {}#(row,col) -> [dot bits, indices of the curves]
@@ -481,15 +442,10 @@ class _TextBackend(PlotBackend):
             grid[r][c] = sym
 
     def _marker( self, k ):
-        """Marker symbol of the k'th StepHist of a panel (by position, so the
-        curves of a panel have different markers also with fixed colours)"""
         m = self._chars.markers
         return m[ k % len(m) ]
 
     def _draw_bars( self, panel, item ):
-        """Horizontal bars, with lengths on a logarithmic scale if the panel
-        has one (logx, as the bars are horizontal), from the decade below the
-        smallest value"""
         c = self._chars
         labels = [ ' '.join(str(lab).split()) for lab in item.labels ]
         values = [ float(v) for v in item.values ]
@@ -583,9 +539,6 @@ class _TextBackend(PlotBackend):
         return out
 
 class UnicodeBackend(_TextBackend):
-    """Plots drawn as text with Unicode characters (block elements, box
-    drawing and braille dots), for terminals which can show these characters
-    (files are always written as UTF-8)."""
     name = 'unicode'
     _chars = _unicode
     _halfblocks = True
@@ -597,12 +550,10 @@ class UnicodeBackend(_TextBackend):
         return _can_encode(cls._chars,_unicode_other)
 
 class AsciiBackend(_TextBackend):
-    """Plots drawn as text with ASCII characters only, for any terminal."""
     name = 'ascii'
     _chars = _ascii
     encoding = 'ascii'
 
 class _YPanel:
-    """The y axis of a panel as its x axis (for _xrange)"""
     def __init__( self, panel ):
         self.xlim, self.logx = panel.ylim, panel.logy

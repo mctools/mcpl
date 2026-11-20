@@ -19,8 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""Extracting particles into a new file, as with mcpltool -e, and the output
-file names of mcpltool."""
+#Extracting particles into a new file, as with mcpltool -x (also used by
+#the viewer), and the output file names of mcpltool.
 
 __all__ = []
 
@@ -30,14 +30,11 @@ from ._writer import MCPLOutFile
 
 
 def _shell_arg( expression ):
-    """Expression in double quotes, as a command-line argument"""
     #(enough for sh, bash, zsh, fish, tcsh, cmd, and PowerShell, since the
     #characters which are special inside double quotes are not allowed)
     return f'"{expression}"'
 
 def _range_options( skip, limit, pick, edit ):
-    """The options -l, -s, -p, and -E of mcpltool for the range of particles
-    and the pick and edit (expressions as texts, or None)"""
     opts = ( [ f'-l{limit}' ] if limit else [] ) + ( [ f'-s{skip}' ] if skip else [] )
     for opt, e in ( ('-p',pick), ('-E',edit) ):
         if e is not None:
@@ -45,12 +42,6 @@ def _range_options( skip, limit, pick, edit ):
     return opts
 
 def _statsum_marking( f, skip, limit, pick, edit, keepstatsum = False ):
-    """Why the stat:sum entries of the file f are marked as not available (-1)
-    in a file with its particles in a range (skip and limit), picked and edited
-    (a ParticleFilter and a ParticleEdit, or None): 'positions' when picking
-    particles based on their positions in the file, 'weights' when editing
-    their weights (unless keepstatsum), or None (see the guidelines for
-    stat:sum entries)"""
     if not any( v is not None for v in f.stat_sum.values() ):
         return None
     n = f.nparticles
@@ -62,10 +53,6 @@ def _statsum_marking( f, skip, limit, pick, edit, keepstatsum = False ):
     return None
 
 def _tool_check_outfn( fn, inputs, allow_overwrite = False ):
-    """Usage error message unless the output file of --merge, --forcemerge or
-    --extract can be created, or None if it can. Checked
-    before creating the file, so the output of a failed command can be
-    removed."""
     from ._common import MCPLError
     from ._writer import _check_merge_output
     try:
@@ -75,9 +62,6 @@ def _tool_check_outfn( fn, inputs, allow_overwrite = False ):
     return None
 
 def _mcpltool_close(outfile):
-    """Close the output of --merge, --forcemerge, or --extract, returning its
-    name. If compressing it (for names ending with .mcpl.gz) fails, the
-    uncompressed output is kept, with a warning."""
     if not outfile._gzip_at_close or outfile._dry_run:
         outfile.close()
         return outfile.filename + ( '.gz' if outfile._gzip_at_close else '' )

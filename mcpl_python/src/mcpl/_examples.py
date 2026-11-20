@@ -19,9 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""Example files with many particles, for trying out mcpltool and the mcpl
-Python package (mcpltool --create-examples). The particles are generated
-from simple distributions, not by a simulation."""
+#Example files with many particles (mcpltool --create-examples), from
+#simple distributions, not from a simulation.
 
 __all__ = []
 
@@ -52,16 +51,12 @@ def _isotropic( rng, n ):
     return r*np.cos(phi), r*np.sin(phi), uz
 
 def _cosine_law( rng, n ):
-    """Directions into the +z half-space, distributed as from a surface which
-    emits uniformly (a cosine law)"""
     uz = np.sqrt(rng.random(n))
     phi = rng.uniform(0.0,2*np.pi,n)
     r = np.sqrt(np.maximum(0.0,1.0-uz**2))
     return r*np.cos(phi), r*np.sin(phi), uz
 
 def _neutron_source( rng, n ):
-    """Neutrons leaving the 10cm x 10cm surface of a moderator: cold and
-    thermal Maxwellian spectra, an epithermal 1/E part and a fast tail."""
     kind = rng.choice(4,size=n,p=[0.25,0.40,0.28,0.07])
     ekin = np.empty(n)
     for k,fct in enumerate([
@@ -84,8 +79,6 @@ _target_types = ( ( 2112, 0.55 ), ( 22, 0.30 ), ( 2212, 0.05 ), ( 11, 0.04 ),
                   ( -11, 0.02 ), ( 211, 0.02 ), ( -211, 0.01 ), ( 13, 0.01 ) )
 
 def _target( rng, n ):
-    """Mixed particles leaving the surface of a sphere with a radius of 20cm
-    around a target hit by a proton beam."""
     codes = np.array([ c for c,_ in _target_types ],dtype=np.int32)
     probs = np.array([ p for _,p in _target_types ])
     pdgcode = codes[rng.choice(len(codes),size=n,p=probs/probs.sum())]
@@ -124,9 +117,6 @@ def _target( rng, n ):
 _userdata_layout = 'nscat:uint8,pathlength:float32,origin:uint32'
 
 def _polarised_beam( rng, n ):
-    """Polarised neutrons with a wavelength around 1.8Aa in a beam along z,
-    with userdata: the number of scatterings, the path length (in cm) and the
-    number of the volume where they started."""
     wl = rng.normal(1.8,0.1,n)
     pol = np.array(_isotropic(rng,n)) * rng.uniform(0.5,1.0,n)
     pol[2] = np.abs(pol[2])#(mostly along +z)
@@ -154,9 +144,6 @@ _examples = (
 
 def create_examples( nparticles = None, directory = '.', dry_run = False,
                      allow_overwrite = False ):
-    """Create the example files (each with nparticles particles, default 1
-    million) in directory. Existing files are not overwritten, unless
-    allow_overwrite is True. Returns the list of files created."""
     from ._writer import MCPLOutFile, _check_new_output
     n = _default_nparticles if nparticles is None else nparticles
     if not ( isinstance(n,int) and n > 0 ):

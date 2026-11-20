@@ -19,10 +19,8 @@
 ##                                                                            ##
 ################################################################################
 
-"""The particle types with names: the one table of their PDG codes with names
-for labels, symbols, and colours for plots, and the names which can be used for
-them in expressions (as in mcpltool -p), with their descriptions in the
-help."""
+#The one table of named particle types: their PDG codes, labels, symbols,
+#and colours for plots, and their names in expressions.
 
 __all__ = []
 
@@ -78,22 +76,15 @@ _pdg_colors = { p[0] : p[3] for p in _particles if p[3] is not None }
 _particle_names = { name : p[0] for p in _particles for name, _ in p[4] }
 
 def _particle_name( pdgcode ):
-    """The name of a particle type (a PDG code) in expressions, like neutron
-    (or the code, if it has no name)"""
     return next( ( n for n, p in _particle_names.items() if p == pdgcode ), str(pdgcode) )
 
 def _particle_display_only( pdgcode ):
-    """The value of the histogram option display_only for the particles of a
-    type (a PDG code): its name if it has one (like neutron), else the
-    condition, or None for all"""
     if pdgcode is None:
         return None
     name = _particle_name(pdgcode)
     return name if name in _particle_names else f'pdgcode == {name}'
 
 def _particle_text( pdgcode ):
-    """The name of a particle type (a PDG code) in texts: its name in
-    expressions (like neutron), else in labels (like pi+), else the code"""
     name = _particle_name(pdgcode)
     return _pdg_names.get(pdgcode,name) if name == str(pdgcode) else name
 _particle_help = [ ( name, p[0], descr ) for p in _particles for name, descr in p[4] ]

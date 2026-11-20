@@ -19,8 +19,6 @@
 ##                                                                            ##
 ################################################################################
 
-"""Statistics of the particles in MCPL files."""
-
 __all__ = ['collect_stats', 'dump_stats', 'plot_stats']
 
 import os
@@ -33,9 +31,6 @@ from ._reader import MCPLFile
 
 
 class _PickedFile:
-    """Read-only view of the particles in an MCPLFile picked by an
-    expression (or ParticleFilter), for collect_stats. Also used for files
-    opened with pick or edit (in which case pick can be None)."""
     def __init__(self,mcplfile,pick):
         self._f = mcplfile
         self._flt = None
@@ -57,14 +52,12 @@ class _PickedFile:
 
 
 def _unique_count(a,weights=None):
-    """returns (unique,count) where unique is an array of sorted unique values in a, and count is the corresponding frequency counts"""
     unique, inverse = np.unique(a, return_inverse=True)
     count = np.zeros(len(unique), int if weights is None else np.dtype(type(weights[0])))
     np.add.at(count, inverse, 1 if weights is None else weights)
     return (unique, count)
 
 def _merge_unique_count(uc1,uc2):
-    """merges the results of calling _unique_count on two separate data sets"""
     u = np.append(uc1[0],uc2[0])
     c = np.append(uc1[1],uc2[1])
     restype=(uc1[1][0] if len(uc1[1]) else 0) +(uc2[1][0] if len(uc2[1]) else 0)
@@ -160,12 +153,6 @@ def collect_stats(mcplfile,stats='all',bin_data=True,pick=None):
     return acc.result()
 
 class _StatsAccumulator:
-    """The statistics of collect_stats, collected from the particle blocks
-    given to add1 (first pass, for the ranges of the histograms), and then,
-    after start2, to add2 (second pass). If neither pass is needed, the blocks
-    are instead given to add_weights, if needs_weight_sum. The file (an
-    MCPLFile or a view of one) is only used for its header information."""
-
     def __init__(self,mcplfile,stats='all',bin_data=True):
         #Normal stats (will be used weighted, except for stats about the weight field itself):
         possible_std_stats = set(_possible_std_stats)
@@ -225,7 +212,6 @@ class _StatsAccumulator:
                 sc.add_data(getattr(pb,s),vals_weight)
 
     def start2(self,nparticles):
-        """Prepare for the second pass, for a file with nparticles particles"""
         mcplfile = self._f
         self._n = nparticles
         uw = mcplfile.opt_universalweight

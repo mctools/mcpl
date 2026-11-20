@@ -19,13 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""Showing and saving plots (not part of the public API): the plots are
-described with the Figure, Panel, and item classes of _figures (which hold
-numbers, not graphics objects), and are shown in a window with matplotlib, or
-in the terminal with terminal=True (drawn as text with Unicode characters, or
-else ASCII, or always ASCII with terminal='ascii'). They are saved in files of
-the format given by the extension: .pdf, .png, or .svg (with matplotlib), or
-.txt (as text with Unicode characters)."""
+#Showing and saving figures (of _figures) with the plotting backends.
 
 __all__ = []
 
@@ -39,26 +33,11 @@ def _as_list( figures ):
 
 def show( figures, terminal = False, terminal_width = None, terminal_height = None,
           terminal_color = None ):
-    """Show a Figure (or a list of figures) in a window with matplotlib, or in
-    the terminal if terminal is True (drawn with Unicode characters, or else
-    ASCII) or 'ascii' (with ASCII characters). The size of plots in the
-    terminal is terminal_width and terminal_height characters (default is the
-    width of the terminal, up to 250, and a height of 15), and terminal_color
-    sets whether they are in colour: 'auto' (the default: in terminals,
-    unless the NO_COLOR environment variable is set, or always if FORCE_COLOR
-    is set), 'always', or 'never'."""
     _show_backend(terminal,terminal_width,terminal_height,
                   terminal_color).show(_as_list(figures))
 
 def save( figures, filename, terminal_width = None, terminal_height = None,
           allow_overwrite = False ):
-    """Save a Figure (or a list of figures) in a file, in the format given by
-    the extension of the filename: .pdf, .png, or .svg (with matplotlib), or
-    .txt (as text with Unicode characters, terminal_width and terminal_height
-    characters wide and high, see show()). If the format can only hold one
-    figure, and there are more figures, the files get numbered names (e.g.
-    plot_1.png, plot_2.png). Existing files are only overwritten if
-    allow_overwrite is True. Returns the list of created files."""
     import os
     figures = _as_list(figures)
     backend = _save_backend(filename,terminal_width,terminal_height)

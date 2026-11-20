@@ -19,9 +19,7 @@
 ##                                                                            ##
 ################################################################################
 
-"""The plotting backends which show or save figures: matplotlib (in windows,
-and .pdf, .png, and .svg files) and unicode, or else ascii (in the terminal, and
-.txt files)."""
+#Choosing the plotting backend which shows or saves figures.
 
 __all__ = []
 
@@ -48,8 +46,6 @@ def _backend_class( name ):
 
 @contextlib.contextmanager
 def _forced_backend( name ):
-    """Within the context, plots are shown and saved with the backend of the
-    given name (for unit tests, e.g. 'test', which describes the figures)"""
     global _forced
     old, _forced = _forced, name
     try:
@@ -58,19 +54,12 @@ def _forced_backend( name ):
         _forced = old
 
 def _create( cls, width = None, height = None, color = None ):
-    """Backend object of the class, with the settings of plots in the terminal
-    (if given)"""
     opts = { k : v for k, v in ( ('width',width), ('height',height), ('color',color) )
              if v is not None }
     return cls(**opts)
 
 def _show_backend( terminal = False, width = None, height = None, color = None,
                    hint = '' ):
-    """Backend object for showing plots: in a window with matplotlib, or in the
-    terminal if terminal is True (with unicode, or else ascii, characters) or
-    'ascii' (with ascii characters), with the size (width and height in
-    characters) and the colour setting of plots in the terminal. When plots
-    can not be shown in a window, the error message ends with hint (if given)."""
     if not ( terminal is True or terminal is False or terminal == 'ascii' ):
         raise MCPLError(f'terminal must be True, False, or "ascii" (not {terminal!r})')
     if not terminal:
@@ -98,8 +87,6 @@ _save_formats = { 'pdf' : 'matplotlib', 'png' : 'matplotlib', 'svg' : 'matplotli
                   'txt' : 'unicode' }
 
 def _save_backend( filename, width = None, height = None ):
-    """Backend object for saving plots in filename, for the format given by
-    the extension (with the size of plots in .txt files, if given)"""
     ext = _extension(filename)
     if ext not in _save_formats:
         what = ( f'The file name {filename} has no extension' if not ext else
@@ -121,9 +108,4 @@ def _save_backend( filename, width = None, height = None ):
     return _create(cls,width,height)
 
 def _resolution( terminal = False, width = None, height = None ):
-    """Number of bins which histograms should have to match the resolution of
-    the plots shown (as with show), as a tuple (nx,ny), or None if the
-    backend has no preference. The text backends have a resolution (their
-    numbers of columns and rows), so histograms with that many bins are drawn
-    without any resampling."""
     return _show_backend(terminal,width,height).resolution()
