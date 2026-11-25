@@ -99,6 +99,7 @@
 #include <string.h>
 #include <assert.h>
 #include <math.h>
+#include <float.h>
 #include <limits.h>
 #include <locale.h>
 
@@ -819,6 +820,8 @@ typedef struct MCPL_LOCAL {
   //whether existing files may be overwritten (also when gzipping it):
   int gzip_at_close;
   int allow_overwrite;
+  //Number of values too large for single precision, written as +-FLT_MAX:
+  uint64_t nclamped;
 } mcpl_outfileinternal_t;
 
 #define MCPLIMP_OUTFILEDECODE mcpl_outfileinternal_t * f = (mcpl_outfileinternal_t *)of.internal; assert(f)
@@ -1132,6 +1135,7 @@ MCPL_LOCAL mcpl_outfile_t mcpl_internal_create_outfile_es( const char * filename
   f->nstatsuminfo = 0;
   f->hdr_entries_size = 0;
   f->failed = 0;
+  f->nclamped = 0;
   if ( !mcpl_recalc_psize_es( f, es ) ) {
     mcpl_internal_cleanup_outfile(f);
     return out;
@@ -2220,6 +2224,21 @@ MCPL_LOCAL const char * mcpl_internal_nonfinite_field( const mcpl_particle_t* p,
   return NULL;
 }
 
+//Conversion to single precision of finite values. Values which would round to
+//infinity are written as +-FLT_MAX (and counted in f->nclamped), or as
+//+-infinity if f is NULL. The comparison avoids the undefined behaviour of
+//converting values out of range:
+MCPL_LOCAL float mcpl_internal_tofloat( double v, mcpl_outfileinternal_t * f )
+{
+  const double overflow = 0x1.ffffffp+127;//(FLT_MAX plus half a unit)
+  if ( fabs(v) < overflow )
+    return (float)v;
+  if ( !f )
+    return (float)copysign( INFINITY, v );
+  ++f->nclamped;
+  return (float)copysign( FLT_MAX, v );
+}
+
 MCPL_LOCAL int mcpl_internal_serialise_particle_to_buffer( const mcpl_particle_t* particle,
                                                            const uint8_t * userdata,
                                                            mcpl_outfileinternal_t * f,
@@ -2262,34 +2281,6 @@ MCPL_LOCAL int mcpl_internal_serialise_particle_to_buffer( const mcpl_particle_t
   //to be sure the signbit is set also if ekin=0:
   pack_ekindir[2] = copysign(particle->ekin,pack_ekindir[2]);
 
-  if (f->opt_singleprec) {
-    //Values must not overflow when stored in single precision (except the
-    //first two values of the packed direction, which can legitimately be
-    //infinite):
-    const char * toolarge = NULL;
-    if ( !isfinite((float)particle->position[0])
-         || !isfinite((float)particle->position[1])
-         || !isfinite((float)particle->position[2]) )
-      toolarge = "position";
-    else if ( f->opt_polarisation
-              && ( !isfinite((float)particle->polarisation[0])
-                   || !isfinite((float)particle->polarisation[1])
-                   || !isfinite((float)particle->polarisation[2]) ) )
-      toolarge = "polarisation";
-    else if ( !isfinite((float)particle->ekin) )
-      toolarge = "kinetic energy";
-    else if ( !isfinite((float)particle->time) )
-      toolarge = "time";
-    else if ( !f->opt_universalweight && !isfinite((float)particle->weight) )
-      toolarge = "weight";
-    if ( toolarge ) {
-      char buf[128];
-      snprintf(buf,sizeof(buf),"attempting to add particle with %s too large"
-               " for single precision storage",toolarge);
-      return mcpl_internal_raise_runtime( es, buf );
-    }
-  }
-
   //serialise particle object to buffer:
   unsigned ibuf = 0;
   char * pbuf = &(f->particle_buffer[0]);
@@ -2297,22 +2288,26 @@ MCPL_LOCAL int mcpl_internal_serialise_particle_to_buffer( const mcpl_particle_t
   if (f->opt_singleprec) {
     if (f->opt_polarisation) {
       for (i=0;i<3;++i) {
-        mcpl_internal_wr_float( &pbuf[ibuf], (float)particle->polarisation[i] );
+        mcpl_internal_wr_float( &pbuf[ibuf],
+                                mcpl_internal_tofloat( particle->polarisation[i], f ) );
         ibuf += sizeof(float);
       }
     }
     for (i=0;i<3;++i) {
-      mcpl_internal_wr_float( &pbuf[ibuf], (float)particle->position[i] );
+      mcpl_internal_wr_float( &pbuf[ibuf],
+                              mcpl_internal_tofloat( particle->position[i], f ) );
       ibuf += sizeof(float);
     }
     for (i=0;i<3;++i) {
-      mcpl_internal_wr_float( &pbuf[ibuf], (float)pack_ekindir[i] );
+      //(p0 and p1 of the packed direction become infinite instead):
+      mcpl_internal_wr_float( &pbuf[ibuf],
+                              mcpl_internal_tofloat( pack_ekindir[i], i<2 ? NULL : f ) );
       ibuf += sizeof(float);
     }
-    mcpl_internal_wr_float( &pbuf[ibuf], (float)particle->time );
+    mcpl_internal_wr_float( &pbuf[ibuf], mcpl_internal_tofloat( particle->time, f ) );
     ibuf += sizeof(float);
     if (!f->opt_universalweight) {
-      mcpl_internal_wr_float( &pbuf[ibuf], (float)particle->weight );
+      mcpl_internal_wr_float( &pbuf[ibuf], mcpl_internal_tofloat( particle->weight, f ) );
       ibuf += sizeof(float);
     }
   } else {
@@ -2550,6 +2545,15 @@ MCPL_LOCAL int mcpl_internal_close_outfile_es( mcpl_outfileinternal_t * f,
     //Already failed (and reported), just leave the file unfinished:
     mcpl_internal_cleanup_outfile(f);
     return 1;
+  }
+  if ( f->nclamped ) {
+    char buf[1100];
+    snprintf( buf, sizeof(buf), "MCPL WARNING: %" PRIu64 " value%s too large for"
+              " single precision %s clamped to +-3.4028235e+38 in"
+              " \"%.900s%s\"\n", f->nclamped,
+              f->nclamped == 1 ? "" : "s", f->nclamped == 1 ? "was" : "were",
+              f->filename, f->gzip_at_close ? ".gz" : "" );
+    mcpl_print(buf);
   }
   if ( f->header_notwritten && !mcpl_write_header_es( f, es ) )
     ok = 0;

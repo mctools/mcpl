@@ -202,6 +202,7 @@ class MCPLOutFile:
         self._udlayout = None
         self._editable = False#(see transfer_metadata)
         self._nparticles = 0
+        self._nclamped = 0#(values written as +-FLT_MAX, see _RecordFormat.pack)
         #(key -> [position of comment data in file, value, comment written
         #when the file is closed, which has -1 until then]):
         self._statsuminfo = {}
@@ -786,12 +787,18 @@ class MCPLOutFile:
                 self._fh.write(arr.tobytes())
             self._nparticles += len(arr)
 
+    def _pack(self, n, cols, **kwargs):
+        fmt = self._fmt()
+        arr = fmt.pack(n,cols,**kwargs)
+        self._nclamped += fmt.nclamped_last
+        return arr
+
     def _flush_pending(self):
         if not self._pending:
             return
         pending, self._pending = self._pending, []
         cols = list(zip(*pending))
-        self._write_records( self._fmt().pack( len(pending),
+        self._write_records( self._pack( len(pending),
                                          dict(zip(self._pending_keys,cols)),
                                          validate = False ) )
 
@@ -900,7 +907,7 @@ class MCPLOutFile:
             cols['userdata'] = udarr
         if self._hdr_notwritten:
             self._write_header()
-        arr = self._fmt().pack(n,cols)
+        arr = self._pack(n,cols)
         self._flush_pending()
         self._write_records(arr)
 
@@ -1100,7 +1107,7 @@ class MCPLOutFile:
                 #Reuse packed ekin+direction from the source, to avoid
                 #potentially lossy unpacking+packing:
                 packed = ( data['uve1'], data['uve2'], data['uve3'] )
-            arr = self._fmt().pack(n,cols,packed_ekindir = packed)
+            arr = self._pack(n,cols,packed_ekindir = packed)
         self._flush_pending()
         self._write_records(arr)
 
@@ -1121,6 +1128,12 @@ class MCPLOutFile:
             return True
         try:
             self._flush_pending()
+            if self._nclamped:
+                n = self._nclamped
+                name = self._filename + ( '.gz' if self._gzip_at_close else '' )
+                _warning(f'{n} value{"" if n == 1 else "s"} too large for single precision'
+                         f' {"was" if n == 1 else "were"} clamped to +-3.4028235e+38'
+                         f' in "{name}"')
             if self._hdr_notwritten:
                 self._write_header()
             #The stat:sum values (the file has -1 until now), before nparticles:
