@@ -51,7 +51,25 @@ class _RecordFormat:
                                   universalpdgcode,userflags,userdata)
 
     def pack(self, n, cols, validate = True, packed_ekindir = None):
-        #(exactly as the C library packs them)
+        #(exactly as the C library packs them, also setting nclamped_last)
+        with np.errstate(over='ignore'):
+            arr = self._pack(n,cols,validate,packed_ekindir)
+        self.nclamped_last = 0
+        if self.singleprec:
+            #Finite values too large for single precision became infinite, and
+            #are written as +-FLT_MAX instead (except p0 and p1 of the packed
+            #direction, which can be infinite):
+            fmax = np.finfo(np.float32).max
+            for name in arr.dtype.names:
+                if name in ('uve1','uve2') or arr.dtype[name] != np.float32:
+                    continue
+                m = np.isinf(arr[name])
+                if m.any():
+                    self.nclamped_last += int(np.count_nonzero(m))
+                    arr[name][m] = np.copysign(fmax,arr[name][m])
+        return arr
+
+    def _pack(self, n, cols, validate, packed_ekindir):
         def col(name,default=0.0):
             v = cols.get(name)
             if v is None:
@@ -108,20 +126,6 @@ class _RecordFormat:
                              'attempting to add particle with non-unit direction vector' ) )
             checks.append( ( ekin < 0.0,
                              'attempting to add particle with negative kinetic energy' ) )
-        if self.singleprec:
-            fields = [ ('position',('x','y','z')) ]
-            if self.polarisation:
-                fields.append( ('polarisation',('polx','poly','polz')) )
-            fields += [ ('kinetic energy',('ekin',)), ('time',('time',)) ]
-            if not self.universalweight:
-                fields.append( ('weight',('weight',)) )
-            for name, cs in fields:
-                with np.errstate(over='ignore',invalid='ignore'):
-                    m = np.logical_or.reduce([ np.isfinite(col(c))
-                                               & ~np.isfinite(col(c).astype(np.float32))
-                                               for c in cs ])
-                checks.append( ( m, ( f'attempting to add particle with {name} too'
-                                      ' large for single precision storage' ) ) )
         _raise_first_failure(checks)
 
     def validate_one(self, v, ekin, time, weight):
@@ -140,11 +144,6 @@ class _RecordFormat:
             raise MCPLError('attempting to add particle with non-unit direction vector')
         if ekin < 0.0:
             raise MCPLError('attempting to add particle with negative kinetic energy')
-        if self.singleprec:
-            for name, vals in groups:
-                if name != 'direction' and any( abs(e) >= _float32_overflow for e in vals ):
-                    raise MCPLError(f'attempting to add particle with {name} too'
-                                    ' large for single precision storage')
 
     def resolve_wavelength(self, cols, pdgcode):
         if 'wavelength' not in cols:
@@ -213,10 +212,6 @@ class _Columns:
         return self._n
     def __getattr__( self, name ):
         return self._col(name)
-
-#Doubles which become infinite when converted to single precision (they round
-#up to 2^128, since the largest single precision number has an odd mantissa):
-_float32_overflow = float.fromhex('0x1.ffffffp+127')
 
 def _int_field( name, v, lo, hi ):
     if not isinstance(v,(int,np.integer)):

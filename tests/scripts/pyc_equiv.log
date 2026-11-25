@@ -144,11 +144,16 @@ Script "infinite weight": error: attempting to add particle with NaN or infinite
 Script "NaN in second particle": error: attempting to add particle with NaN or infinite time
 Script "NaN position and ekin": error: attempting to add particle with NaN or infinite position
 Script "NaN ekin and non-unit direction": error: attempting to add particle with NaN or infinite kinetic energy
-Script "x too large for single precision": error: attempting to add particle with position too large for single precision storage
-Script "ekin too large for single precision": error: attempting to add particle with kinetic energy too large for single precision storage
-Script "time too large for single precision": error: attempting to add particle with time too large for single precision storage
-Script "weight too large for single precision": error: attempting to add particle with weight too large for single precision storage
-Script "polarisation too large for single precision": error: attempting to add particle with polarisation too large for single precision storage
+Script "x too large for single precision": ok
+   | MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "out.mcpl"
+Script "ekin too large for single precision": ok
+   | MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "out.mcpl"
+Script "time too large for single precision": ok
+   | MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "out.mcpl"
+Script "weight too large for single precision": ok
+   | MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "out.mcpl"
+Script "polarisation too large for single precision": ok
+   | MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "out.mcpl"
 merge_files "a1.mcpl|a2.mcpl": ok
 merge_files "a1.mcpl|a2.mcpl|a3.mcpl": ok
 merge_files "a2.mcpl|a1.mcpl": ok
