@@ -264,12 +264,6 @@ MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e
 MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "sb_0.mcpl"
 MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "sb_1.mcpl"
 MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "sb_0.mcpl"
-MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "sb_1.mcpl"
-MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "sb_0.mcpl"
-MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "sb_1.mcpl"
-MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "sb_0.mcpl"
-MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "sb_1.mcpl"
-MCPL WARNING: 1 value too large for single precision was clamped to +-3.4028235e+38 in "sb_0.mcpl"
 add_particle and add_particles gave the same results for 370 cases
   Got expected error: pdgcode must be integers
 Invalid arguments of MCPLOutFile leave no file behind:

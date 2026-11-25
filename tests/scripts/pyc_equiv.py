@@ -230,7 +230,7 @@ def test_writer_scripts():
             ok &= compare_script(f'transfer from {src} with options {opts!r}',
                                  script(opts, f'transfer {src}', 'close'))
     for src in ('n_x_nan', 'n_t_inf', 'n_w_nan', 'n_ekin_inf', 'n_dir_nan',
-                'n_dir_inf', 'n_pol_nan', 'n_dir_valid_inf'):
+                'n_dir_inf', 'n_pol_nan', 'n_dir_valid_inf', 'n_w_neg'):
         for opts in ('', 'pol'):
             ok &= compare_script(f'transfer from {src}.mcpl with options {opts!r}',
                                  script(opts, f'transfer {src}.mcpl', 'close'))
@@ -329,6 +329,9 @@ def test_writer_scripts():
                ('infinite ekin', 'particle 0 0 0 0 0 1 0 0 0 inf 0 1 2112 0'),
                ('NaN time', 'particle 0 0 0 0 0 1 0 0 0 1 nan 1 2112 0'),
                ('infinite weight', 'particle 0 0 0 0 0 1 0 0 0 1 0 inf 2112 0'),
+               ('negative weight', 'particle 0 0 0 0 0 1 0 0 0 1 0 -1 2112 0'),
+               ('negative weight in second particle', script(parts(1),
+                                                             'particle 0 0 0 0 0 1 0 0 0 1 0 -0.5 2112 0')),
                ('NaN in second particle', script(parts(1),
                                                  'particle 0 0 0 0 0 1 0 0 0 1 nan 1 2112 0')),
                ('NaN position and ekin', 'particle nan 0 0 0 0 1 0 0 0 nan 0 1 2112 0'),
@@ -395,8 +398,8 @@ def make_inputs():
         shutil.copy(test_data_dir.joinpath('ref',f), input_dir / f)
     for f in ('reffile_1.mcpl', 'reffile_5.mcpl'):
         shutil.copy(test_data_dir.joinpath('reffmt2',f), input_dir / ('fmt2_'+f))
-    #Files with NaN or infinite values, which can not be written with the APIs,
-    #so we modify values in the files:
+    #Files with NaN or infinite values, or negative weights, which can not be
+    #written with the APIs, so we modify values in the files:
     nan, inf = float('nan'), float('inf')
     for name, src, ipart, values in (
             ('n_x_nan', 'b_dp', 1, {'x':nan}),
@@ -406,7 +409,8 @@ def make_inputs():
             ('n_dir_nan', 'a1', 2, {'uve1':nan}),
             ('n_dir_inf', 'a1', 1, {'uve1':inf,'uve2':inf}),
             ('n_pol_nan', 'b_pol', 1, {'poly':nan}),
-            ('n_dir_valid_inf', 'a1', 1, {'uve1':inf}) ):
+            ('n_dir_valid_inf', 'a1', 1, {'uve1':inf}),
+            ('n_w_neg', 'a1', 3, {'w':-1.0}) ):
         set_values(input_dir/f'{src}.mcpl', input_dir/f'{name}.mcpl', ipart, values)
 
 def py_merge_files(out, files):

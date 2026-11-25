@@ -1084,6 +1084,9 @@ class MCPLOutFile:
                                         not self._opt_universalweight).items():
             checks.append( ( m, ( 'add_particles asked to transfer particle with'
                                   f' NaN or infinite {name}' ) ) )
+        if not self._opt_universalweight:
+            checks.append( ( np.asarray(weight) < 0.0, ( 'add_particles asked to transfer'
+                                                         ' particle with negative weight' ) ) )
         _raise_first_failure(checks)
         src_singleprec = ( data.dtype['x'].itemsize == 4 )
         if not ocols and block._fmtversion != 2 and data.dtype == self._fmt().dtype:
