@@ -2272,6 +2272,9 @@ MCPL_LOCAL int mcpl_internal_serialise_particle_to_buffer( const mcpl_particle_t
   if (particle->ekin<0.0)
     return mcpl_internal_raise_runtime( es, "attempting to add particle with"
                                         " negative kinetic energy" );
+  if ( !f->opt_universalweight && particle->weight < 0.0 )
+    return mcpl_internal_raise_runtime( es, "attempting to add particle with"
+                                        " negative weight" );
   //direction and ekin are packed into 3 doubles:
   const double dir[3] = { particle->direction[0], particle->direction[1],
                           particle->direction[2] };
@@ -4261,6 +4264,11 @@ void mcpl_transfer_last_read_particle_es( mcpl_file_t source,
     snprintf(buf,sizeof(buf),"mcpl_transfer_last_read_particle asked to"
              " transfer particle with NaN or infinite %s",nonfinite);
     mcpl_internal_raise_runtime( es, buf );
+    return;
+  }
+  if ( !ft->opt_universalweight && fs->particle->weight < 0.0 ) {
+    mcpl_internal_raise_runtime( es, "mcpl_transfer_last_read_particle asked to"
+                                 " transfer particle with negative weight" );
     return;
   }
 

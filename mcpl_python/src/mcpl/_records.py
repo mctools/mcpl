@@ -126,6 +126,9 @@ class _RecordFormat:
                              'attempting to add particle with non-unit direction vector' ) )
             checks.append( ( ekin < 0.0,
                              'attempting to add particle with negative kinetic energy' ) )
+            if not self.universalweight:
+                checks.append( ( col('weight') < 0.0,
+                                 'attempting to add particle with negative weight' ) )
         _raise_first_failure(checks)
 
     def validate_one(self, v, ekin, time, weight):
@@ -144,6 +147,8 @@ class _RecordFormat:
             raise MCPLError('attempting to add particle with non-unit direction vector')
         if ekin < 0.0:
             raise MCPLError('attempting to add particle with negative kinetic energy')
+        if not self.universalweight and weight < 0.0:
+            raise MCPLError('attempting to add particle with negative weight')
 
     def resolve_wavelength(self, cols, pdgcode):
         if 'wavelength' not in cols:
