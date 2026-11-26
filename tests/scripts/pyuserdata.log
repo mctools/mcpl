@@ -259,14 +259,14 @@ merge: same file as the C library: True
 merge in place: same file as the C library: True
 MCPL force-merge: Files have different FP precision (single and double), using double
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
-MCPL force-merge: Transferring 3 particles from file clib/std.mcpl
-MCPL force-merge: Transferring 3 particles from file clib/stddp.mcpl
-MCPL force-merge: Transferred a total of 6 particles to new file clib/out_forced.mcpl
+MCPL force-merge: Transferring 3 particles from file std.mcpl
+MCPL force-merge: Transferring 3 particles from file stddp.mcpl
+MCPL force-merge: Transferred a total of 6 particles to new file out_forced.mcpl
 forced merge: same file as the C library: True
 MCPL WARNING: Discarding userdata in forced merge, since not all files have the same userdata layout.
-MCPL force-merge: Transferring 3 particles from file clib/std.mcpl
-MCPL force-merge: Transferring 2 particles from file clib/raw33.mcpl
-MCPL force-merge: Transferred a total of 5 particles to new file clib/out_forced2.mcpl
+MCPL force-merge: Transferring 3 particles from file std.mcpl
+MCPL force-merge: Transferring 2 particles from file raw33.mcpl
+MCPL force-merge: Transferred a total of 5 particles to new file out_forced2.mcpl
 forced merge, other layouts: same file as the C library: True
 === Python API
 version=4 layout='temp:float32,origin:int32,tags:uint8[3],big:float64,id:uint64,s:int16' size=29 particlesize=65

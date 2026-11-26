@@ -10,8 +10,8 @@ MCPL force-merge: Files have different userflags (no and yes), enabling them (ze
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 210 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -26,8 +26,8 @@ Expect failure: no
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
 MCPL force-merge: Transferred a total of 200 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -43,8 +43,8 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
 MCPL force-merge: Transferred a total of 200 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -58,8 +58,8 @@ RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/miscphys.mcpl.gz <TEST
 Expect failure: no
 MCPL force-merge: Files have different FP precision (single and double), using double
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
 MCPL force-merge: Transferred a total of 200 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -75,8 +75,8 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 200 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -92,8 +92,8 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
 MCPL force-merge: Transferred a total of 205 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -112,9 +112,9 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Files have different userflags (no and yes), enabling them (zero for particles without)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
 MCPL force-merge: Transferred a total of 199 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -128,8 +128,8 @@ RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/miscphys.mcpl.gz <TEST
 Expect failure: no
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
 MCPL force-merge: Transferred a total of 195 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -144,8 +144,8 @@ Expect failure: no
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
 MCPL force-merge: Transferred a total of 295 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -161,8 +161,8 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Files have different userflags (no and yes), enabling them (zero for particles without)
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 210 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -178,8 +178,8 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 200 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -194,8 +194,8 @@ Expect failure: no
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -212,8 +212,8 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -231,8 +231,8 @@ MCPL force-merge: Discarding userflags of the input files (keep_userflags is not
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -250,8 +250,8 @@ MCPL force-merge: Discarding userflags of the input files (keep_userflags is not
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -266,8 +266,8 @@ Expect failure: no
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
 MCPL force-merge: Transferred a total of 25 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -286,9 +286,9 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
 MCPL force-merge: Transferred a total of 19 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -301,8 +301,8 @@ dump with checksum 3f75c422f449148a8d0553dfa69e959d
 RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/gammas_uw.mcpl.gz <TESTDATADIR>/ref/reffile_empty.mcpl.gz
 Expect failure: no
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
 MCPL force-merge: Transferred a total of 15 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -318,8 +318,8 @@ MCPL force-merge: Files have different userflags (no and yes), enabling them (ze
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
 MCPL force-merge: Transferred a total of 115 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -334,8 +334,8 @@ Expect failure: no
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 30 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -353,8 +353,8 @@ MCPL force-merge: Discarding userflags of the input files (keep_userflags is not
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -370,8 +370,8 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
 MCPL force-merge: Transferred a total of 10 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -387,8 +387,8 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
 MCPL force-merge: Transferred a total of 10 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -405,8 +405,8 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 10 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -420,8 +420,8 @@ RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_3.mcpl <TESTDA
 Expect failure: no
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
 MCPL force-merge: Transferred a total of 15 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -438,9 +438,9 @@ MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 p
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
 MCPL force-merge: Files have different FP precision (single and double), using double
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
 MCPL force-merge: Transferred a total of 9 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -453,8 +453,8 @@ dump with checksum 701f24905945c917c712cd11ebe43911
 RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_3.mcpl <TESTDATADIR>/ref/reffile_empty.mcpl.gz
 Expect failure: no
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
 MCPL force-merge: Transferred a total of 5 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -468,8 +468,8 @@ RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_3.mcpl <TESTDA
 Expect failure: no
 MCPL force-merge: Files have different userflags (no and yes), enabling them (zero for particles without)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
 MCPL force-merge: Transferred a total of 105 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -483,8 +483,8 @@ RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_3.mcpl <TESTDA
 Expect failure: no
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -501,8 +501,8 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 10 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -516,8 +516,8 @@ RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_10.mcpl <TESTD
 Expect failure: no
 MCPL force-merge: Files have different userflags (no and yes), enabling them (zero for particles without)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
 MCPL force-merge: Transferred a total of 10 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -531,8 +531,8 @@ RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_10.mcpl <TESTD
 Expect failure: no
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 10 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -547,8 +547,8 @@ Expect failure: no
 MCPL force-merge: Files have different FP precision (single and double), using double
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
 MCPL force-merge: Transferred a total of 15 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -566,9 +566,9 @@ MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 p
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
 MCPL force-merge: Transferred a total of 9 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -580,8 +580,8 @@ dump with checksum 6de4c788ac459b01b06d07a38860af02
 
 RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_10.mcpl <TESTDATADIR>/ref/reffile_empty.mcpl.gz
 Expect failure: no
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
 MCPL force-merge: Transferred a total of 5 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -598,8 +598,8 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
 MCPL force-merge: Transferred a total of 105 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -616,8 +616,8 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -631,8 +631,8 @@ RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_10.mcpl <TESTD
 Expect failure: no
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 10 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -647,8 +647,8 @@ Expect failure: no
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 10 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -665,8 +665,8 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Files have different userflags (no and yes), enabling them (zero for particles without)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
 MCPL force-merge: Transferred a total of 15 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -684,9 +684,9 @@ MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 p
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
 MCPL force-merge: Transferred a total of 9 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -699,8 +699,8 @@ dump with checksum 6de4c788ac459b01b06d07a38860af02
 RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_13.mcpl <TESTDATADIR>/ref/reffile_empty.mcpl.gz
 Expect failure: no
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
 MCPL force-merge: Transferred a total of 5 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -715,8 +715,8 @@ Expect failure: no
 MCPL force-merge: Files have different FP precision (single and double), using double
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
 MCPL force-merge: Transferred a total of 105 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -733,8 +733,8 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -749,8 +749,8 @@ Expect failure: no
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 10 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -766,8 +766,8 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Files have different userflags (no and yes), enabling them (zero for particles without)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
 MCPL force-merge: Transferred a total of 15 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -786,9 +786,9 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
 MCPL force-merge: Transferred a total of 9 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -802,8 +802,8 @@ RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_14.mcpl <TESTD
 Expect failure: no
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
 MCPL force-merge: Transferred a total of 5 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -819,8 +819,8 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
 MCPL force-merge: Transferred a total of 105 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -838,8 +838,8 @@ MCPL force-merge: Discarding userflags of the input files (keep_userflags is not
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -867,9 +867,9 @@ MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 p
 MCPL force-merge: Files have different FP precision (single and double), using double
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
 MCPL force-merge: Transferred a total of 14 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -882,8 +882,8 @@ dump with checksum 6dadda06ae72d1e47a7e877584b6c6ef
 RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz <TESTDATADIR>/ref/reffile_empty.mcpl.gz
 Expect failure: no
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
 MCPL force-merge: Transferred a total of 10 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -898,8 +898,8 @@ Expect failure: no
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
 MCPL force-merge: Transferred a total of 110 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -914,8 +914,8 @@ Expect failure: no
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 25 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -931,8 +931,8 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 15 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -949,8 +949,8 @@ MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 p
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
 MCPL force-merge: Discarding comments and blobs of the input files
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
 MCPL force-merge: Transferred a total of 4 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -969,8 +969,8 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Files have different userflags (no and yes), enabling them (zero for particles without)
 MCPL force-merge: Discarding comments and blobs of the input files
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
 MCPL force-merge: Transferred a total of 104 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -989,8 +989,8 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 19 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1010,8 +1010,8 @@ MCPL force-merge: Discarding userflags of the input files (keep_userflags is not
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 9 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1024,8 +1024,8 @@ dump with checksum b3ab44e155bbec07eaea4817947e5e41
 RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_empty.mcpl.gz <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz --keepuserflags
 Expect failure: no
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
 MCPL force-merge: Transferred a total of 100 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1038,8 +1038,8 @@ dump with checksum 2d1ad0ee5fe30b24e063c1ff01e75706
 RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_empty.mcpl.gz <TESTDATADIR>/ref/reffile_uw.mcpl.gz
 Expect failure: no
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 15 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1053,8 +1053,8 @@ RUNNING: mcpltool --forcemerge tmp.mcpl <TESTDATADIR>/ref/reffile_empty.mcpl.gz 
 Expect failure: no
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 5 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1069,8 +1069,8 @@ Expect failure: no
 MCPL force-merge: Files have different userflags (no and yes), enabling them (zero for particles without)
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 115 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1087,8 +1087,8 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 105 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1106,8 +1106,8 @@ MCPL force-merge: Discarding userflags of the input files (keep_userflags is not
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1124,9 +1124,9 @@ MCPL force-merge: Files have different userflags (no and yes), enabling them (ze
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
 MCPL force-merge: Transferred a total of 215 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1142,9 +1142,9 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 215 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1161,9 +1161,9 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
 MCPL force-merge: Transferred a total of 210 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1178,9 +1178,9 @@ Expect failure: no
 MCPL force-merge: Files have different FP precision (single and double), using double
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 195 particles from file <TESTDATADIR>/ref/miscphys.mcpl.gz
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 195 particles from file miscphys.mcpl.gz
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 200 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1197,9 +1197,9 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1217,10 +1217,10 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/gammas_uw.mcpl.gz
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 15 particles from file gammas_uw.mcpl.gz
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
 MCPL force-merge: Transferred a total of 29 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1236,9 +1236,9 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1256,9 +1256,9 @@ MCPL force-merge: Discarding userflags of the input files (keep_userflags is not
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Not all files have the same universal weight, storing the weight per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_3.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
-MCPL force-merge: Transferring 15 particles from file <TESTDATADIR>/ref/reffile_uw.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_3.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
+MCPL force-merge: Transferring 15 particles from file reffile_uw.mcpl.gz
 MCPL force-merge: Transferred a total of 25 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1273,9 +1273,9 @@ Expect failure: no
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 15 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1291,9 +1291,9 @@ MCPL force-merge: Files have different FP precision (single and double), using d
 MCPL force-merge: Files have different polarisation info (no and yes), enabling it
 MCPL force-merge: Files have different userflags (no and yes), enabling them (zero for particles without)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_10.mcpl
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
+MCPL force-merge: Transferring 5 particles from file reffile_10.mcpl
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
 MCPL force-merge: Transferred a total of 20 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1312,10 +1312,10 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_13.mcpl
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_13.mcpl
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
 MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
-MCPL force-merge: Transferring 4 particles from file <TESTDATADIR>/ref/reffile_crash.mcpl
+MCPL force-merge: Transferring 4 particles from file reffile_crash.mcpl
 MCPL force-merge: Transferred a total of 19 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1332,9 +1332,9 @@ MCPL force-merge: Files have different polarisation info (no and yes), enabling 
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 5 particles from file <TESTDATADIR>/ref/reffile_14.mcpl
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 5 particles from file reffile_14.mcpl
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
 MCPL force-merge: Transferred a total of 115 particles to new file tmp.mcpl
 
 Ended in failure: no
@@ -1349,9 +1349,9 @@ Expect failure: no
 MCPL force-merge: Files have different userflags (no and yes), enabling them (zero for particles without)
 MCPL force-merge: Not all files have the same universal pdgcode, storing the pdgcode per particle
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 10 particles from file <TESTDATADIR>/ref/difficult_unitvector.mcpl.gz
-MCPL force-merge: Transferring 0 particles from file <TESTDATADIR>/ref/reffile_empty.mcpl.gz
-MCPL force-merge: Transferring 100 particles from file <TESTDATADIR>/ref/reffile_userflags_is_pos.mcpl.gz
+MCPL force-merge: Transferring 10 particles from file difficult_unitvector.mcpl.gz
+MCPL force-merge: Transferring 0 particles from file reffile_empty.mcpl.gz
+MCPL force-merge: Transferring 100 particles from file reffile_userflags_is_pos.mcpl.gz
 MCPL force-merge: Transferred a total of 110 particles to new file tmp.mcpl
 
 Ended in failure: no

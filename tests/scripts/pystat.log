@@ -2379,6 +2379,7 @@ Testing ref/reffile_empty.mcpl (nparticles=0) with blocklength=1
 
 
 Testing ref/reffile_empty.mcpl.gz (nparticles=0) with blocklength=1
+MCPL WARNING: "reffile_encodings.mcpl.gz" has a source name or comment which is not valid UTF-8 text
 
 
 
@@ -2387,6 +2388,7 @@ Testing ref/reffile_empty.mcpl.gz (nparticles=0) with blocklength=1
 
 
 Testing ref/reffile_encodings.mcpl.gz (nparticles=2) with blocklength=1
+MCPL WARNING: "reffile_encodings.mcpl.gz" has a source name or comment which is not valid UTF-8 text
 ------------------------------------------------------------------------------
 nparticles   : 2
 sum(weights) : 2
@@ -2421,6 +2423,7 @@ userflags    :           0 (0x00000000)            2 (100.00%)
 
 
 Testing ref/reffile_encodings.mcpl.gz (nparticles=2) with blocklength=2
+MCPL WARNING: "reffile_encodings.mcpl.gz" has a source name or comment which is not valid UTF-8 text
 ------------------------------------------------------------------------------
 nparticles   : 2
 sum(weights) : 2
@@ -2455,6 +2458,7 @@ userflags    :           0 (0x00000000)            2 (100.00%)
 
 
 Testing ref/reffile_encodings.mcpl.gz (nparticles=2) with blocklength=3
+MCPL WARNING: "reffile_encodings.mcpl.gz" has a source name or comment which is not valid UTF-8 text
 ------------------------------------------------------------------------------
 nparticles   : 2
 sum(weights) : 2

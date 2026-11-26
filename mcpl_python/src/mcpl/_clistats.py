@@ -27,7 +27,7 @@ __all__ = []
 import contextlib
 import os
 
-from ._common import MCPLError
+from ._common import MCPLError, _basename
 from ._reader import MCPLFile
 
 
@@ -42,7 +42,7 @@ def _plot_backend( outfn, terminal, color = None, allow_overwrite = False ):
     from ._plotregistry import _save_backend, _show_backend
     if outfn:
         if not allow_overwrite and os.path.lexists(outfn):
-            raise MCPLError(f'The output file "{outfn}" already exists.')
+            raise MCPLError(f'The output file "{_basename(outfn)}" already exists.')
         bk = _save_backend(outfn)
         bk.check_format(outfn)
         return bk

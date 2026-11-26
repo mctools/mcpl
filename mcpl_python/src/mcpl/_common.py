@@ -51,6 +51,10 @@ def _output_bytearray_raw(b):
 class MCPLError(Exception):
     """The exception raised for errors in the mcpl package"""
 
+def _basename( path ):
+    #(the name of a file without its directories, for messages, as in mcpl.c)
+    return str(path).replace('\\','/').rsplit('/',1)[-1]
+
 def _native_endianness():
     return 'L' if sys.byteorder == 'little' else 'B'
 

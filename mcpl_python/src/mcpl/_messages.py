@@ -57,6 +57,17 @@ class _ForcePrinting:
         global _logger
         _logger = self._orig
 
+_quiet = False
+
+class _NoWarnings:
+    #(for output which must not be mixed with warnings, like blob data)
+    def __enter__(self):
+        global _quiet
+        self._orig, _quiet = _quiet, True
+    def __exit__(self, *args):
+        global _quiet
+        _quiet = self._orig
+
 def _info( msg, prefix = 'MCPL: ' ):
     if _logger is None:
         print(f'{prefix}{msg}')
@@ -64,6 +75,8 @@ def _info( msg, prefix = 'MCPL: ' ):
         _logger.info(msg)
 
 def _warning( msg ):
+    if _quiet:
+        return
     if _logger is None:
         print(f'MCPL WARNING: {msg}')
     else:
