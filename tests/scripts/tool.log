@@ -2671,6 +2671,7 @@ index     pdgcode   ekin[MeV]       x[cm]       y[cm]       z[cm]          ux   
 ----------------------------------------------
 Running mcpltool '<TESTDATADIR>/ref/reffile_encodings.mcpl.gz'
 ----------------------------------------------
+MCPL WARNING: "reffile_encodings.mcpl.gz" has a source name or comment which is not valid UTF-8 text
 Opened MCPL file reffile_encodings.mcpl.gz:
 
   Basic info

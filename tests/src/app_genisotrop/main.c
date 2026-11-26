@@ -113,8 +113,13 @@ int mcpltests_genisotrop(int argc,char**argv) {
 
   if (opt_enc) {
     mcpl_hdr_add_comment(f,"A comment with utf8 chars: r\xc3\xb8""dgr\xc3\xb8""d med fl\xc3\xb8""de.");
-    //\xff (255) and \xfe (254) can not appear in correct utf-8 strings:
-    mcpl_hdr_add_comment(f,"A comment which contains bytes not valid in utf8: Bad bytes are \"\xff""\" and \"\xfe""\".");
+    //\xff (255) and \xfe (254) can not appear in correct utf-8 strings, and
+    //such comments are refused:
+    {
+      mcpl_errstate_t es;
+      mcpl_hdr_add_comment_es(f,"A comment which contains bytes not valid in utf8: Bad bytes are \"\xff""\" and \"\xfe""\".",&es);
+      printf("Invalid UTF-8 comment rejected: %s\n", es.code ? "yes" : "NO");
+    }
     mcpl_hdr_add_data(f, "asciidata",31, "Just plain ascii.\nSecond line.\n");//data md5sum d3475b3d8393e4041df7fa22ade054d3
     mcpl_hdr_add_data(f, "asciidata_empty",0, "");//data md5sum d41d8cd98f00b204e9800998ecf8427e
     mcpl_hdr_add_data(f, "utf8data",22, "R\xc3\xb8""dgr\xc3\xb8""d med\nfl\xc3\xb8""de.\n");//data md5sum de7a6d4a3a291d0d67b3657e62ffcb37

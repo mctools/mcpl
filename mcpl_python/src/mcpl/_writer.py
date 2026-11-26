@@ -34,7 +34,7 @@ from ._blocks import (
     _nonfinite_masks,
     _UserdataView,
 )
-from ._common import MCPLError, _native_endianness
+from ._common import MCPLError, _basename, _native_endianness
 from ._messages import _error, _info, _warning
 from ._numpy import np
 from ._reader import MCPLFile
@@ -55,26 +55,27 @@ def _outfile_name(filename):
         return filename[:-3], True
     if filename.endswith('.gz'):
         raise MCPLError('Output file names ending with .gz must end with'
-                        f' .mcpl.gz (not "{filename}")')
+                        f' .mcpl.gz (not "{_basename(filename)}")')
     return ( filename if filename.endswith('.mcpl') else filename + '.mcpl' ), False
 
 def _check_new_output( fn, gzip, allow_overwrite ):
     import os
     if allow_overwrite:
         return
+    bn = _basename(fn)
     if gzip and os.path.lexists(fn + '.gz'):
-        raise MCPLError(f'The output file "{fn}.gz" already exists')
+        raise MCPLError(f'The output file "{bn}.gz" already exists')
     if gzip and os.path.lexists(fn):
-        raise MCPLError(f'The output file "{fn}.gz" can not be written, since'
-                        f' "{fn}" (which it is compressed from) already exists')
+        raise MCPLError(f'The output file "{bn}.gz" can not be written, since'
+                        f' "{bn}" (which it is compressed from) already exists')
     if os.path.lexists(fn):
-        raise MCPLError(f'The output file "{fn}" already exists')
+        raise MCPLError(f'The output file "{bn}" already exists')
 
 def _check_merge_output( file_output, files, allow_overwrite ):
     fn, gzip = _outfile_name(file_output)
     for f in files:
         if _is_same_file(fn, f) or ( gzip and _is_same_file(fn + '.gz', f) ):
-            raise MCPLError(f'The output file "{fn + ".gz" if gzip else fn}"'
+            raise MCPLError(f'The output file "{_basename(fn) + (".gz" if gzip else "")}"'
                             ' is also one of the input files')
     _check_new_output( fn, gzip, allow_overwrite )
 
@@ -203,6 +204,7 @@ class MCPLOutFile:
         self._editable = False#(see transfer_metadata)
         self._nparticles = 0
         self._nclamped = 0#(values written as +-FLT_MAX, see _RecordFormat.pack)
+        self._nreplaced = 0#(copied strings which were not valid UTF-8)
         #(key -> [position of comment data in file, value, comment written
         #when the file is closed, which has -1 until then]):
         self._statsuminfo = {}
@@ -384,14 +386,29 @@ class MCPLOutFile:
         return n + self.userdata_size
 
     @staticmethod
-    def _to_bytes(s, what):
-        if isinstance(s,str):
-            s = s.encode('utf-8')
-        else:
-            s = bytes(s)
+    def _to_bytes(s, what, utf8 = False):
+        try:
+            if isinstance(s,str):
+                s = s.encode('utf-8')
+            else:
+                s = bytes(s)
+                if utf8:
+                    s.decode('utf-8')
+        except UnicodeError:
+            raise MCPLError(f'{what} must be valid UTF-8 text.') from None
         if b'\0' in s:
             raise MCPLError(f'{what} must not contain null characters.')
         return s
+
+    def _copied_utf8(self, s):
+        #Strings which are not valid UTF-8 (possible in files from older
+        #releases) are copied with U+FFFD for the invalid bytes:
+        try:
+            s.decode('utf-8')
+            return s
+        except UnicodeError:
+            self._nreplaced += 1
+            return s.decode('utf-8','replace').encode('utf-8')
 
     def _check_open(self):
         if self._fh is None:
@@ -405,13 +422,13 @@ class MCPLOutFile:
     def hdr_set_srcname(self, srcname):
         """Set the name of the generating application"""
         self._check_hdr_notwritten('hdr_set_srcname')
-        self._srcname = self._to_bytes(srcname,'Source name')
+        self._srcname = self._to_bytes(srcname,'Source name',utf8=True)
 
     def hdr_add_comment(self, comment):
         """Add human-readable comment (headers are limited to 1.9GB and
         1000000 comments and blobs together)"""
         self._check_hdr_notwritten('hdr_add_comment')
-        comment = self._to_bytes(comment,'Comments')
+        comment = self._to_bytes(comment,'Comments',utf8=True)
         if comment.startswith(b'stat:sum:'):
             from ._statsum import (
                 _parse_statsum,
@@ -683,9 +700,11 @@ class MCPLOutFile:
         if source.endianness != _native_endianness():
             raise MCPLError('transfer_metadata can only work on files with'
                             ' same endianness as current platform.')
-        self.hdr_set_srcname(h.get('sourcename_raw',h['sourcename']))
+        def raw(s):
+            return self._copied_utf8(s) if isinstance(s,bytes) else s
+        self.hdr_set_srcname(raw(h.get('sourcename_raw',h['sourcename'])))
         for c in h.get('comments_raw',h['comments']):
-            self.hdr_add_comment(c)
+            self.hdr_add_comment(raw(c))
         blobs = h.get('blobs_raw',h['blobs'])
         for k in h.get('blobkeys_raw',h['blobkeys']):
             #(keys from files in format versions before 4 are copied even if
@@ -1131,9 +1150,16 @@ class MCPLOutFile:
             return True
         try:
             self._flush_pending()
+            if self._nreplaced:
+                n = self._nreplaced
+                name = _basename(self._filename) + ( '.gz' if self._gzip_at_close else '' )
+                _warning(f'{n} copied string{"" if n == 1 else "s"}'
+                         f' {"was" if n == 1 else "were"} not valid UTF-8 text, and'
+                         f' {"was" if n == 1 else "were"} written with replacement'
+                         f' characters (U+FFFD) for the invalid bytes in "{name}"')
             if self._nclamped:
                 n = self._nclamped
-                name = self._filename + ( '.gz' if self._gzip_at_close else '' )
+                name = _basename(self._filename) + ( '.gz' if self._gzip_at_close else '' )
                 _warning(f'{n} value{"" if n == 1 else "s"} too large for single precision'
                          f' {"was" if n == 1 else "were"} clamped to +-3.4028235e+38'
                          f' in "{name}"')

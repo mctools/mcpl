@@ -34,8 +34,8 @@ def convert2ascii(mcplfile,outfile,*,allow_overwrite=False):
     if not hasattr(outfile,'write'):
         import os
         if not allow_overwrite and os.path.lexists(outfile):
-            from ._common import MCPLError
-            raise MCPLError(f'The output file "{os.fspath(outfile)}" already exists')
+            from ._common import MCPLError, _basename
+            raise MCPLError(f'The output file "{_basename(os.fspath(outfile))}" already exists')
         with open(outfile,'w') as fh:
             convert2ascii(mcplfile,fh)
         return

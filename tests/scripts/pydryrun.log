@@ -246,10 +246,10 @@ merge_files: None
 MCPL force-merge: Files have different FP precision (single and double), using double
 MCPL force-merge: Discarding userflags of the input files (keep_userflags is not set)
 MCPL force-merge: Discarding comments and blobs of the input files
-MCPL force-merge: Transferring 30 particles from file api/a1.mcpl
-MCPL force-merge: Transferring 20 particles from file api/a2.mcpl
-MCPL force-merge: Transferring 12 particles from file api/b_dp.mcpl
-MCPL force-merge: Would transfer a total of 62 particles to new file api/out.mcpl
+MCPL force-merge: Transferring 30 particles from file a1.mcpl
+MCPL force-merge: Transferring 20 particles from file a2.mcpl
+MCPL force-merge: Transferring 12 particles from file b_dp.mcpl
+MCPL force-merge: Would transfer a total of 62 particles to new file out.mcpl
 forcemerge_files: None
 merge_inplace: None
 MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.

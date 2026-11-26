@@ -23,7 +23,7 @@
 
 __all__ = []
 
-from ._common import MCPLError
+from ._common import MCPLError, _basename
 from ._figures import Figure
 from ._plotregistry import _save_backend, _show_backend
 
@@ -44,5 +44,5 @@ def save( figures, filename, terminal_width = None, terminal_height = None,
     if not allow_overwrite:
         for fn in backend.output_filenames(filename,len(figures)):
             if os.path.lexists(fn):
-                raise MCPLError(f'The output file "{fn}" already exists')
+                raise MCPLError(f'The output file "{_basename(fn)}" already exists')
     return backend.save(figures,filename)

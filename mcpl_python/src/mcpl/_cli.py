@@ -27,8 +27,14 @@ import os
 import re
 import sys
 
-from ._common import MCPLError, _determine_version, _output_bytearray_raw, _parse_count
-from ._messages import _ForcePrinting, _info
+from ._common import (
+    MCPLError,
+    _basename,
+    _determine_version,
+    _output_bytearray_raw,
+    _parse_count,
+)
+from ._messages import _ForcePrinting, _info, _NoWarnings
 from ._reader import MCPLFile, dump_file
 
 _short_help = """
@@ -499,9 +505,9 @@ def _app_mcpltool(argv):
         except OSError:
             same = False
         if same:
-            bad(f'The output file "{filelist[1]}" is also one of the input files.')
+            bad(f'The output file "{_basename(filelist[1])}" is also one of the input files.')
         if not opt_allow_overwrite and os.path.lexists(filelist[1]):
-            bad(f'The output file "{filelist[1]}" already exists.')
+            bad(f'The output file "{_basename(filelist[1])}" already exists.')
         from ._ascii import convert2ascii
         if opt_dryrun:
             #(still read and convert everything, for the same errors):
@@ -544,7 +550,7 @@ def _app_mcpltool(argv):
         if ( opt_justhead or opt_nohead or opt_limit is not None
              or opt_skip is not None or pick is not None or edit is not None ):
             bad("Do not specify other dump options with -b.")
-        with MCPLFile(filelist[0]) as f:
+        with _NoWarnings(), MCPLFile(filelist[0]) as f:
             thedata = f.blobs.get(opt_blobkey,None)
             if thedata is None and 'blobs_raw' in f._hdr:
                 #Under LANG=C and python3, utf-8 keys might be in trouble:

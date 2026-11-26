@@ -31,7 +31,7 @@ from ._blocks import (
     _surely_finite,
     record_dtype,
 )
-from ._common import MCPLError, _output_bytearray_raw
+from ._common import MCPLError, _basename, _output_bytearray_raw
 from ._messages import _warning
 from ._numpy import np
 
@@ -241,13 +241,13 @@ class MCPLFile:
         #which is why the slightly odd order of some checks below.
 
         if os.path.isdir(filename):
-            raise MCPLError(f'"{filename}" is a directory')
+            raise MCPLError(f'"{_basename(filename)}" is a directory')
         try:
             fh = open(filename,'rb')  # noqa: SIM115
         except OSError:
             fh = None#(not found, or no permission)
         if not fh:
-            raise MCPLError(f'can not open "{filename}"')
+            raise MCPLError(f'can not open "{_basename(filename)}"')
 
         self._fileclose()
         self._fileclose = lambda : fh.close()
@@ -400,7 +400,7 @@ class MCPLFile:
             to_read = self.nparticles%self._blocklength#last block is shorter
         x = self._fileread(dtype=self._pdt,count=to_read)
         if len(x)!=to_read:
-            raise MCPLError(f'can not read the particles of "{self._filename}"'
+            raise MCPLError(f'can not read the particles of "{_basename(self._filename)}"'
                             ' (the file may be truncated or damaged)')
         self._currentblock._set_data(x,self._iblock*self._blocklength)
         self._iblock += 1
@@ -636,20 +636,20 @@ class MCPLFile:
         h=self._hdr
         x=self._fileread(dtype='u1',count=8)
         if len(x)>=4 and not all(x[0:4]==(77,67,80,76)):
-            raise MCPLError(f'"{self._filename}" is not an MCPL file')
+            raise MCPLError(f'"{_basename(self._filename)}" is not an MCPL file')
         if len(x)!=8:
-            raise MCPLError(f'"{self._filename}" is too short to be an MCPL file')
+            raise MCPLError(f'"{_basename(self._filename)}" is too short to be an MCPL file')
         x=list(map(chr,x[4:]))
         if not all( c in '0123456789' for c in x[0:3] ):
-            raise MCPLError(f'"{self._filename}" is not an MCPL file')
+            raise MCPLError(f'"{_basename(self._filename)}" is not an MCPL file')
         version = int(''.join(x[0:3]))
         if version not in (2,3,4):
-            raise MCPLError(f'"{self._filename}" is in format MCPL-{version}, which this'
+            raise MCPLError(f'"{_basename(self._filename)}" is in format MCPL-{version}, which this'
                             ' release of MCPL does not support')
         h['version']=version
         endianness = x[3]
         if endianness not in ('L','B'):
-            raise MCPLError(f'"{self._filename}" is not an MCPL file')
+            raise MCPLError(f'"{_basename(self._filename)}" is not an MCPL file')
         h['endianness']=endianness
         dt= np.dtype("u8,5u4,i4,2u4").newbyteorder(endianness)
         y = self._fileread(dtype=dt,count=1)
@@ -812,6 +812,15 @@ class MCPLFile:
                      " special support for \"stat:sum:...\" comments. It"
                      " might be a sign that your installation of MCPL is"
                      " too old.")
+        def is_utf8(s):
+            try:
+                s.decode('utf-8')
+                return True
+            except UnicodeError:
+                return False
+        if not all( is_utf8(s) for s in [ sourcename, *comments ] ):
+            _warning(f'"{_basename(self._filename)}" has a source name or comment which is'
+                     ' not valid UTF-8 text')
 
     def dump_hdr(self):
         """Print the file header (like mcpltool)"""

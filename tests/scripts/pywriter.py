@@ -72,7 +72,8 @@ def test_reference_files():
         print(f'{name} (MCPL-{version}): exact transfer reproduces file: {exact},'
               f' repacking identical to C: {repack_same}')
         assert repack_same
-        assert exact == (version == 3)
+        #(invalid UTF-8 in strings is replaced when copied):
+        assert exact == (version == 3 and name != 'ref/reffile_encodings.mcpl.gz')
 
 def raw_particles(n):
     rng = np.random.default_rng(1)

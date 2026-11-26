@@ -34,7 +34,7 @@ __all__ = [
 
 import os
 
-from ._common import MCPLError, _determine_version
+from ._common import MCPLError, _basename, _determine_version
 from ._messages import _info, _warning
 from ._reader import MCPLFile
 from ._statsum import _parse_statsum_comment, _statsum_syntax_error, encode_stat_sum
@@ -357,7 +357,7 @@ def forcemerge_files(file_output, files, *, keep_userflags = False,
             with _open_raw(fn) as f:
                 np_ = f.nparticles
                 _info(f'force-merge: Transferring {np_} particle'
-                      f'{"" if np_==1 else "s"} from file {fn}', prefix = 'MCPL ')
+                      f'{"" if np_==1 else "s"} from file {_basename(fn)}', prefix = 'MCPL ')
                 for b in f.particle_blocks:
                     out.add_particles(b)
     except BaseException:
@@ -366,7 +366,7 @@ def forcemerge_files(file_output, files, *, keep_userflags = False,
     np_ = out.nparticles
     _info(f'force-merge: {"Would transfer" if dry_run else "Transferred"} a'
           f' total of {np_} particle{"" if np_==1 else "s"} to new file'
-          f' {file_output}', prefix = 'MCPL ')
+          f' {_basename(file_output)}', prefix = 'MCPL ')
     if dry_run:
         out.close()
         return None
@@ -566,7 +566,7 @@ def merge_outfiles_mpi(filename, nproc):
     finalfn = _mpi_final_name(filename)
     if nproc == 1:
         if not pathlib.Path(finalfn).is_file():
-            raise MCPLError(f'merge_outfiles_mpi: expected output file "{finalfn}"'
+            raise MCPLError(f'merge_outfiles_mpi: expected output file "{_basename(finalfn)}"'
                             ' from iproc=0 not found.')
         return
     fns = [ _namehelper(filename, iproc, 'm') for iproc in range(nproc) ]

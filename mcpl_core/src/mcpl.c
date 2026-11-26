@@ -350,6 +350,88 @@ MCPL_LOCAL int mcpl_platform_is_little_endian(void) {
 
 //Replaces *dest with a copy of src, returning 0 in case of errors (in which
 //case *dest is unchanged):
+//The name of a file without its directories (for messages):
+MCPL_LOCAL const char * mcpl_internal_basename( const char * path )
+{
+  const char * res = path;
+  for ( const char * p = path; *p; ++p )
+    if ( *p == '/' || *p == '\\' )
+      res = p + 1;
+  return res;
+}
+
+//Length of the UTF-8 sequence starting at s if it is valid, or else minus the
+//length of its maximal invalid subpart (as in the replacement rules of the
+//Unicode standard, which are also those of Python's decode(..,'replace')):
+MCPL_LOCAL int mcpl_internal_utf8_seq( const unsigned char * s )
+{
+  unsigned c = s[0];
+  if ( c < 0x80 )
+    return 1;
+  int n;
+  unsigned lo = 0x80, hi = 0xBF;
+  if ( c >= 0xC2 && c <= 0xDF ) {
+    n = 2;
+  } else if ( c >= 0xE0 && c <= 0xEF ) {
+    n = 3;
+    if ( c == 0xE0 )
+      lo = 0xA0;
+    if ( c == 0xED )
+      hi = 0x9F;
+  } else if ( c >= 0xF0 && c <= 0xF4 ) {
+    n = 4;
+    if ( c == 0xF0 )
+      lo = 0x90;
+    if ( c == 0xF4 )
+      hi = 0x8F;
+  } else {
+    return -1;
+  }
+  if ( s[1] < lo || s[1] > hi )
+    return -1;
+  for ( int i = 2; i < n; ++i )
+    if ( s[i] < 0x80 || s[i] > 0xBF )
+      return -i;
+  return n;
+}
+
+MCPL_LOCAL int mcpl_internal_is_utf8( const char * s )
+{
+  const unsigned char * p = (const unsigned char *)s;
+  while ( *p ) {
+    int k = mcpl_internal_utf8_seq( p );
+    if ( k < 0 )
+      return 0;
+    p += k;
+  }
+  return 1;
+}
+
+//Copy of s (to be freed) with each maximal invalid subpart replaced by U+FFFD:
+MCPL_LOCAL char * mcpl_internal_utf8_replaced_es( const char * s,
+                                                 mcpl_errstate_t * es )
+{
+  char * res = mcpl_internal_malloc_es( 3 * strlen(s) + 1, es );
+  if ( !res )
+    return NULL;
+  const unsigned char * p = (const unsigned char *)s;
+  char * out = res;
+  while ( *p ) {
+    int k = mcpl_internal_utf8_seq( p );
+    if ( k > 0 ) {
+      memcpy( out, p, (size_t)k );
+      out += k;
+      p += k;
+    } else {
+      memcpy( out, "\xef\xbf\xbd", 3 );
+      out += 3;
+      p += -k;
+    }
+  }
+  *out = '\0';
+  return res;
+}
+
 MCPL_LOCAL int mcpl_store_string_es( char** dest, const char * src,
                                      mcpl_errstate_t * es )
 {
@@ -822,6 +904,8 @@ typedef struct MCPL_LOCAL {
   int allow_overwrite;
   //Number of values too large for single precision, written as +-FLT_MAX:
   uint64_t nclamped;
+  //Number of copied strings which were not valid UTF-8 (written with U+FFFD):
+  uint64_t nreplaced;
 } mcpl_outfileinternal_t;
 
 #define MCPLIMP_OUTFILEDECODE mcpl_outfileinternal_t * f = (mcpl_outfileinternal_t *)of.internal; assert(f)
@@ -998,7 +1082,7 @@ MCPL_LOCAL char * mcpl_internal_outfile_name_es( const char * filename,
   } else if ( mcpl_internal_has_suffix( filename, ".gz" ) ) {
     char buf[512];
     snprintf(buf,sizeof(buf),"Output file names ending with .gz must end with"
-             " .mcpl.gz (not \"%.300s\")",filename);
+             " .mcpl.gz (not \"%.300s\")",mcpl_internal_basename(filename));
     mcpl_internal_raise_runtime( es, buf );
     return NULL;
   }
@@ -1047,16 +1131,17 @@ MCPL_LOCAL int mcpl_internal_check_output_es( const char * fn, int gzip,
     if ( mctools_is_same_file( &s_fn, &s_in )
          || ( gzip && mctools_is_same_file( &s_fngz, &s_in ) ) )
       snprintf(buf,sizeof(buf),"The output file \"%.300s\" is also one of"
-               " the input files",final_fn);
+               " the input files",mcpl_internal_basename(final_fn));
   }
   if ( !buf[0] && !allow_overwrite ) {
     if ( mcpl_internal_path_exists(final_fn) )
       snprintf(buf,sizeof(buf),"The output file \"%.400s\" already exists",
-               final_fn);
+               mcpl_internal_basename(final_fn));
     else if ( gzip && mcpl_internal_path_exists(fn) )
       snprintf(buf,sizeof(buf),"The output file \"%.300s\" can not be"
                " written, since \"%.300s\" (which it is compressed from)"
-               " already exists",fngz,fn);
+               " already exists",mcpl_internal_basename(fngz),
+               mcpl_internal_basename(fn));
   }
   free(fngz);
   return buf[0] ? mcpl_internal_raise_runtime( es, buf ) : 1;
@@ -1136,6 +1221,7 @@ MCPL_LOCAL mcpl_outfile_t mcpl_internal_create_outfile_es( const char * filename
   f->hdr_entries_size = 0;
   f->failed = 0;
   f->nclamped = 0;
+  f->nreplaced = 0;
   if ( !mcpl_recalc_psize_es( f, es ) ) {
     mcpl_internal_cleanup_outfile(f);
     return out;
@@ -1191,6 +1277,11 @@ void mcpl_hdr_set_srcname_es( mcpl_outfile_t of, const char * spn,
   MCPLIMP_OUTFILEDECODE_ES_VOID;
   if (!f->header_notwritten) {
     mcpl_internal_raise_runtime( es, "mcpl_hdr_set_srcname called too late." );
+    return;
+  }
+  if ( spn && !mcpl_internal_is_utf8( spn ) ) {
+    mcpl_internal_raise_runtime( es, "mcpl_hdr_set_srcname called with string"
+                                 " which is not valid UTF-8 text." );
     return;
   }
   mcpl_store_string_es( &(f->hdr_srcprogname), spn, es );
@@ -1460,6 +1551,11 @@ void mcpl_hdr_add_comment_es( mcpl_outfile_t of, const char * comment,
   if (!comment) {
     mcpl_internal_raise_runtime( es, "mcpl_hdr_add_comment called with null"
                                  " string." );
+    return;
+  }
+  if ( !mcpl_internal_is_utf8( comment ) ) {
+    mcpl_internal_raise_runtime( es, "mcpl_hdr_add_comment called with string"
+                                 " which is not valid UTF-8 text." );
     return;
   }
   if ( MCPL_COMMENT_IS_STATSUM(comment) ) {
@@ -2549,13 +2645,23 @@ MCPL_LOCAL int mcpl_internal_close_outfile_es( mcpl_outfileinternal_t * f,
     mcpl_internal_cleanup_outfile(f);
     return 1;
   }
+  if ( f->nreplaced ) {
+    char buf[1100];
+    snprintf( buf, sizeof(buf), "MCPL WARNING: %" PRIu64 " copied string%s %s not"
+              " valid UTF-8 text, and %s written with replacement characters"
+              " (U+FFFD) for the invalid bytes in \"%.900s%s\"\n", f->nreplaced,
+              f->nreplaced == 1 ? "" : "s", f->nreplaced == 1 ? "was" : "were",
+              f->nreplaced == 1 ? "was" : "were",
+              mcpl_internal_basename( f->filename ), f->gzip_at_close ? ".gz" : "" );
+    mcpl_print(buf);
+  }
   if ( f->nclamped ) {
     char buf[1100];
     snprintf( buf, sizeof(buf), "MCPL WARNING: %" PRIu64 " value%s too large for"
               " single precision %s clamped to +-3.4028235e+38 in"
               " \"%.900s%s\"\n", f->nclamped,
               f->nclamped == 1 ? "" : "s", f->nclamped == 1 ? "was" : "were",
-              f->filename, f->gzip_at_close ? ".gz" : "" );
+              mcpl_internal_basename( f->filename ), f->gzip_at_close ? ".gz" : "" );
     mcpl_print(buf);
   }
   if ( f->header_notwritten && !mcpl_write_header_es( f, es ) )
@@ -2648,10 +2754,26 @@ MCPL_LOCAL int mcpl_internal_transfer_metadata_es( mcpl_file_t source,
                                         " as current platform." );
 
 #define MCPLIMP_TMD_CALL(x) do { x; if ( es && es->code ) return 0; } while (0)
-  MCPLIMP_TMD_CALL(mcpl_hdr_set_srcname_es(target,mcpl_hdr_srcname(source),es));
+  //Strings which are not valid UTF-8 (possible in files from older releases)
+  //are copied with U+FFFD for the invalid bytes (and counted for a warning):
+  mcpl_outfileinternal_t * ft = (mcpl_outfileinternal_t *)target.internal;
   unsigned i;
-  for (i = 0; i < mcpl_hdr_ncomments(source); ++i)
-    MCPLIMP_TMD_CALL(mcpl_hdr_add_comment_es(target,mcpl_hdr_comment(source,i),es));
+  for (i = 0; i <= mcpl_hdr_ncomments(source); ++i) {
+    const char * s = ( i ? mcpl_hdr_comment(source,i-1) : mcpl_hdr_srcname(source) );
+    char * fixed = NULL;
+    if ( s && ft && !mcpl_internal_is_utf8( s ) ) {
+      if ( !( fixed = mcpl_internal_utf8_replaced_es( s, es ) ) )
+        return 0;
+      ++ft->nreplaced;
+    }
+    if ( i )
+      mcpl_hdr_add_comment_es( target, fixed ? fixed : s, es );
+    else
+      mcpl_hdr_set_srcname_es( target, fixed ? fixed : s, es );
+    free( fixed );
+    if ( es && es->code )
+      return 0;
+  }
   const char** blobkeys = mcpl_hdr_blobkeys(source);
   if (blobkeys) {
     int nblobs = mcpl_hdr_nblobs(source);
@@ -3095,7 +3217,8 @@ MCPL_LOCAL const char * mcpl_internal_filemsg( char * buf, size_t n,
                                                const char * filename,
                                                const char * after )
 {
-  snprintf( buf, n, "%s\"%.900s\"%s", before, filename, after );
+  snprintf( buf, n, "%s\"%.900s\"%s", before, mcpl_internal_basename( filename ),
+            after );
   return buf;
 }
 #define MCPLIMP_FILEMSG(before,filename,after)                          \
@@ -3352,6 +3475,18 @@ MCPL_LOCAL int mcpl_internal_open_file( mcpl_fileinternal_t * f,
                " comments. The present installation only has special support"
                " for \"stat:sum:...\" comments. It might be a sign that your"
                " installation of MCPL is too old.\n");
+  }
+  {
+    int all_utf8 = mcpl_internal_is_utf8( f->hdr_srcprogname );
+    for ( uint32_t ic = 0; all_utf8 && ic < f->ncomments; ++ic )
+      all_utf8 = mcpl_internal_is_utf8( f->comments[ic] );
+    if ( !all_utf8 ) {
+      char buf[1100];
+      snprintf( buf, sizeof(buf), "MCPL WARNING: \"%.900s\" has a source name or"
+                " comment which is not valid UTF-8 text\n",
+                mcpl_internal_basename( f->filename ) );
+      mcpl_print(buf);
+    }
   }
 
   f->blobkeys = NULL;
@@ -4980,7 +5115,7 @@ MCPL_LOCAL int mcpl_internal_forcemerge_transfer( mcpl_outfile_t out,
     uint64_t np = mcpl_hdr_nparticles(f);
     snprintf(buf,nbuf,"MCPL force-merge: Transferring %" PRIu64
              " particle%s from file %s\n",
-             np,(np==1?"":"s"),files[ifile]);
+             np,(np==1?"":"s"),mcpl_internal_basename(files[ifile]));
     mcpl_print(buf);
     while ( mcpl_read_es(f,es) != 0 ) {
       //lossless transfer when possible:
@@ -5000,7 +5135,7 @@ MCPL_LOCAL int mcpl_internal_forcemerge_transfer( mcpl_outfile_t out,
   snprintf(buf,nbuf,
            "MCPL force-merge: Transferred a total of %" PRIu64
            " particle%s to new file %s\n",
-           np,(np==1?"":"s"),file_output);
+           np,(np==1?"":"s"),mcpl_internal_basename(file_output));
   mcpl_print(buf);
   free(buf);
   return 1;
@@ -6640,7 +6775,7 @@ void mcpl_merge_outfiles_mpi( const char * filename,
       snprintf( errmsg.c_str, errmsg.buflen,
                 "mcpl_merge_outfiles_mpi: expected output"
                 " file \"%s\" from iproc=0 not found.",
-                fngz.c_str );
+                mcpl_internal_basename( fngz.c_str ) );
       mcu8str_dealloc( &fngz );
       mcpl_error(errmsg.c_str);
     }

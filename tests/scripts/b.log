@@ -57,6 +57,7 @@ MCPL WARNING: Input file appears to not have been closed properly. Recovered 8 p
 Testing ref/reffile_empty.mcpl
 Testing ref/reffile_empty.mcpl.gz
 Testing ref/reffile_encodings.mcpl.gz
+MCPL WARNING: "reffile_encodings.mcpl.gz" has a source name or comment which is not valid UTF-8 text
 Testing ref/reffile_notreallygz.mcpl.gz
 Testing ref/reffile_skip123.mcpl
 Testing ref/reffile_skip123.mcpl.gz

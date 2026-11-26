@@ -22,7 +22,12 @@ ref/reffile_8.mcpl (MCPL-3): exact transfer reproduces file: True, repacking ide
 ref/reffile_9.mcpl (MCPL-3): exact transfer reproduces file: True, repacking identical to C: True
 ref/reffile_empty.mcpl (MCPL-3): exact transfer reproduces file: True, repacking identical to C: True
 ref/reffile_empty.mcpl.gz (MCPL-3): exact transfer reproduces file: True, repacking identical to C: True
-ref/reffile_encodings.mcpl.gz (MCPL-3): exact transfer reproduces file: True, repacking identical to C: True
+MCPL WARNING: "reffile_encodings.mcpl.gz" has a source name or comment which is not valid UTF-8 text
+MCPL WARNING: 1 copied string was not valid UTF-8 text, and was written with replacement characters (U+FFFD) for the invalid bytes in "xfer.mcpl"
+MCPL WARNING: 1 copied string was not valid UTF-8 text, and was written with replacement characters (U+FFFD) for the invalid bytes in "repack_py.mcpl"
+MCPL WARNING: "reffile_encodings.mcpl.gz" has a source name or comment which is not valid UTF-8 text
+MCPL WARNING: 1 copied string was not valid UTF-8 text, and was written with replacement characters (U+FFFD) for the invalid bytes in "repack_c.mcpl"
+ref/reffile_encodings.mcpl.gz (MCPL-3): exact transfer reproduces file: False, repacking identical to C: True
 ref/reffile_notreallygz.mcpl.gz (MCPL-3): exact transfer reproduces file: True, repacking identical to C: True
 ref/reffile_skip123.mcpl (MCPL-3): exact transfer reproduces file: True, repacking identical to C: True
 ref/reffile_skip123.mcpl.gz (MCPL-3): exact transfer reproduces file: True, repacking identical to C: True
@@ -170,8 +175,8 @@ Filename given as bytes: bytesname.mcpl
   Got expected error: create_outfile_mpi: nproc too large
   Got expected error: merge_outfiles_mpi: nproc must be larger than 0
   Got expected error: merge_outfiles_mpi: nproc too large
-  Got expected error: merge_outfiles_mpi: expected output file "<cwd>/missing.mcpl" from iproc=0 not found.
-  Got expected error: can not open "<cwd>/missing.mpiworker0.mcpl"
+  Got expected error: merge_outfiles_mpi: expected output file "missing.mcpl" from iproc=0 not found.
+  Got expected error: can not open "missing.mpiworker0.mcpl"
   Got expected error: Syntax error: could not properly decode comment starting with "stat:sum:" (empty key). Issue with comment "stat:sum::                       1"
   Got expected error: Syntax error: could not properly decode comment starting with "stat:sum:" (key length exceeds 64 characters). Issue with comment "stat:sum:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:                       1"
   Got expected error: Syntax error: could not properly decode comment starting with "stat:sum:" (key does not adhere to naming [a-zA-Z][a-zA-Z0-9_]*). Issue with comment "stat:sum:1abc:                       1"
