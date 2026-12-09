@@ -22,6 +22,7 @@
 #include "mcpltestmodutils.h"
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 //Reference implementations with the C API, for comparison with files written
 //by the Python MCPLOutFile class.
@@ -131,13 +132,16 @@ MCPLTEST_CTYPES void mcpltest_script( const char * outfile, const char * script 
 {
   mcpl_outfile_t o = mcpl_create_outfile_allow_overwrite(outfile);
   mcpl_particle_t * p = NULL;
-  char line[4096];
   const char * s = script;
   while ( *s ) {
     const char * e = strchr(s,'\n');
     size_t n = e ? (size_t)(e-s) : strlen(s);
-    if ( n >= sizeof(line) )
-      n = sizeof(line) - 1;
+    //(lines of any length, e.g. for tests of too long strings):
+    char * line = (char*)malloc(n+1);
+    if (!line) {
+      printf("Memory allocation failed\n");
+      exit(1);
+    }
     memcpy(line,s,n);
     line[n] = '\0';
     s += n + ( e ? 1 : 0 );
@@ -204,15 +208,18 @@ MCPLTEST_CTYPES void mcpltest_script( const char * outfile, const char * script 
       p->userflags = (uint32_t)uf;
       mcpl_add_particle(o,p);
     } else if ( !strcmp(line,"close") ) {
+      free(line);
       mcpl_close_outfile(o);
       return;
     } else if ( !strcmp(line,"closegz") ) {
+      free(line);
       mcpl_closeandgzip_outfile(o);
       return;
     } else {
       printf("Unknown script command: %s\n",line);
       exit(1);
     }
+    free(line);
   }
   mcpl_close_outfile(o);
 }
