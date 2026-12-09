@@ -550,7 +550,7 @@ def _app_mcpltool(progname,args):
                 #(non-UTF-8 locales may not print the keys):
                 thedata = f._hdr['blobs_raw'].get(os.fsencode(opt_blobkey),None)
             if thedata is None:
-                raise MCPLError(f'{filelist[0]}: no blob with the key "{opt_blobkey}"')
+                raise MCPLError(f'{_basename(filelist[0])}: no blob with the key "{opt_blobkey}"')
             if sys.platform == "win32":
                 import msvcrt
                 msvcrt.setmode(sys.stdout.fileno(), os.O_BINARY)

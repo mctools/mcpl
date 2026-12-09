@@ -24,6 +24,7 @@
 
 __all__ = []
 
+from ._common import _basename
 from ._messages import _info, _warning
 from ._reader import MCPLFile
 from ._writer import MCPLOutFile
@@ -108,4 +109,4 @@ def _mcpltool_extract(infn, outfn, limit, skip, edit, preventcomment,
             fo._abort()
             raise
     _info(f"{'Would extract' if dry_run else 'Successfully extracted'}"
-          f" {n_added} / {n_in} particles from {infn} into {outname}")
+          f" {n_added} / {n_in} particles from {_basename(infn)} into {_basename(outname)}")
