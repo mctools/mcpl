@@ -1,0 +1,36 @@
+---- reffile_uw.mcpl.gz with edit None:
+  weight: mean 1, min 1, max 1
+  polx: mean 0, min 0, max 0
+  pdgcode: values [2112, 22]
+  userflags: values [0]
+  sum(weights): 15
+---- reffile_uw.mcpl.gz with edit 'weight *= 2':
+  weight: mean 2, min 2, max 2
+  polx: mean 0, min 0, max 0
+  pdgcode: values [2112, 22]
+  userflags: values [0]
+  sum(weights): 30
+---- reffile_uw.mcpl.gz with edit 'polx = 0.5':
+  weight: mean 1, min 1, max 1
+  polx: mean 0.5, min 0.5, max 0.5
+  pdgcode: values [2112, 22]
+  userflags: values [0]
+  sum(weights): 15
+---- reffile_uw.mcpl.gz with edit 'pdgcode = 22':
+  weight: mean 1, min 1, max 1
+  polx: mean 0, min 0, max 0
+  pdgcode: values [22]
+  userflags: values [0]
+  sum(weights): 15
+---- reffile_uw.mcpl.gz with edit 'userflags = 7':
+  weight: mean 1, min 1, max 1
+  polx: mean 0, min 0, max 0
+  pdgcode: values [2112, 22]
+  userflags: values [7]
+  sum(weights): 15
+---- reffile_2.mcpl with edit 'pdgcode = 22':
+  weight: mean 1, min 1, max 1
+  polx: mean 0, min 0, max 0
+  pdgcode: values [22]
+  userflags: values [0]
+  sum(weights): 5

@@ -161,7 +161,8 @@ class _StatsAccumulator:
         if unknown:
             raise MCPLError('Unknown stat names requested: "{}"'.format('","'.join(unknown)))
 
-        #Some stats might be constant for all particles in the file:
+        #Some stats might be constant for all particles in the file (unless an
+        #edit changes them):
         constant_stats_available = set()
         if mcplfile.opt_universalpdgcode:
             constant_stats_available.add('pdgcode')
@@ -171,6 +172,9 @@ class _StatsAccumulator:
             constant_stats_available.add('weight')
         if not mcplfile.opt_polarisation:
             constant_stats_available |= {'polx','poly','polz'}
+        self._modified = ( mcplfile.edit.modified_fields
+                           if mcplfile.edit is not None else frozenset() )
+        constant_stats_available -= self._modified
         cnst_stats = constant_stats_available.intersection(stats)
         stats = stats.difference(cnst_stats)
 
@@ -222,7 +226,7 @@ class _StatsAccumulator:
     def start2(self,nparticles):
         mcplfile = self._f
         self._n = nparticles
-        uw = mcplfile.opt_universalweight
+        uw = mcplfile.opt_universalweight if 'weight' not in self._modified else None
         self._weight_sum = nparticles * uw if uw else None
         nbins = 100 if nparticles < 1000 else 200
         if nbins%2==0:
