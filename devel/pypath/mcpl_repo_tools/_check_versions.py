@@ -63,6 +63,17 @@ def get_cmake_version_MCPL( path ):
 def get_cmake_version_MCPLExtra( path ):
     return get_cmake_version_impl( path, 'MCPLExtra' )
 
+def get_cmake_findmcpl_version( path ):
+    #The version in the find_package( MCPL <version> ...) calls:
+    prefix = 'find_package( MCPL '
+    vs = { line.strip()[len(prefix):].split()[0]
+           for line in path.read_text().splitlines()
+           if line.strip().startswith(prefix) }
+    if len(vs) != 1:
+        raise SystemExit(f'Expected find_package( MCPL <version> ...) calls'
+                         f' with the same version in {path}')
+    return vs.pop()
+
 def check_versions():
     from .dirs import reporoot
 
@@ -76,15 +87,17 @@ def check_versions():
         ( get_cmake_version_MCPL, 'mcpl_core/CMakeLists.txt' ),
         ( get_cmake_version_MCPLExtra, 'mcpl_extra/CMakeLists.txt' ),
         ( get_toml_version, 'mcpl_extra/pyproject.toml' ),
+        ( get_cmake_findmcpl_version, 'mcpl_extra/CMakeLists.txt',
+          ' (find_package)' ),
     ]
 
     versions_found = []
-    subpathmaxlen = max(len(subpath) for fct, subpath in versions)
+    labelmaxlen = max(len(subpath+''.join(note)) for fct, subpath, *note in versions)
 
     print("Extracted versions:")
-    for fct, subpath in versions:
+    for fct, subpath, *note in versions:
         v = fct( reporoot / subpath )
-        print(f"   {subpath.ljust(subpathmaxlen)} : {v}")
+        print(f"   {(subpath+''.join(note)).ljust(labelmaxlen)} : {v}")
         versions_found.append(v)
 
     if len(set(versions_found)) == 1:
