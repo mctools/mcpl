@@ -11,7 +11,8 @@ MCPL - Monte Carlo Particle Lists
 MCPL is a binary format (files with extensions `.mcpl` and `.mcpl.gz`) for
 usage in physics particle simulations. It contains lists of particle state
 information, and can be used to interchange or reuse particles between various
-Monte Carlo simulation applications. The format itself is formally described in:
+Monte Carlo simulation applications. The format is described at
+https://mctools.github.io/mcpl/format/, and was introduced in:
 
    T. Kittelmann, et al., Monte Carlo Particle Lists: MCPL, Computer Physics
    Communications 218, 17-42 (2017), https://doi.org/10.1016/j.cpc.2017.04.012
