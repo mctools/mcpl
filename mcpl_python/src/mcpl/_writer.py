@@ -385,6 +385,8 @@ class MCPLOutFile:
             self._check_editable('enable_userdata','called multiple times with'
                                  ' different layouts')
         self._check_hdr_notwritten('enable_userdata')
+        if layout is not None:
+            self._check_strlen(layout)
         self._udlayout = layout
 
     @property
@@ -417,6 +419,12 @@ class MCPLOutFile:
             raise MCPLError(f'{what} must not contain null characters.')
         return s
 
+    @staticmethod
+    def _check_strlen(s):
+        #(source names, comments, blob keys, and userdata layouts, as in C):
+        if len(s) > 65534:
+            raise MCPLError('string length out of range')
+
     def _copied_utf8(self, s):
         #Strings which are not valid UTF-8 (possible in files from older
         #releases) are copied with U+FFFD for the invalid bytes:
@@ -439,7 +447,9 @@ class MCPLOutFile:
     def hdr_set_srcname(self, srcname):
         """Set the name of the generating application"""
         self._check_hdr_notwritten('hdr_set_srcname')
-        self._srcname = self._to_bytes(srcname,'Source name',utf8=True)
+        srcname = self._to_bytes(srcname,'Source name',utf8=True)
+        self._check_strlen(srcname)
+        self._srcname = srcname
 
     def hdr_add_comment(self, comment):
         """Add human-readable comment (headers are limited to 1.9GB and
@@ -463,6 +473,7 @@ class MCPLOutFile:
                             ' with "stat:" unless starting with "stat:sum:",'
                             ' as such syntax is reserved for future usage.')
         self._check_hdr_entry(4 + len(comment))
+        self._check_strlen(comment)
         self._comments.append(comment)
         self._hdr_entries_size += 4 + len(comment)
 
@@ -543,6 +554,7 @@ class MCPLOutFile:
             self._hdr_entries_size += len(data) - len(old)
             return
         self._check_hdr_entry(8 + len(key) + len(data))
+        self._check_strlen(key)
         self._blobkeys.append(key)
         self._blobs[key] = data
         self._hdr_entries_size += 8 + len(key) + len(data)

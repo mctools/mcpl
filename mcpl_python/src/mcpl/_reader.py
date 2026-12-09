@@ -774,10 +774,12 @@ class MCPLFile:
         comments=[]
         for i in range(ncomments):
             comments += [readstr()]
+            warn_long(comments[-1], 'comment')
         blobs={}
         blobkeys = []#to keep order available to dump_hdr
         for i in range(nblobs):
             blobkeys += [readstr()]
+            warn_long(blobkeys[-1], 'blob key')
             problem = blobkey_problem(blobkeys[-1]) if version >= 4 else None
             if problem:
                 raise MCPLError(f'File has an invalid blob key ({problem}).')

@@ -3068,9 +3068,9 @@ MCPL_LOCAL int mcpl_read_string( mcpl_fileinternal_t* f, char ** dest,
   return 1;
 }
 
-//The writers only accept source names and userdata layouts of at most 65534
-//characters (see mcpl_store_string_es), so longer ones in files can not be
-//copied into new files:
+//The writers only accept source names, comments, blob keys, and userdata
+//layouts of at most 65534 characters (see mcpl_store_string_es), so longer ones
+//in files can not be copied into new files:
 MCPL_LOCAL void mcpl_internal_warn_long_string( const char * s,
                                                 const char * what )
 {
@@ -3446,6 +3446,7 @@ MCPL_LOCAL int mcpl_internal_open_file( mcpl_fileinternal_t * f,
     f->ncomments = i + 1;//(entry is now owned by f)
     if (!mcpl_read_string(f,&(f->comments[i]),&current_pos,errmsg,es))
       return 0;
+    mcpl_internal_warn_long_string( f->comments[i], "comment" );
     if ( strncmp( f->comments[i], "stat:", 5 ) != 0 )
       continue;
     if ( MCPL_COMMENT_IS_STATSUM(f->comments[i]) )
@@ -3533,6 +3534,7 @@ MCPL_LOCAL int mcpl_internal_open_file( mcpl_fileinternal_t * f,
     f->nblobs = i + 1;//(entries are now owned by f)
     if (!mcpl_read_string(f,&(f->blobkeys[i]),&current_pos,errmsg,es))
       return 0;
+    mcpl_internal_warn_long_string( f->blobkeys[i], "blob key" );
     if ( f->format_version >= 4 ) {
       const char * keyproblem = mcpl_internal_blobkey_problem( f->blobkeys[i] );
       if ( keyproblem ) {
