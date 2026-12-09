@@ -495,11 +495,11 @@ namespace mcpl {
       using pointer = void;
       using reference = std::string_view;
       iterator() noexcept = default;
-      iterator( const StringListView * v, std::size_t i ) noexcept : m_v(v), m_i(i) {}
-      std::string_view operator*() const { return (*m_v)[m_i]; }
+      std::string_view operator*() const { return get( m_file, m_size, m_keys, m_i ); }
       std::string_view operator[]( difference_type n ) const
       {
-        return (*m_v)[ static_cast<std::size_t>( static_cast<difference_type>(m_i) + n ) ];
+        return get( m_file, m_size, m_keys,
+                    static_cast<std::size_t>( static_cast<difference_type>(m_i) + n ) );
       }
       iterator& operator++() noexcept { ++m_i; return *this; }
       iterator operator++(int) noexcept { iterator r = *this; ++m_i; return r; }
@@ -525,7 +525,14 @@ namespace mcpl {
       friend bool operator<=( const iterator& a, const iterator& b ) noexcept { return a.m_i <= b.m_i; }
       friend bool operator>=( const iterator& a, const iterator& b ) noexcept { return a.m_i >= b.m_i; }
     private:
-      const StringListView * m_v = nullptr;
+      friend class StringListView;
+      //(a copy of the data of the view, not a pointer to it, since views are
+      //often temporary objects, e.g. in std::find(f.comments().begin(),..)):
+      iterator( const StringListView& v, std::size_t i ) noexcept
+        : m_file(v.m_file), m_size(v.m_size), m_keys(v.m_keys), m_i(i) {}
+      mcpl_file_t m_file = {};
+      std::size_t m_size = 0;
+      const char ** m_keys = nullptr;
       std::size_t m_i = 0;
     };
     /** @brief Number of strings. */
@@ -540,21 +547,26 @@ namespace mcpl {
      */
     std::string_view operator[]( std::size_t i ) const
     {
-      if ( i >= m_size )
+      return get( m_file, m_size, m_keys, i );
+    }
+    /** @brief Begin iterator for range-based for loops. */
+    iterator begin() const noexcept { return iterator(*this,0); }
+    /** @brief End iterator for range-based for loops. */
+    iterator end() const noexcept { return iterator(*this,m_size); }
+  private:
+    friend class MCPLFile;
+    static std::string_view get( mcpl_file_t f, std::size_t n,
+                                 const char ** keys, std::size_t i )
+    {
+      if ( i >= n )
         throw std::out_of_range("index out of range");
-      if ( m_keys )
-        return m_keys[i];
+      if ( keys )
+        return keys[i];
       detail::ErrState es;
-      const char * c = mcpl_hdr_comment_es( m_file, static_cast<unsigned>(i), es );
+      const char * c = mcpl_hdr_comment_es( f, static_cast<unsigned>(i), es );
       es.check();
       return c;
     }
-    /** @brief Begin iterator for range-based for loops. */
-    iterator begin() const noexcept { return iterator(this,0); }
-    /** @brief End iterator for range-based for loops. */
-    iterator end() const noexcept { return iterator(this,m_size); }
-  private:
-    friend class MCPLFile;
     StringListView( mcpl_file_t f, std::size_t n, const char ** keys ) noexcept
       : m_file(f), m_size(n), m_keys(keys) {}
     mcpl_file_t m_file;
