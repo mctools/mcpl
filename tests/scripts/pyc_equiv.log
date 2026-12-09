@@ -104,6 +104,9 @@ Script "stat:sum comment": ok
 Script "stat:sum key of 64 chars": ok
 Script "comment after particle": error: hdr_add_comment called too late.
 Script "srcname after particle": error: hdr_set_srcname called too late.
+Script "too long srcname": error: string length out of range
+Script "too long comment": error: string length out of range
+Script "too long blob key": error: string length out of range
 Script "blob after particle": error: hdr_add_data called too late.
 Script "userflags after particle": error: enable_userflags called too late.
 Script "pol after particle": error: enable_polarisation called too late.
@@ -195,6 +198,8 @@ merge_files "n_ekin_inf.mcpl|a2.mcpl": ok
 merge_files "b_dp.mcpl|n_x_nan.mcpl": ok
 merge_files "a2.mcpl|s_longname.mcpl": error: Attempting to merge incompatible files (source name: "MySim" vs "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...").
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 merge_files to existing file: error: The output file "a3.mcpl" already exists
 merge_files to input file without .mcpl: error: The output file "a1.mcpl" is also one of the input files
 forcemerge_files to input file without .mcpl: error: The output file "a1.mcpl" is also one of the input files
@@ -443,6 +448,8 @@ can_merge "a3.mcpl" "reffile_1.mcpl": ok
 can_merge "a3.mcpl" "reffile_empty.mcpl": ok
 can_merge "a3.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "a3.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -489,6 +496,8 @@ can_merge "a_empty.mcpl" "reffile_1.mcpl": ok
 can_merge "a_empty.mcpl" "reffile_empty.mcpl": ok
 can_merge "a_empty.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "a_empty.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -532,6 +541,8 @@ can_merge "b_empty_pol.mcpl" "reffile_1.mcpl": ok
 can_merge "b_empty_pol.mcpl" "reffile_empty.mcpl": ok
 can_merge "b_empty_pol.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "b_empty_pol.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -572,6 +583,8 @@ can_merge "b_updg.mcpl" "reffile_1.mcpl": ok
 can_merge "b_updg.mcpl" "reffile_empty.mcpl": ok
 can_merge "b_updg.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "b_updg.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -609,6 +622,8 @@ can_merge "b_uw.mcpl" "reffile_1.mcpl": ok
 can_merge "b_uw.mcpl" "reffile_empty.mcpl": ok
 can_merge "b_uw.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "b_uw.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -643,6 +658,8 @@ can_merge "c_comment.mcpl" "reffile_1.mcpl": ok
 can_merge "c_comment.mcpl" "reffile_empty.mcpl": ok
 can_merge "c_comment.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "c_comment.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -674,6 +691,8 @@ can_merge "fmt2_reffile_5.mcpl" "reffile_1.mcpl": ok
 can_merge "fmt2_reffile_5.mcpl" "reffile_empty.mcpl": ok
 can_merge "fmt2_reffile_5.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "fmt2_reffile_5.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -702,6 +721,8 @@ can_merge "n_dir_valid_inf.mcpl" "reffile_1.mcpl": ok
 can_merge "n_dir_valid_inf.mcpl" "reffile_empty.mcpl": ok
 can_merge "n_dir_valid_inf.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "n_dir_valid_inf.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -727,6 +748,8 @@ can_merge "n_t_inf.mcpl" "reffile_1.mcpl": ok
 can_merge "n_t_inf.mcpl" "reffile_empty.mcpl": ok
 can_merge "n_t_inf.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "n_t_inf.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -749,6 +772,8 @@ can_merge "n_x_nan.mcpl" "reffile_1.mcpl": ok
 can_merge "n_x_nan.mcpl" "reffile_empty.mcpl": ok
 can_merge "n_x_nan.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "n_x_nan.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -780,6 +805,8 @@ can_merge "reffile_1.mcpl" "reffile_1.mcpl": ok
 can_merge "reffile_1.mcpl" "reffile_empty.mcpl": ok
 can_merge "reffile_1.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "reffile_1.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -796,6 +823,8 @@ can_merge "reffile_crash.mcpl" "u2.mcpl": ok
 can_merge "reffile_empty.mcpl" "reffile_empty.mcpl": ok
 can_merge "reffile_empty.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "reffile_empty.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
@@ -805,9 +834,15 @@ can_merge "reffile_truncated.mcpl" "reffile_truncated.mcpl": error: Input file i
 can_merge "reffile_truncated.mcpl" "u2.mcpl": error: Input file is truncated (it has fewer particles than given in its header)
 can_merge "s_longname.mcpl" "s_longname.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
 can_merge "s_longname.mcpl" "u_crash.mcpl": ok
    | MCPL WARNING: Input file has a source name of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a comment of more than 65534 characters, which can not be copied into new files.
+   | MCPL WARNING: Input file has a blob key of more than 65534 characters, which can not be copied into new files.
    | MCPL WARNING: Input file appears to not have been closed properly. Recovered 4 particles.
    | MCPL WARNING: Marking stat:sum:nsim entry as not available (-1) since file not closed properly.
 can_merge "u1.mcpl" "u1.mcpl": ok
@@ -1140,4 +1175,4 @@ Script "random script 146": error: enable_userflags called too late.
 Script "random script 147": error: enable_universal_pdgcode must be called with non-zero pdgcode.
 Script "random script 148": ok
 Script "random script 149": ok
-Compared 722 operations
+Compared 725 operations

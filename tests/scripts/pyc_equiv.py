@@ -290,6 +290,9 @@ def test_writer_scripts():
     #Errors:
     errors = [ ('comment after particle', script(parts(1),'comment x')),
                ('srcname after particle', script(parts(1),'srcname x')),
+               ('too long srcname', script('srcname '+'x'*65535)),
+               ('too long comment', script('comment '+'x'*65535)),
+               ('too long blob key', script('blob '+'k'*65535+' v')),
                ('blob after particle', script(parts(1),'blob k v')),
                ('userflags after particle', script(parts(1),'userflags')),
                ('pol after particle', script(parts(1),'pol')),
@@ -391,13 +394,15 @@ def make_inputs():
                 f.add_particle( pdgcode = 2112, ekin = 1.0 + i,
                                 direction = (0,0,1),
                                 userdata = { 'temp' : 300.0 + i, 'n' : i } )
-    #A file with a source name which is too long for the writers, so we put
-    #it into the file directly (it is the first string with this length):
+    #A file with a source name, a comment, and a blob key which are too long
+    #for the writers, so we put them into the file directly (each is the only
+    #string with its length and contents):
     d = (input_dir/'a2.mcpl').read_bytes()
-    old = len(b'MySim').to_bytes(4,'little') + b'MySim'
-    assert d.count(old) == 1
-    (input_dir/'s_longname.mcpl').write_bytes(
-        d.replace(old, (70000).to_bytes(4,'little') + b'x'*70000) )
+    for s, c in ( (b'MySim', b'x'), (b'a comment', b'c'), (b'key1', b'k') ):
+        old = len(s).to_bytes(4,'little') + s
+        assert d.count(old) == 1
+        d = d.replace(old, (70000).to_bytes(4,'little') + c*70000)
+    (input_dir/'s_longname.mcpl').write_bytes(d)
     d = bytearray((input_dir/'u_crash.mcpl').read_bytes())
     d[8:16] = bytes(8)
     (input_dir/'u_crash.mcpl').write_bytes(bytes(d))

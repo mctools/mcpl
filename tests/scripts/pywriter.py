@@ -391,6 +391,9 @@ def test_invalid_arguments():
     print('Invalid arguments of MCPLOutFile leave no file behind:')
     for kw in ( { 'opt_universalweight' : -1.0 },
                 { 'userdata_layout' : 'x:float32' },
+                #(too long, but otherwise valid):
+                { 'userdata_layout' : ','.join( f'f{i:04}' + 'x'*59 + ':uint8'
+                                                for i in range(1000) ) },
                 { 'blobs' : { 'bad key' : b'data' } },
                 { 'stat_sum' : { '1bad' : 1.0 } },
                 { 'blocklength' : 0 } ):
