@@ -503,14 +503,21 @@ def _app_mcpltool(progname,args):
             convert2ascii(filelist[0],io.StringIO())
             _mcpltool_dryrun_note(opt_dryrun)
             sys.exit(0)
-        try:
-            fout = open(filelist[1],'w')  # noqa: SIM115
-        except OSError:
-            raise MCPLError(f'{_basename(filelist[1])}: can not open the file for writing') from None
-        try:
-            convert2ascii(filelist[0],fout)
-        finally:
-            fout.close()
+        #(the input is opened first, so the output file is not created for
+        #invalid input files, and it is removed after errors):
+        with MCPLFile(filelist[0]) as fin:
+            try:
+                fout = open(filelist[1],'w')  # noqa: SIM115
+            except OSError:
+                raise MCPLError(f'{_basename(filelist[1])}: can not open the file for writing') from None
+            ok = False
+            try:
+                convert2ascii(fin,fout)
+                ok = True
+            finally:
+                fout.close()
+                if not ok:
+                    os.unlink(filelist[1])
         sys.exit(0)
 
     #Dump, stats, or repair:
