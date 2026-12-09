@@ -1,0 +1,18 @@
+---- C, file2 with 0 particles:
+MCPL WARNING: Input file appears to not have been closed properly. Recovered 3 particles.
+MCPL WARNING: Marking stat:sum:nhist entry as not available (-1) since file not closed properly.
+  merge: ok
+  f1.mcpl: 3 particles, ekin [1.0, 2.0, 3.0], stat:sum {'nhist': None}
+---- C, file2 with 2 particles:
+MCPL WARNING: Input file appears to not have been closed properly. Recovered 3 particles.
+MCPL WARNING: Marking stat:sum:nhist entry as not available (-1) since file not closed properly.
+  merge: ok
+  f1.mcpl: 5 particles, ekin [1.0, 2.0, 3.0, 1.0, 2.0], stat:sum {'nhist': None}
+---- Python, file2 with 0 particles:
+MCPL WARNING: Input file appears to not have been closed properly. Recovered 3 particles.
+MCPL WARNING: Marking stat:sum:nhist entry as not available (-1) since file not closed properly.
+  f1.mcpl: 3 particles, ekin [1.0, 2.0, 3.0], stat:sum {'nhist': None}
+---- Python, file2 with 2 particles:
+MCPL WARNING: Input file appears to not have been closed properly. Recovered 3 particles.
+MCPL WARNING: Marking stat:sum:nhist entry as not available (-1) since file not closed properly.
+  f1.mcpl: 5 particles, ekin [1.0, 2.0, 3.0, 1.0, 2.0], stat:sum {'nhist': None}

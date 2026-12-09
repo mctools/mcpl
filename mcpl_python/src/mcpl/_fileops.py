@@ -426,6 +426,9 @@ def merge_inplace(file1, file2, *, dry_run = False):
             fh.seek(first_particle_pos + psize * np1)
             f2._check_nonfinite = False
             fh.writelines(b._data.tobytes() for b in f2.particle_blocks)
+            #Remove a partial entry at the end of file1, which is still there if
+            #file2 has no particles:
+            fh.truncate(first_particle_pos + psize * ( np1 + np2 ))
             for pos, key, newval in updates:
                 if newval != -1.0:
                     write_at(pos, encode_stat_sum(key, newval).encode('ascii'))

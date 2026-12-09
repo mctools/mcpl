@@ -5784,9 +5784,9 @@ MCPL_LOCAL int mcpl_internal_merge_inplace( const char * file1,
   FILE * f1a = mcpl_internal_fopen(file1,"r+b");
 
   //Update file positions. Note that f2->file is already at the position for the
-  //first particle and that the seek operation on f1a correctly discards any
-  //partial entries at the end, which could be there if the file was in need of
-  //mcpl_repair:
+  //first particle. Any partial entry at the end of file1 (there if it was in
+  //need of mcpl_repair) is overwritten by the particles of file2, and removed
+  //below in any case:
   if (!f1a) {
     free(statsuminfo);
     free(statsuminfo_newvalues);
@@ -5826,6 +5826,13 @@ MCPL_LOCAL int mcpl_internal_merge_inplace( const char * file1,
   //Make sure all particles were written, before updating the header:
   if ( ok && fflush(f1a) )
     ok = mcpl_internal_raise_io( es, "Unexpected write-error while merging" );
+
+  //Remove a partial entry at the end of file1, which is still there if file2
+  //has no particles:
+  if ( ok && !mcpl_internal_truncate_file( f1a, first_particle_pos
+                                           + particle_size*(np1+np2) ) )
+    ok = mcpl_internal_raise_io( es, "Unable to remove incomplete particle"
+                                 " data at end of file1." );
 
   //Set stat:sum entries to final values:
   for ( uint32_t i = 0; ok && i < nssi; ++i ) {
