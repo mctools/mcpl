@@ -746,10 +746,17 @@ class MCPLFile:
                                 ' read from file')
             return res
 
+        def warn_long(s, what):
+            #(the writers only accept at most 65534 characters, as in C):
+            if len(s) > 65534:
+                _warning(f'Input file has a {what} of more than 65534'
+                         ' characters, which can not be copied into new files.')
+
         if has_userdata:
             #Userdata layout (only in version 4, and only with userdata):
             from ._userdata import userdata_dtype
             layout = readstr().decode('ascii','replace')
+            warn_long(layout, 'userdata layout')
             udsize = userdata_dtype(layout).itemsize
             h['userdata_layout'] = layout
             h['userdata_size'] = udsize
@@ -763,6 +770,7 @@ class MCPLFile:
         if particlesize != expected:
             raise MCPLError('unexpected particle size')
         sourcename = readstr()
+        warn_long(sourcename, 'source name')
         comments=[]
         for i in range(ncomments):
             comments += [readstr()]

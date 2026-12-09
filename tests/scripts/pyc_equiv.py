@@ -391,6 +391,13 @@ def make_inputs():
                 f.add_particle( pdgcode = 2112, ekin = 1.0 + i,
                                 direction = (0,0,1),
                                 userdata = { 'temp' : 300.0 + i, 'n' : i } )
+    #A file with a source name which is too long for the writers, so we put
+    #it into the file directly (it is the first string with this length):
+    d = (input_dir/'a2.mcpl').read_bytes()
+    old = len(b'MySim').to_bytes(4,'little') + b'MySim'
+    assert d.count(old) == 1
+    (input_dir/'s_longname.mcpl').write_bytes(
+        d.replace(old, (70000).to_bytes(4,'little') + b'x'*70000) )
     d = bytearray((input_dir/'u_crash.mcpl').read_bytes())
     d[8:16] = bytes(8)
     (input_dir/'u_crash.mcpl').write_bytes(bytes(d))
@@ -433,7 +440,8 @@ def test_file_functions():
                'b_updg.mcpl|b_updg2.mcpl', 'b_uw.mcpl|b_uw2.mcpl',
                'a1.mcpl|nonexistent.mcpl', 'reffile_truncated.mcpl|reffile_truncated.mcpl',
                'ref_statsum_crash.mcpl|ref_statsum.mcpl.gz',
-               'a1.mcpl|n_w_nan.mcpl', 'n_ekin_inf.mcpl|a2.mcpl', 'b_dp.mcpl|n_x_nan.mcpl' ]
+               'a1.mcpl|n_w_nan.mcpl', 'n_ekin_inf.mcpl|a2.mcpl', 'b_dp.mcpl|n_x_nan.mcpl',
+               'a2.mcpl|s_longname.mcpl' ]
     for files in merges:
         ok &= compare(f'merge_files "{files}"', 'mcpltest_merge_files',
                       ('merged', files), py_merge_files)
