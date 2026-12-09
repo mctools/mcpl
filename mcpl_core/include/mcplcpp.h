@@ -2089,7 +2089,7 @@ namespace mcpl {
    * @tparam Range Container of filenames.
    * @param file_output Name of the new file (named like by MCPLOutFile; it must not be one of the input files, and must not exist unless allowed).
    * @param files The files to merge.
-   * @param keep_userflags Whether the userflags are kept.
+   * @param keep_userflags Whether the userflags are kept (they always are for compatible files, which are merged normally).
    * @param allow_overwrite Whether an existing output file may be overwritten.
    * @return The output file (still open).
    */
@@ -2107,7 +2107,7 @@ namespace mcpl {
    *
    * @param file_output Name of the new file (named like by MCPLOutFile; it must not be one of the input files, and must not exist unless allowed).
    * @param files The files to merge.
-   * @param keep_userflags Whether the userflags are kept.
+   * @param keep_userflags Whether the userflags are kept (they always are for compatible files, which are merged normally).
    * @param allow_overwrite Whether an existing output file may be overwritten.
    * @return The output file (still open).
    */
