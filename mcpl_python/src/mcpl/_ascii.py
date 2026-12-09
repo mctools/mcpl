@@ -31,17 +31,26 @@ def convert2ascii(mcplfile,outfile,*,allow_overwrite=False):
     """Write the particles of an MCPL file to a text file, with a column for
     each field (like mcpltool --text). An existing outfile is only overwritten if
     allow_overwrite is True."""
+    #(the input is opened first, so the output file is not created for invalid
+    #input files, and it is removed after errors):
+    if not isinstance(mcplfile,MCPLFile):
+        with MCPLFile(mcplfile) as mfh:
+            convert2ascii(mfh,outfile,allow_overwrite=allow_overwrite)
+        return
     if not hasattr(outfile,'write'):
         import os
         if not allow_overwrite and os.path.lexists(outfile):
             from ._common import MCPLError, _basename
             raise MCPLError(f'The output file "{_basename(os.fspath(outfile))}" already exists')
         with open(outfile,'w') as fh:
-            convert2ascii(mcplfile,fh)
-        return
-    if not isinstance(mcplfile,MCPLFile):
-        with MCPLFile(mcplfile) as mfh:
-            convert2ascii(mfh,outfile)
+            ok = False
+            try:
+                convert2ascii(mcplfile,fh)
+                ok = True
+            finally:
+                if not ok:
+                    fh.close()
+                    os.unlink(outfile)
         return
 
     fout = outfile
