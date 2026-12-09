@@ -289,7 +289,7 @@ extern "C" {
   /* Userflags will be discarded unless keep_userflags=1, and userdata will be     */
   /* discarded if the files have different userdata layouts.                       */
   /* If called with compatible files, the code will fall back to calling the usual */
-  /* mcpl_merge_files function instead.                                            */
+  /* mcpl_merge_files function instead (which keeps everything, also userflags).   */
   MCPL_API mcpl_outfile_t mcpl_forcemerge_files( const char * file_output,
                                                  unsigned nfiles, const char ** files,
                                                  int keep_userflags );
