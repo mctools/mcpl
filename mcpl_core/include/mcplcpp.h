@@ -1567,7 +1567,7 @@ namespace mcpl {
     /**
      * @brief Finish and close the file (and compress it for names ending with `.mcpl.gz`).
      *
-     * Errors leave the file unfinished, and the object is closed in any case. Does nothing if the file is not open.
+     * Errors while finishing the file leave it unfinished. If compressing the finished file fails, the uncompressed file is kept. The object is closed in any case. Does nothing if the file is not open.
      */
     void close()
     {
