@@ -757,10 +757,11 @@ class MCPLOutFile:
         return fmt
 
     def _check_edit_stored(self):
+        #(rotations of the polarisation are fine: zero stays zero):
         for what, fields, stored in ( ( 'userflags', ( 'userflags', ), self._opt_userflags ),
                                       ( 'polarisation', ( 'polx', 'poly', 'polz' ),
                                         self._opt_polarisation ) ):
-            if not stored and self._edt.modified_fields.intersection(fields):
+            if not stored and self._edt._set_fields.intersection(fields):
                 raise MCPLError(f'The {what} can not be changed in files without {what}')
 
     def _write_header(self):

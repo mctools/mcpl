@@ -1,0 +1,6 @@
+'rotate_z(90deg)': x=0 direction=(0,1,0) polarisation=(0,0,0)
+'rotate_around((0,0,1),90deg)': x=0 direction=(0,1,0) polarisation=(0,0,0)
+'x += 1cm': x=1 direction=(1,0,0) polarisation=(0,0,0)
+'polx = 0.5': MCPLError: The polarisation can not be changed in files without polarisation
+'swap(polx,poly)': MCPLError: The polarisation can not be changed in files without polarisation
+'userflags = 3': MCPLError: The userflags can not be changed in files without userflags
