@@ -257,10 +257,10 @@ class MCPLFile:
             except ImportError:
                 raise MCPLError('can not open compressed files since gzip module is absent')
             try:
-                if (fh.read(4)==b'MCPL'):
-                    #This is actually not a gzipped file, mimic gzopen in mcpl.c by
-                    #magically being able to open .mcpl files that are mistakenly named
-                    #as .mcpl.gz
+                if fh.read(2) != b'\x1f\x8b':
+                    #Files without the gzip header are read without decompression,
+                    #like gzopen in mcpl.c does (e.g. .mcpl files mistakenly named
+                    #as .mcpl.gz):
                     is_gz = False
             except (OSError, EOFError):
                 pass
@@ -656,7 +656,8 @@ class MCPLFile:
             raise MCPLError(f'"{_basename(self._filename)}" is not an MCPL file')
         if len(x)!=8:
             raise MCPLError(f'"{_basename(self._filename)}" is too short to be an MCPL file'
-                            + (' (or its gzip data is damaged)' if self._is_gz else ''))
+                            + (' (or its gzip data is damaged)'
+                               if self._filename.endswith('.gz') else ''))
         x=list(map(chr,x[4:]))
         if not all( c in '0123456789' for c in x[0:3] ):
             raise MCPLError(f'"{_basename(self._filename)}" is not an MCPL file')
