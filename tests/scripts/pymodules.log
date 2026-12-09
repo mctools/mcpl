@@ -54,7 +54,7 @@ Modules of the mcpl package and their imports from the package (in parentheses: 
   _userdata            <- _common, _numpy
   _writer              <- _blocks, _common, _messages, _numpy, _reader, _records, (_expressions), (_statsum), (_userdata)
   constants            <- -
-  mcpl                 <- _ascii, _blocks, _cli, _common, _reader, _stats, _statsum
+  mcpl                 <- _common
 The imports have no cycles.
 numpy is imported by: _numpy
 matplotlib is imported by: _plotbackend_mpl
