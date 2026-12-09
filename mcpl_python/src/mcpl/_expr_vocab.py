@@ -216,7 +216,8 @@ def _is_square( power ):
 def _is_filter( st ):
     return not ( isinstance(st,Assign) or ( isinstance(st,Call) and st.name in _edit_statements ) )
 
-def _modified_fields( statements ):
+def _modified_fields( statements, rotations = True ):
+    #(rotations=False: only the fields assigned or swapped):
     res = set()
     for st in statements:
         if _is_filter(st):
@@ -226,6 +227,8 @@ def _modified_fields( statements ):
                 res.update(_assigned_fields(st.target))
         elif st.name == 'swap':
             res.update( a.id for a in st.args if a.id in _assignable )
+        elif not rotations:
+            continue
         elif st.name in _rotation_planes:
             for plane in _rotation_planes[st.name]:
                 res.update(plane)

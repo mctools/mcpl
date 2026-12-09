@@ -186,6 +186,7 @@ class ParticleEdit:
         self._expr, self._tree, self._canonical = _parsed(expression,'edit',self._unused_ok)
         statements = self._tree.statements
         self._modified = _modified_fields(statements)
+        self._set_fields = _modified_fields(statements,rotations=False)
         self._has_filters = any( _is_filter(st) for st in statements )
         self._filters_on_fileidx = _filters_on_fileidx(statements)
         self._apply(_EmptyBlock())#check units etc.
