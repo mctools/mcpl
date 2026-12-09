@@ -252,6 +252,8 @@ def test_writer_scripts():
     ok &= compare_script('filename with .mcpl', script(parts(1),'close'), 'out.mcpl')
     ok &= compare_script('filename with .mcpl.gz', script(parts(1),'close'), 'out.mcpl.gz')
     ok &= compare_script('filename .mcpl', 'close', '.mcpl')
+    ok &= compare_script('filename starting with a dot', 'close', '.abc')
+    ok &= compare_script('filename with directory starting with a dot', 'close', 'sub/.mcpl.gz')
     ok &= compare_script('empty filename', 'close', '')
     ok &= compare_script('special directions', script(
         'dp', *[ particle(i,dirx=d) for i,d in enumerate([1.0,-1.0,0.0,-0.0,0.5,1e-12,-0.999999])],
