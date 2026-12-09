@@ -221,6 +221,14 @@ namespace {
              && std::find( comments.begin(), comments.end(), "comment two" )
                 - comments.begin() == 1,
              "comment iterators failed" );
+    {
+      //Iterators outliving their (temporary) views:
+      auto it = std::find( f.comments().begin(), f.comments().end(), "comment two" );
+      auto kit = f.blob_keys().begin();
+      require( it != f.comments().end() && *it == "comment two"
+               && ( f.nblobs() == 0 || *kit == f.blob_keys()[0] ),
+               "iterators of temporary views failed" );
+    }
     expect_throw( "comments()[4]", [&]{ (void)comments[4]; } );
     expect_throw( "comment(99)", [&]{ (void)f.comment(99); } );
 
