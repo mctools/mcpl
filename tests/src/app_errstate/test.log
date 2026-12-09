@@ -182,7 +182,7 @@ open(x.mcpl) -> ERROR RUNTIME: Errors encountered while attempting to read heade
   n=[211,211] -> ERROR RUNTIME: Input file is truncated (it has fewer particles than given in its header)
 
 ==> Opening a.mcpl truncated to n bytes (gzipped):
-  n=[0,7] -> ERROR RUNTIME: "trunc.mcpl.gz" is too short to be an MCPL file
+  n=[0,7] -> ERROR RUNTIME: "trunc.mcpl.gz" is too short to be an MCPL file (or its gzip data is damaged)
   n=[8,210] -> ERROR RUNTIME: Errors encountered while attempting to read header
   n=[211,211] -> ok
 
@@ -192,7 +192,7 @@ open(x.mcpl) -> ERROR RUNTIME: Errors encountered while attempting to read heade
   n=[105,105] -> ERROR RUNTIME: Input file is truncated (it has fewer particles than given in its header)
 
 ==> Opening b.mcpl truncated to n bytes (gzipped):
-  n=[0,7] -> ERROR RUNTIME: "trunc.mcpl.gz" is too short to be an MCPL file
+  n=[0,7] -> ERROR RUNTIME: "trunc.mcpl.gz" is too short to be an MCPL file (or its gzip data is damaged)
   n=[8,104] -> ERROR RUNTIME: Errors encountered while attempting to read header
   n=[105,105] -> ok
 

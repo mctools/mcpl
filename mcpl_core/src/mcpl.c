@@ -3282,8 +3282,14 @@ MCPL_LOCAL int mcpl_internal_open_file( mcpl_fileinternal_t * f,
     MCPLIMP_OPENFAIL( MCPL_ERROR_RUNTIME,
                       MCPLIMP_FILEMSG( "", filename, " is not an MCPL file" ) );
   if (nb!=sizeof(start)) {
+    //(zlib does not detect all kinds of damaged gzip data):
     mcpl_internal_readerr( f, MCPLIMP_FILEMSG( "", filename,
-                                               " is too short to be an MCPL file" ),
+                                               ( f->filegz
+                                                 ? " is too short to be an MCPL"
+                                                   " file (or its gzip data is"
+                                                   " damaged)"
+                                                 : " is too short to be an MCPL"
+                                                   " file" ) ),
                            es );
     return 0;
   }
