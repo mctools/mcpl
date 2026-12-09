@@ -140,10 +140,11 @@ extern "C" {
 
   /* Instantiate new file object (will also open the file). Files with names */
   /* ending with .mcpl.gz are written without .gz and compressed when closed */
-  /* (other names ending with .gz are not allowed), and .mcpl is appended to */
-  /* names not ending with .mcpl. It is an error if the file already exists  */
-  /* (for names ending with .mcpl.gz, also if the uncompressed file exists), */
-  /* unless it is created with mcpl_create_outfile_allow_overwrite:          */
+  /* (other names ending with .gz, and names starting with a dot, are not    */
+  /* allowed), and .mcpl is appended to names not ending with .mcpl. It is   */
+  /* an error if the file already exists (for names ending with .mcpl.gz,    */
+  /* also if the uncompressed file exists), unless it is created with        */
+  /* mcpl_create_outfile_allow_overwrite:                                    */
   MCPL_API mcpl_outfile_t mcpl_create_outfile(const char * filename);
   MCPL_API mcpl_outfile_t mcpl_create_outfile_allow_overwrite(const char * filename);
 

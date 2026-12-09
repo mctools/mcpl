@@ -2,7 +2,7 @@
 ==> Creating files:
 create_outfile(NULL) -> ERROR RUNTIME: mcpl_create_outfile called with null string.
 create_outfile("") -> ERROR RUNTIME: mcpl_create_outfile called with empty string.
-create_outfile(".mcpl") -> ERROR RUNTIME: mcpl_create_outfile called with string with no basename part (".mcpl").
+create_outfile(".mcpl") -> ERROR RUNTIME: mcpl_create_outfile called with a file name starting with a dot.
 create_outfile(<4097 chars>) -> ERROR RUNTIME: mcpl_create_outfile called with too long string.
 create_outfile("nosuchdir/nosuchsubdir/file.mcpl") -> ERROR IO: Unable to open output file!
 create_outfile("created") -> filename "created.mcpl"

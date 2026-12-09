@@ -83,7 +83,9 @@ Script "filename with .mcpl": ok
 Script "filename with .mcpl.gz": ok
    | MCPL: Compressing file out.mcpl
    | MCPL: Compressed file into out.mcpl.gz
-Script "filename .mcpl": error: create_outfile called with string with no basename part (".mcpl").
+Script "filename .mcpl": error: create_outfile called with a file name starting with a dot.
+Script "filename starting with a dot": error: create_outfile called with a file name starting with a dot.
+Script "filename with directory starting with a dot": error: create_outfile called with a file name starting with a dot.
 Script "empty filename": error: create_outfile called with empty string.
 Script "special directions": ok
 Script "zero and large ekin": ok
@@ -1105,4 +1107,4 @@ Script "random script 146": error: enable_userflags called too late.
 Script "random script 147": error: enable_universal_pdgcode must be called with non-zero pdgcode.
 Script "random script 148": ok
 Script "random script 149": ok
-Compared 705 operations
+Compared 707 operations

@@ -1504,7 +1504,7 @@ namespace mcpl {
     /**
      * @brief Create the file.
      *
-     * @param filename Name of the file (`.mcpl` is appended if it does not end with `.mcpl`; names ending with `.mcpl.gz` are written without `.gz` and compressed when closed, and other names ending with `.gz` are not allowed).
+     * @param filename Name of the file (`.mcpl` is appended if it does not end with `.mcpl`; names ending with `.mcpl.gz` are written without `.gz` and compressed when closed, and other names ending with `.gz`, and names starting with a dot, are not allowed).
      * @param allow_overwrite Whether an existing file may be overwritten.
      * @throws std::runtime_error if the file exists, unless allowed (MCPL::Error), or can not be created (MCPL::IOError).
      */

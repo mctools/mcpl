@@ -139,10 +139,10 @@ class MCPLOutFile:
         """Create new file. Like in the C API, ".mcpl" is appended to the
         filename if it does not already end with it, and files with names
         ending with ".mcpl.gz" are written without ".gz" and gzipped when
-        closed (other names ending with ".gz" are not allowed). It is an error
-        if the file already exists (for names ending with ".mcpl.gz", also if
-        the uncompressed file exists), unless allow_overwrite is True. The
-        other keyword arguments correspond to calling the methods
+        closed (other names ending with ".gz", and names starting with a dot,
+        are not allowed). It is an error if the file already exists (for names
+        ending with ".mcpl.gz", also if the uncompressed file exists), unless
+        allow_overwrite is True. The other keyword arguments correspond to calling the methods
         hdr_set_srcname, hdr_add_comment (for each comment), hdr_add_data (for
         each key,value in blobs), hdr_add_stat_sum (for each key,value in
         stat_sum), enable_userflags, enable_polarisation, enable_doubleprec (if
@@ -179,10 +179,9 @@ class MCPLOutFile:
             raise MCPLError('MCPLOutFile called with empty string.')
         if len(filename) > 4096:
             raise MCPLError('MCPLOutFile called with too long string.')
-        lastdot = filename.rfind('.')
-        if lastdot == 0 and len(filename) == 5:
-            raise MCPLError('MCPLOutFile called with string with no'
-                            ' basename part (".mcpl").')
+        if _basename(filename).startswith('.'):
+            #(names like ".mcpl" have no name part, and files should not be hidden):
+            raise MCPLError('MCPLOutFile called with a file name starting with a dot.')
         self._filename, self._gzip_at_close = _outfile_name(filename)
         self._allow_overwrite = bool(allow_overwrite)
         _check_new_output( self._filename, self._gzip_at_close,

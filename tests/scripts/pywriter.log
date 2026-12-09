@@ -154,7 +154,7 @@ Errors:
   Got expected error: Duplicate stat:sum: key. The key "a" appears more than once.
   stat_sum after scaling={'a': 2.0}
   Got expected error: hdr_scale_stat_sums called with zero scale
-  Got expected error: MCPLOutFile called with string with no basename part (".mcpl").
+  Got expected error: MCPLOutFile called with a file name starting with a dot.
 MCPL: Compressing file gz2.mcpl
 MCPL: Compressed file into gz2.mcpl.gz
 gz2.mcpl.gz: 5 particles, ekin=[1.   1.25 1.5  1.75 2.  ]

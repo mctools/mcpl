@@ -350,7 +350,7 @@ MCPL_LOCAL int mcpl_platform_is_little_endian(void) {
 
 //Replaces *dest with a copy of src, returning 0 in case of errors (in which
 //case *dest is unchanged):
-//The name of a file without its directories (for messages):
+//The name of a file without its directories (for messages and checks):
 MCPL_LOCAL const char * mcpl_internal_basename( const char * path )
 {
   const char * res = path;
@@ -1172,10 +1172,10 @@ MCPL_LOCAL mcpl_outfile_t mcpl_internal_create_outfile_es( const char * filename
                                  " long string." );
     return out;
   }
-  const char * lastdot = strrchr(filename, '.');
-  if ( (lastdot==filename && n==5) || strcmp(filename,".mcpl.gz") == 0 ) {
-    mcpl_internal_raise_runtime( es, "mcpl_create_outfile called with string"
-                                 " with no basename part (\".mcpl\")." );
+  if ( mcpl_internal_basename(filename)[0] == '.' ) {
+    //(names like ".mcpl" have no name part, and files should not be hidden):
+    mcpl_internal_raise_runtime( es, "mcpl_create_outfile called with a file"
+                                 " name starting with a dot." );
     return out;
   }
 
