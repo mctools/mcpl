@@ -4447,10 +4447,15 @@ void mcpl_transfer_last_read_particle_es( mcpl_file_t source,
             fpsize_target * 3);
   } else if ( ft->opt_singleprec && !fs->opt_singleprec ) {
     //For the case of double precision -> single precision, we can simply
-    //perform a narrowing conversion:
+    //perform a narrowing conversion. A too large kinetic energy (the third
+    //value) is clamped, as when the particle was serialised above (where it was
+    //already counted for the warning at closing):
     for (unsigned i = 0; i < 3; ++i) {
       double v = mcpl_internal_rd_double( &(fs->particle_buffer[idx_packekindir_src + i * sizeof(double)]) );
-      mcpl_internal_wr_float( &(ft->particle_buffer[idx_packekindir_target + i * sizeof(float)]), (float)v );
+      float fv = mcpl_internal_tofloat( v, NULL );
+      if ( i == 2 && isinf(fv) )
+        fv = (float)copysign( FLT_MAX, v );
+      mcpl_internal_wr_float( &(ft->particle_buffer[idx_packekindir_target + i * sizeof(float)]), fv );
     }
   }
 

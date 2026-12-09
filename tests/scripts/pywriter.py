@@ -32,6 +32,7 @@ import pathlib
 
 import mcpldev as mcpl
 import numpy as np
+from MCPLTestUtils.childproc import ChildProcess, call_lib_fct
 from MCPLTestUtils.dirs import test_data_dir
 from MCPLTestUtils.loadlib import getlib
 
@@ -167,6 +168,23 @@ def test_transfers():
         assert np.array_equal(r.x, b.x.astype(np.float32))
         assert np.array_equal(r.pdgcode, fields['pdgcode'])
         print('Transfer from double to single precision gives expected values')
+    #Kinetic energies too large for single precision are clamped (C in a child
+    #process, to get its printouts):
+    with mcpl.MCPLOutFile('hugeekin.mcpl', opt_singleprec = False) as o:
+        for ekin in ( 1.0, 1e39, 3.5e38, 3e38 ):
+            o.add_particle( pdgcode = 2112, ekin = ekin, direction = (0,0,1) )
+    with ChildProcess() as c:
+        err, prints, _ = c.call( call_lib_fct, 'pywriter', 'mcpltest_transfer',
+                                 ('hugeekin.mcpl','hugeekin_c.mcpl','-') )
+    assert err is None, err
+    print(f'C printouts: {prints.strip()}')
+    with mcpl.MCPLFile('hugeekin.mcpl') as src, mcpl.MCPLOutFile('hugeekin_py.mcpl') as o:
+        for b in src.particle_blocks:
+            o.add_particles(b)
+    assert same_file('hugeekin_c.mcpl','hugeekin_py.mcpl')
+    with mcpl.MCPLFile('hugeekin_c.mcpl') as f:
+        print('Transfer of huge kinetic energies to single precision gives:',
+              ' '.join(f'{e:g}' for e in f.read_block().ekin))
     #Single particles from MCPLFile.read(), including into a file with universal
     #pdgcode where only particles with that pdgcode are accepted:
     with mcpl.MCPLFile('src.mcpl') as src:  # noqa: SIM117

@@ -96,6 +96,9 @@ Transfer from "dpu" to "p": identical to C: True
 Transfer from "dpu" to "u": identical to C: True
 Transfer from "dpu" to "dpu": identical to C: True
 Transfer from double to single precision gives expected values
+C printouts: MCPL WARNING: 2 values too large for single precision were clamped to +-3.4028235e+38 in "hugeekin_c.mcpl"
+MCPL WARNING: 2 values too large for single precision were clamped to +-3.4028235e+38 in "hugeekin_py.mcpl"
+Transfer of huge kinetic energies to single precision gives: 1 3.40282e+38 3.40282e+38 3e+38
 Filtered 71 neutrons with universal pdgcode 2112
 Writing to api.mcpl
   nparticles=3 particlesize=44
