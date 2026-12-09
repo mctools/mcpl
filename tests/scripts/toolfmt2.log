@@ -1045,7 +1045,7 @@ python -m mcpl: "fake.mcpl" is not an MCPL file
 ----------------------------------------------
 Running mcpltool fake.mcpl.gz
 ----------------------------------------------
-python -m mcpl: "fake.mcpl.gz" is too short to be an MCPL file (or its gzip data is damaged)
+python -m mcpl: "fake.mcpl.gz" is not an MCPL file
 
 ===> Command failed!
 ----------------------------------------------
