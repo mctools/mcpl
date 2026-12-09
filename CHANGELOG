@@ -62,9 +62,9 @@ v2.2.9  (work in progress)
         hdr_remove_stat_sum change the comments, blobs, and stat:sum entries.
       * plot_stats is removed (use mcpl.histogram), pymcpltool and
         app_pymcpltool are renamed to mcpltool and app_mcpltool (the old
-        command is removed, the old function warns), names from the mcpl.mcpl
-        module are deprecated, and file_index of particles is renamed to
-        fileidx.
+        command is removed, the old function warns), the mcpl.mcpl module is
+        removed (use the names directly from mcpl), and file_index of
+        particles is renamed to fileidx.
       * Python 3.8 is no longer supported. New extras: "plot" (matplotlib),
         "scipp", and "all" (all except "scipp").
 

@@ -51,6 +51,11 @@ def _output_bytearray_raw(b):
 class MCPLError(Exception):
     """The exception raised for errors in the mcpl package"""
 
+#(the mcpl.mcpl module of releases before 3.0.0 is removed):
+_mcplmcpl_removed = ( 'mcpl.mcpl is no longer available. Use the names directly'
+                      ' from mcpl (e.g. mcpl.MCPLFile instead of'
+                      ' mcpl.mcpl.MCPLFile)' )
+
 def _basename( path ):
     #(the name of a file without its directories, for messages, as in mcpl.c)
     return str(path).replace('\\','/').rsplit('/',1)[-1]

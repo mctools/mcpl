@@ -122,6 +122,9 @@ _on_demand = {
 
 def __getattr__(name):
     """Loads the other parts of the package when they are first used"""
+    if name == 'mcpl':
+        from ._common import _mcplmcpl_removed
+        raise AttributeError(_mcplmcpl_removed)
     modname = _on_demand.get(name)
     if modname is None:
         raise AttributeError(f'module {__name__!r} has no attribute {name!r}')

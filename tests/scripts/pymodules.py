@@ -30,7 +30,7 @@
 #   package it imports (also inside functions, and by name, like the names of
 #   the package which are only imported when used). This graph must have no
 #   cycles, and no module may import the public entry points (__init__,
-#   __main__ and the deprecated mcpl.mcpl).
+#   __main__ and mcpl.mcpl, which only gives an error).
 # * Only _numpy imports numpy, and only the listed modules import the optional
 #   dependencies.
 # * Each module has an __all__. For private modules, it lists the public names
@@ -99,7 +99,7 @@ dependencies = {
     '_writer'           : ( '_blocks', '_common', '_expressions', '_messages', '_numpy', '_reader', '_records', '_statsum', '_userdata' ),
     '__init__'          : ( '_ascii', '_blocks', '_cli', '_common', '_expressions', '_fileops', '_histogram', '_messages', '_reader', '_stats', '_statsum', '_writer', 'constants' ),
     '__main__'          : ( '_cli', ),
-    'mcpl'              : ( '_ascii', '_blocks', '_cli', '_common', '_reader', '_stats', '_statsum' ),
+    'mcpl'              : ( '_common', ),
 }
 
 entry_points = ( '__init__', '__main__', 'mcpl' )
