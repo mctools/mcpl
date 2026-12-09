@@ -3068,6 +3068,21 @@ MCPL_LOCAL int mcpl_read_string( mcpl_fileinternal_t* f, char ** dest,
   return 1;
 }
 
+//The writers only accept source names and userdata layouts of at most 65534
+//characters (see mcpl_store_string_es), so longer ones in files can not be
+//copied into new files:
+MCPL_LOCAL void mcpl_internal_warn_long_string( const char * s,
+                                                const char * what )
+{
+  if ( strlen(s) <= 65534 )
+    return;
+  char buf[256];
+  snprintf( buf, sizeof(buf), "MCPL WARNING: Input file has a %s of more than"
+            " 65534 characters, which can not be copied into new files.\n",
+            what );
+  mcpl_print(buf);
+}
+
 MCPL_LOCAL gzFile mcpl_gzopen( const char * filename, const char * mode )
 {
   mcu8str f = mcu8str_view_cstr( filename );
@@ -3377,6 +3392,7 @@ MCPL_LOCAL int mcpl_internal_open_file( mcpl_fileinternal_t * f,
     //Userdata layout (only in version 4, and only with userdata):
     if (!mcpl_read_string(f,&f->userdata_layout,&current_pos,errmsg,es))
       return 0;
+    mcpl_internal_warn_long_string( f->userdata_layout, "userdata layout" );
     f->userdata_size = mcpl_internal_udlayout_validate( f->userdata_layout, es );
     if (!f->userdata_size)
       return 0;
@@ -3410,6 +3426,7 @@ MCPL_LOCAL int mcpl_internal_open_file( mcpl_fileinternal_t * f,
   //Then some strings:
   if (!mcpl_read_string(f,&f->hdr_srcprogname,&current_pos,errmsg,es))
     return 0;
+  mcpl_internal_warn_long_string( f->hdr_srcprogname, "source name" );
   f->first_comment_pos = current_pos;
 
   //Validate stat: entries to get error on load rather than later on use:
