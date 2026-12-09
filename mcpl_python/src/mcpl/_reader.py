@@ -284,8 +284,9 @@ class MCPLFile:
             #gzipped input - read bytes via filehandle and use np.frombuffer to decode
 
             #list of exception types that might indicate read errors:
-            read_errors=[ IOError, OSError, EOFError, TypeError]
             import struct
+            import zlib
+            read_errors=[ IOError, OSError, EOFError, TypeError, zlib.error ]
             if hasattr(struct,'error'):
                 read_errors += [struct.error]
             read_errors = tuple(read_errors)
