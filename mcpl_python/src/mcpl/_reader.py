@@ -655,7 +655,8 @@ class MCPLFile:
         if len(x)>=4 and not all(x[0:4]==(77,67,80,76)):
             raise MCPLError(f'"{_basename(self._filename)}" is not an MCPL file')
         if len(x)!=8:
-            raise MCPLError(f'"{_basename(self._filename)}" is too short to be an MCPL file')
+            raise MCPLError(f'"{_basename(self._filename)}" is too short to be an MCPL file'
+                            + (' (or its gzip data is damaged)' if self._is_gz else ''))
         x=list(map(chr,x[4:]))
         if not all( c in '0123456789' for c in x[0:3] ):
             raise MCPLError(f'"{_basename(self._filename)}" is not an MCPL file')
