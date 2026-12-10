@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: src
       - name: Enable parallel cmake
@@ -30,12 +30,12 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         path: src
 
     - name: Setup python
-      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: 3.11
 
@@ -63,12 +63,12 @@ jobs:
     #Enable cl.exe usage:
     - name: Setup VS in shell
       if: runner.os == 'Windows' && matrix.os != 'windows-11-arm'
-      uses: egor-tensin/vs-shell@3b829f5acc8082151a836f5a3a179f69336ae1f2
+      uses: egor-tensin/vs-shell@3b829f5acc8082151a836f5a3a179f69336ae1f2 # v2.3.0
 
 
     - name: Setup VS in shell
       if: runner.os == 'Windows' && matrix.os == 'windows-11-arm'
-      uses: egor-tensin/vs-shell@3b829f5acc8082151a836f5a3a179f69336ae1f2
+      uses: egor-tensin/vs-shell@3b829f5acc8082151a836f5a3a179f69336ae1f2 # v2.3.0
       with:
         arch: arm64
 
