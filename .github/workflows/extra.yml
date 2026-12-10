@@ -41,13 +41,13 @@ jobs:
           exit 1
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: src
           ref: ${{ env.CHECKOUT_REF }}
 
       - name: Checkout extra tests
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tkittel/mcpl-private-tests
           ssh-key: ${{ secrets.ACCESS_TOKEN_MCPL_EXTRA_TESTS }}
@@ -91,13 +91,13 @@ jobs:
         exit 1
 
     - name: Checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         path: src
         ref: ${{ env.CHECKOUT_REF }}
 
     - name: Checkout extra tests
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: tkittel/mcpl-private-tests
         ssh-key: ${{ secrets.ACCESS_TOKEN_MCPL_EXTRA_TESTS }}
@@ -105,7 +105,7 @@ jobs:
         persist-credentials: false
 
     - name: Setup python
-      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: '3.11'
 
