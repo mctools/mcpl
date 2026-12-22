@@ -11,6 +11,7 @@ Usage:
   python -m mcpl -x [options] FILE OUT.mcpl.gz   Extract particles
   python -m mcpl -m OUT.mcpl.gz FILE1 FILE2 ...  Merge compatible files
   python -m mcpl -r FILE                         Repair an unclosed file
+  python -m mcpl --set-stat-sum KEY=VALUE FILE   Change a stat:sum value in place
 
 Common options:
   -lN, -sN       Use only N particles, or skip the first N particles.
@@ -42,6 +43,7 @@ Usage:
   python -m mcpl -x [options] FILE OUT.mcpl.gz   Extract particles
   python -m mcpl -m OUT.mcpl.gz FILE1 FILE2 ...  Merge compatible files
   python -m mcpl -r FILE                         Repair an unclosed file
+  python -m mcpl --set-stat-sum KEY=VALUE FILE   Change a stat:sum value in place
 
 Common options:
   -lN, -sN       Use only N particles, or skip the first N particles.

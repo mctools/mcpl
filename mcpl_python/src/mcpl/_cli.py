@@ -50,6 +50,7 @@ _usage = """
   PROGNAME --forcemerge OUT.mcpl.gz FILE1 FILE2 ... (full)
   PROGPADS                                 Merge files, also incompatible ones (full)
   PROGNAME -r FILE                         Repair an unclosed file
+  PROGNAME --set-stat-sum KEY=VALUE FILE   Change a stat:sum value in place
   PROGNAME --text FILE OUT.txt             Write the particles as text (full)
   PROGNAME --create-examples[=N]           Create example files (N particles) (full)
   PROGNAME -v | -h | --full-help (full)
@@ -135,6 +136,11 @@ Summary (-S, --stats FILE):
 Repair (-r, --repair FILE):
   Set the number of particles in the header of a file which was not
   properly closed.
+
+Change a stat:sum value (--set-stat-sum KEY=VALUE FILE):
+  Changes the value of an existing stat:sum entry, directly in FILE (which
+  must not be gzipped). VALUE is a number of at least 0, or -1 when the value
+  is not available. Give the option several times to change several entries.
 
 Other options:
   -d, --dry-run    Do everything except writing files.
@@ -280,6 +286,7 @@ def _parser():
     #(the -p of earlier versions, see _old_pick):
     p.add_argument('-p',dest = '-p')
     p.add_argument('-b',dest = '-b',action = Once)
+    p.add_argument('--set-stat-sum',dest = '--set-stat-sum',action = 'append')
     p.add_argument('--create-examples',dest = '--create-examples',action = Once,
                    nargs = '?',const = '')
     p.add_argument('files',nargs = '*')
@@ -327,6 +334,9 @@ def _app_mcpltool(progname,args):
     flags = { n for n in _flag_opts if opts[n] }
     values = { n : opts[n] for n in _value_opts if opts[n] is not None }
     opt_limit, opt_skip, opt_blobkey = opts['-l'], opts['-s'], opts['-b']
+    opt_setstatsum = opts['--set-stat-sum']
+    if opt_setstatsum:
+        flags.add('--set-stat-sum')
 
     if '--help' in flags:
         _print_help(progname)
@@ -344,11 +354,13 @@ def _app_mcpltool(progname,args):
     if '--hist' in values and '--terminal' not in flags:
         flags.add('--window')
     modes = [ m for m in ('--stats','--window','--terminal','--extract','--merge',
-                          '--forcemerge','--repair','--text','--version')
+                          '--forcemerge','--repair','--set-stat-sum','--text',
+                          '--version')
               if m in flags ]
     modenames = { 'dump' : 'when showing particles', '--stats' : '-S',
                   '--window' : '-H', '--terminal' : '-t', '--extract' : '-x',
                   '--merge' : '-m', '--forcemerge' : '--forcemerge', '--repair' : '-r',
+                  '--set-stat-sum' : '--set-stat-sum',
                   '--text' : '--text', '--version' : '-v' }
     if len(modes) > 1:
         _bad(f"{modenames[modes[0]]} and {modenames[modes[1]]} can not be used"
@@ -520,7 +532,7 @@ def _app_mcpltool(progname,args):
                     os.unlink(filelist[1])
         sys.exit(0)
 
-    #Dump, stats, or repair:
+    #Dump, stats, repair, or stat:sum changes:
     if len(filelist)>1:
         _bad("too many arguments")
     if not filelist:
@@ -530,6 +542,11 @@ def _app_mcpltool(progname,args):
     if mode == '--repair':
         from ._fileops import repair
         repair(filelist[0], dry_run = opt_dryrun)
+        _mcpltool_dryrun_note(opt_dryrun)
+        sys.exit(0)
+
+    if mode == '--set-stat-sum':
+        _mcpltool_set_stat_sums(filelist[0],opt_setstatsum,opt_dryrun)
         _mcpltool_dryrun_note(opt_dryrun)
         sys.exit(0)
 
@@ -578,6 +595,30 @@ def _check_inputs( filenames ):
 def _mcpltool_dryrun_note(dry_run):
     if dry_run:
         _info('dry run, nothing was written')
+
+def _mcpltool_set_stat_sums(filename, settings, dry_run):
+    #All changes are checked before anything is written:
+    from ._fileops import update_stat_sum
+    changes = []
+    for s in settings:
+        key, eq, value = s.partition('=')
+        try:
+            value = float(value) if eq and key else None
+        except ValueError:
+            value = None
+        if value is None:
+            _bad(f'--set-stat-sum needs KEY=VALUE, with a number as VALUE (not "{s}")')
+        update_stat_sum(filename, key, value, dry_run = True)
+        changes.append((key, value))
+    def fmt(v):
+        return '-1' if v is None else repr(float(v)).removesuffix('.0')
+    with MCPLFile(filename) as f:
+        old = dict(f.stat_sum)
+    for key, value in changes:
+        if not dry_run:
+            update_stat_sum(filename, key, value)
+        _info(f'Changed stat:sum:{key} from {fmt(old[key])} to {fmt(value)}'
+              f' in {_basename(filename)}')
 
 def _mcpltool_merge(filelist, opt_forcemerge, opt_inplace, opt_keepuserflags,
                       dry_run, allow_overwrite = False):
