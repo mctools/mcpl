@@ -30,6 +30,7 @@ __all__ = [
     'merge_outfiles_mpi',
     'name_helper',
     'repair',
+    'update_stat_sum',
 ]
 
 import os
@@ -480,6 +481,43 @@ def repair(filename, *, dry_run = False):
         fh.seek(8)
         fh.write(np_bytes)
     _info(f'Successfully repaired file with {np_} particles.')
+
+def update_stat_sum(filename, key, value, *, dry_run = False):
+    """Update the value of an existing stat:sum entry in place without
+    rewriting the file (like mcpl_hdr_update_stat_sum in the C API). Fails if
+    the key is absent, the value is invalid (must be >= 0, -1, or None for not
+    available), or the file is gzipped. With dry_run=True, everything is
+    checked without modifying the file."""
+    new_comment = encode_stat_sum(key, value).encode('ascii')
+    filename = os.fspath(filename)
+    with _open_raw(filename) as f:
+        if f._is_gz:
+            raise MCPLError('direct modification of gzipped files is not'
+                            ' supported.')
+        positions = { i: p for i, (p, _) in enumerate(_comment_positions(f)) }
+        target = None
+        for i, k, _ in _statsum_entries(f):
+            if k == key:
+                if target is not None:
+                    raise MCPLError(f'Duplicate stat:sum: key. The key "{key}"'
+                                    ' appears more than once in the file.')
+                target = (positions[i], f._hdr['comments'][i])
+        if target is None:
+            raise MCPLError(f'No stat:sum entry with key "{key}" found in'
+                            ' file.')
+        pos, old_comment = target
+        if len(new_comment) != len(old_comment):
+            raise MCPLError('preallocated space for stat:sum: update does not'
+                            ' fit')
+    if dry_run:
+        return
+    try:
+        fh = open(filename, 'r+b')  # noqa: SIM115
+    except OSError:
+        raise MCPLError('Unable to open file in update mode!')
+    with fh:
+        fh.seek(pos)
+        fh.write(new_comment)
 
 def _absolute_path(path):
     #Like mctools_absolute_path in C. Not with pathlib, which would also

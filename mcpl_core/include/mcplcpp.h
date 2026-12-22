@@ -2164,6 +2164,22 @@ namespace mcpl {
   }
 
   /**
+   * @brief Update an existing stat:sum entry in place (like `mcpl_hdr_update_stat_sum`).
+   *
+   * @param filename Name of an uncompressed MCPL file.
+   * @param key Key of the existing stat:sum entry.
+   * @param value New value (non-negative, or -1 for not available).
+   */
+  inline void update_stat_sum( FilenameArg filename,
+                               std::string_view key,
+                               double value )
+  {
+    detail::ErrState es;
+    mcpl_hdr_update_stat_sum_es( filename.c_str(), std::string(key).c_str(), value, es );
+    es.check();
+  }
+
+  /**
    * @brief Compress a file (replacing filename with filename.gz, which must not exist).
    *
    * @param filename Name of the file.

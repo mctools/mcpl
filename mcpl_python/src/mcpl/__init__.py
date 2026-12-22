@@ -78,6 +78,7 @@ __all__ = [
             'name_helper',
             'plot_stats',
             'repair',
+            'update_stat_sum',
             'use_logging',
            ]
 
@@ -106,6 +107,7 @@ _on_demand = {
     'merge_outfiles_mpi' : '_fileops',
     'name_helper' : '_fileops',
     'repair' : '_fileops',
+    'update_stat_sum' : '_fileops',
     'ParticleEdit' : '_expressions',
     'ParticleValue' : '_expressions',
     'app_mcpltool' : '_cli',

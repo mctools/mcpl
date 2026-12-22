@@ -60,13 +60,13 @@ numpy is imported by: _numpy
 matplotlib is imported by: _plotbackend_mpl
 scipp is imported by: _scipp
 matplotlib, scipp are only imported inside functions
-mcpl.__all__ has 32 names, provided by:
+mcpl.__all__ has 33 names, provided by:
   _ascii               : convert2ascii
   _blocks              : MCPLParticle, MCPLParticleBlock
   _cli                 : app_mcpltool, app_pymcpltool
   _common              : MCPLError
   _expressions         : ParticleEdit, ParticleValue
-  _fileops             : can_merge, create_outfile_mpi, forcemerge_files, merge_files, merge_inplace, merge_outfiles_mpi, name_helper, repair
+  _fileops             : can_merge, create_outfile_mpi, forcemerge_files, merge_files, merge_inplace, merge_outfiles_mpi, name_helper, repair, update_stat_sum
   _histogram           : Hist1D, Hist2D, HistDiscrete, PointSet3D, histogram
   _messages            : use_logging
   _reader              : MCPLFile, dump_file
