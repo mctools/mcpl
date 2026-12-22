@@ -22,7 +22,8 @@
 #include "mcpltestmodutils.h"
 #include "mcpltest_errstate.h"
 
-//The file operations of the C library (dumps, merges, repairs, and gzipping),
+//The file operations of the C library (dumps, merges, repairs, gzipping, and
+//stat:sum updates),
 //with the variants with error states, so the tests (tests/scripts/cfileops.py
 //and others) can call them, and see their errors. Each returns "ok", or the
 //error.
@@ -35,6 +36,8 @@ MCPLTEST_CTYPE_DICTIONARY
     "int mcpltest_can_merge( const char *, const char * );"
     "const char * mcpltest_repair( const char * );"
     "const char * mcpltest_gzip( const char * );"
+    "const char * mcpltest_update_stat_sum( const char *, const char *, double );"
+    "const char * mcpltest_update_stat_sum_nullarg( int );"
     "const char * mcpltest_dump( const char *, int, unsigned, unsigned, const char * );"
     ;
 }
@@ -114,6 +117,26 @@ MCPLTEST_CTYPES const char * mcpltest_gzip( const char * filename )
   mcpl_errstate_t es;
   es.code = 0;
   mcpl_gzip_file_es( filename, &es );
+  return mcpltest_result( &es );
+}
+
+MCPLTEST_CTYPES const char * mcpltest_update_stat_sum( const char * filename,
+                                                      const char * key,
+                                                      double value )
+{
+  mcpl_errstate_t es;
+  es.code = 0;
+  mcpl_hdr_update_stat_sum_es( filename, key, value, &es );
+  return mcpltest_result( &es );
+}
+
+//With a null filename (which 0) or key (which 1):
+MCPLTEST_CTYPES const char * mcpltest_update_stat_sum_nullarg( int which )
+{
+  mcpl_errstate_t es;
+  es.code = 0;
+  mcpl_hdr_update_stat_sum_es( which ? "f.mcpl" : NULL, which ? NULL : "k",
+                               1.0, &es );
   return mcpltest_result( &es );
 }
 

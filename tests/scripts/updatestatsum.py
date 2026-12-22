@@ -1,3 +1,4 @@
+
 ################################################################################
 ##                                                                            ##
 ##  This file is part of MCPL (see https://mctools.github.io/mcpl/)           ##
@@ -27,7 +28,7 @@ import mcpldev as mcpl
 import numpy as np
 from MCPLTestUtils.loadlib import getlib
 
-lib = getlib('updatestatsum')
+lib = getlib('fileops')
 
 
 def write_file(path, *, nparticles=3, userdata=False):
@@ -53,103 +54,79 @@ def write_file(path, *, nparticles=3, userdata=False):
     out.close()
 
 
-def expect_mcpl_error(fn, desc):
+def update_c(path, key, value):
+    print(f'  C      {key}={value!r}: {lib.mcpltest_update_stat_sum(str(path), key, value)}')
+
+
+def update_py(path, key, value, **kw):
     try:
-        fn()
-    except mcpl.MCPLError:
-        return
-    raise AssertionError(f'Expected MCPLError for: {desc}')
+        mcpl.update_stat_sum(path, key, value, **kw)
+        res = 'ok'
+    except mcpl.MCPLError as e:
+        res = f'error: {e}'
+    extra = ''.join(f' {k}={v}' for k, v in kw.items())
+    print(f'  Python {key}={value!r}{extra}: {res}')
 
 
-def check_file_contents(path, expected_stats, expected_np, userdata=False):
+def show(path, userdata=False):
+    #The stat:sum values, and a check that nothing else changed:
     with mcpl.MCPLFile(path) as f:
-        assert f.nparticles == expected_np
-        assert f.stat_sum == expected_stats
         assert f.blobs == {'meta': b'\x01\x02\x03\x04'}
         non_ss = [c for c in f.comments if not c.startswith('stat:sum:')]
         assert non_ss == ['before comment', 'after comment']
-        if expected_np:
+        if f.nparticles:
             b = next(iter(f.particle_blocks))
             assert np.all(b.pdgcode == 2112)
-            assert np.allclose(b.ekin, np.linspace(1.0, 3.0, expected_np))
+            assert np.allclose(b.ekin, np.linspace(1.0, 3.0, f.nparticles))
             assert np.allclose(b.weight, 1.5)
             if userdata:
-                assert np.array_equal(b.userdata['tag'], np.arange(expected_np, dtype=np.uint8))
+                assert np.array_equal(b.userdata['tag'], np.arange(f.nparticles, dtype=np.uint8))
+        print(f'    -> stat_sum: {dict(f.stat_sum)} ({f.nparticles} particles)')
 
 
 def main():
-    # 1. C and Python produce byte-for-byte identical updates (MCPL-3 and MCPL-4)
+    # C and Python give byte-for-byte identical files (MCPL-3 and MCPL-4):
     for userdata in (False, True):
         suffix = 'v4' if userdata else 'v3'
-        fc = f'upd_c_{suffix}.mcpl'
-        fp = f'upd_py_{suffix}.mcpl'
-        write_file(fc, nparticles=3, userdata=userdata)
-        write_file(fp, nparticles=3, userdata=userdata)
+        print(f'---- File with {"userdata (MCPL-4)" if userdata else "no userdata (MCPL-3)"}')
+        fc = pathlib.Path(f'upd_c_{suffix}.mcpl')
+        fp = pathlib.Path(f'upd_py_{suffix}.mcpl')
+        write_file(fc, userdata=userdata)
+        write_file(fp, userdata=userdata)
+        before = fp.read_bytes()
+        update_py(fp, 'initial_ray_count', 12345.0, dry_run=True)
+        assert fp.read_bytes() == before
+        for key, val in [('initial_ray_count', 12345.0), ('other', -1.0),
+                         ('other', 0.0), ('other', 1.7976931348623157e+308)]:
+            update_c(fc, key, val)
+            update_py(fp, key, val)
+            assert fc.read_bytes() == fp.read_bytes()
+            show(fp, userdata)
+        update_py(fp, 'other', None)
+        show(fp, userdata)
 
-        # dry_run must not touch the file
-        before = pathlib.Path(fp).read_bytes()
-        mcpl.update_stat_sum(fp, 'initial_ray_count', 12345.0, dry_run=True)
-        assert pathlib.Path(fp).read_bytes() == before
-
-        assert lib.mcpltest_updatestatsum_es(fc, 'initial_ray_count', 12345.0) == 0
-        mcpl.update_stat_sum(fp, 'initial_ray_count', 12345.0)
-        assert pathlib.Path(fc).read_bytes() == pathlib.Path(fp).read_bytes()
-        check_file_contents(
-            fp,
-            {'initial_ray_count': 12345.0, 'other': 42.5},
-            3,
-            userdata=userdata,
-        )
-
-        # Update back to placeholder (-1 / None), zero, and max finite double
-        for val, exp in [(-1.0, None), (0.0, 0.0), (1.7976931348623157e+308, 1.7976931348623157e+308)]:
-            lib.mcpltest_updatestatsum(fc, 'other', val)
-            mcpl.update_stat_sum(fp, 'other', val)
-            assert pathlib.Path(fc).read_bytes() == pathlib.Path(fp).read_bytes()
-            check_file_contents(
-                fp,
-                {'initial_ray_count': 12345.0, 'other': exp},
-                3,
-                userdata=userdata,
-            )
-
-        mcpl.update_stat_sum(fp, 'other', None)
-        check_file_contents(
-            fp,
-            {'initial_ray_count': 12345.0, 'other': None},
-            3,
-            userdata=userdata,
-        )
-
-    # 2. Empty file (nparticles == 0)
-    f0 = 'upd_empty.mcpl'
+    print('---- File without particles')
+    f0 = pathlib.Path('upd_empty.mcpl')
     write_file(f0, nparticles=0)
-    assert lib.mcpltest_updatestatsum_es(f0, 'initial_ray_count', 99.0) == 0
-    check_file_contents(f0, {'initial_ray_count': 99.0, 'other': 42.5}, 0)
+    update_c(f0, 'initial_ray_count', 99.0)
+    show(f0)
 
-    # 3. Error cases (C _es API and Python API)
-    assert lib.mcpltest_updatestatsum_es_null(0) != 0
-    assert lib.mcpltest_updatestatsum_es_null(1) != 0
-    assert lib.mcpltest_updatestatsum_es(f0, 'missing_key', 1.0) != 0
-    assert lib.mcpltest_updatestatsum_es('does_not_exist.mcpl', 'other', 1.0) != 0
-    assert lib.mcpltest_updatestatsum_es(f0, 'other', -2.0) != 0
-    assert lib.mcpltest_updatestatsum_es(f0, 'other', math.nan) != 0
-    assert lib.mcpltest_updatestatsum_es(f0, 'other', math.inf) != 0
-    assert lib.mcpltest_updatestatsum_es(f0, 'other', -math.inf) != 0
-
-    expect_mcpl_error(lambda: mcpl.update_stat_sum(f0, 'missing_key', 1.0), 'missing key')
-    expect_mcpl_error(lambda: mcpl.update_stat_sum('does_not_exist.mcpl', 'other', 1.0), 'missing file')
-    for bad in (-2.0, math.nan, math.inf, -math.inf):
-        expect_mcpl_error(lambda v=bad: mcpl.update_stat_sum(f0, 'other', v), f'bad value {bad}')
-
-    # 4. Gzipped file must fail cleanly
-    fgz = 'upd_gz.mcpl.gz'
+    print('---- Errors')
+    for which in (0, 1):
+        print(f'  C      null {("filename", "key")[which]}:'
+              f' {lib.mcpltest_update_stat_sum_nullarg(which)}')
+    for path, key, val in [(f0, 'missing_key', 1.0),
+                           ('does_not_exist.mcpl', 'other', 1.0),
+                           (f0, 'other', -2.0), (f0, 'other', math.nan),
+                           (f0, 'other', math.inf), (f0, 'other', -math.inf)]:
+        update_c(path, key, val)
+        update_py(path, key, val)
+    fgz = pathlib.Path('upd_gz.mcpl.gz')
     write_file(fgz, nparticles=2)
-    assert lib.mcpltest_updatestatsum_es(fgz, 'other', 1.0) != 0
-    expect_mcpl_error(lambda: mcpl.update_stat_sum(fgz, 'other', 1.0), 'gzipped file')
-
-    # Verify f0 was untouched by failed updates
-    check_file_contents(f0, {'initial_ray_count': 99.0, 'other': 42.5}, 0)
+    update_c(fgz, 'other', 1.0)
+    update_py(fgz, 'other', 1.0)
+    # The failed updates changed nothing:
+    show(f0)
 
 
 if __name__ == '__main__':
