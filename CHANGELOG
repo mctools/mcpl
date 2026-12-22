@@ -42,6 +42,8 @@ v2.2.9  (work in progress)
         helpers to encode and decode fields). MCPL_FORMATVERSION is now 4.
       * New mcpl_create_outfile_allow_overwrite (and _mpi_ variant); see the
         behaviour changes below.
+      * New mcpl_hdr_update_stat_sum changes a stat:sum value in place (also
+        in C++, Python, and mcpltool --set-stat-sum). Thanks to @ybtang123.
       * The function mcpl_tool is removed (with the compiled mcpltool).
 
     Changes to the Python API:
