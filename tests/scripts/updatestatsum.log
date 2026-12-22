@@ -1,0 +1,55 @@
+---- File with no userdata (MCPL-3)
+  Python initial_ray_count=12345.0 dry_run=True: ok
+  C      initial_ray_count=12345.0: ok
+  Python initial_ray_count=12345.0: ok
+    -> stat_sum: {'initial_ray_count': 12345.0, 'other': 42.5} (3 particles)
+  C      other=-1.0: ok
+  Python other=-1.0: ok
+    -> stat_sum: {'initial_ray_count': 12345.0, 'other': None} (3 particles)
+  C      other=0.0: ok
+  Python other=0.0: ok
+    -> stat_sum: {'initial_ray_count': 12345.0, 'other': 0.0} (3 particles)
+  C      other=1.7976931348623157e+308: ok
+  Python other=1.7976931348623157e+308: ok
+    -> stat_sum: {'initial_ray_count': 12345.0, 'other': 1.7976931348623157e+308} (3 particles)
+  Python other=None: ok
+    -> stat_sum: {'initial_ray_count': 12345.0, 'other': None} (3 particles)
+---- File with userdata (MCPL-4)
+  Python initial_ray_count=12345.0 dry_run=True: ok
+  C      initial_ray_count=12345.0: ok
+  Python initial_ray_count=12345.0: ok
+    -> stat_sum: {'initial_ray_count': 12345.0, 'other': 42.5} (3 particles)
+  C      other=-1.0: ok
+  Python other=-1.0: ok
+    -> stat_sum: {'initial_ray_count': 12345.0, 'other': None} (3 particles)
+  C      other=0.0: ok
+  Python other=0.0: ok
+    -> stat_sum: {'initial_ray_count': 12345.0, 'other': 0.0} (3 particles)
+  C      other=1.7976931348623157e+308: ok
+  Python other=1.7976931348623157e+308: ok
+    -> stat_sum: {'initial_ray_count': 12345.0, 'other': 1.7976931348623157e+308} (3 particles)
+  Python other=None: ok
+    -> stat_sum: {'initial_ray_count': 12345.0, 'other': None} (3 particles)
+---- File without particles
+  C      initial_ray_count=99.0: ok
+    -> stat_sum: {'initial_ray_count': 99.0, 'other': 42.5} (0 particles)
+---- Errors
+  C      null filename: error: mcpl_hdr_update_stat_sum called with null string
+  C      null key: error: mcpl_hdr_update_stat_sum called with null string
+  C      missing_key=1.0: error: No stat:sum entry with key "missing_key" found in file.
+  Python missing_key=1.0: error: No stat:sum entry with key "missing_key" found in file.
+  C      other=1.0: I/O error: can not open "does_not_exist.mcpl"
+  Python other=1.0: error: can not open "does_not_exist.mcpl"
+  C      other=-2.0: error: Invalid value for "stat:sum:...". Value is negative but is not -1.0 (it is -2).
+  Python other=-2.0: error: Invalid value for "stat:sum:...". Value is negative but is not -1.0 (it is -2).
+  C      other=nan: error: Invalid value for "stat:sum:...". Value is invalid (NaN)
+  Python other=nan: error: Invalid value for "stat:sum:...". Value is invalid (NaN)
+  C      other=inf: error: Invalid value for "stat:sum:...". Value is invalid (+INF).
+  Python other=inf: error: Invalid value for "stat:sum:...". Value is invalid (+INF).
+  C      other=-inf: error: Invalid value for "stat:sum:...". Value is invalid (-INF).
+  Python other=-inf: error: Invalid value for "stat:sum:...". Value is invalid (-INF).
+MCPL: Compressing file upd_gz.mcpl
+MCPL: Compressed file into upd_gz.mcpl.gz
+  C      other=1.0: error: direct modification of gzipped files is not supported.
+  Python other=1.0: error: direct modification of gzipped files is not supported.
+    -> stat_sum: {'initial_ray_count': 99.0, 'other': 42.5} (0 particles)

@@ -507,8 +507,9 @@ def update_stat_sum(filename, key, value, *, dry_run = False):
                             ' file.')
         pos, old_comment = target
         if len(new_comment) != len(old_comment):
-            raise MCPLError('preallocated space for stat:sum: update does not'
-                            ' fit')
+            raise MCPLError(f'The stat:sum entry with key "{key}" does not have'
+                            ' the standard length, so it can not be changed in'
+                            ' place.')
     if dry_run:
         return
     try:

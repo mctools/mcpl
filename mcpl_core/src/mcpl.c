@@ -5969,20 +5969,15 @@ void mcpl_hdr_update_stat_sum_es( const char * filename,
       mcpl_close_file( ff );
       return;
     }
+    //(mcpl_open_file_es refuses files with duplicate keys)
     if ( strlen(sc.key) == nkey && memcmp( sc.key, key, nkey + 1 ) == 0 ) {
-      if ( found ) {
+      if ( lnew != lcomment ) {
         mcpl_close_file( ff );
         char buf[256];
         snprintf( buf, sizeof(buf),
-                  "Duplicate stat:sum: key. The key \"%s\" appears more than"
-                  " once in the file.", key );
+                  "The stat:sum entry with key \"%s\" does not have the"
+                  " standard length, so it can not be changed in place.", key );
         mcpl_internal_raise_runtime( es, buf );
-        return;
-      }
-      if ( lnew != lcomment ) {
-        mcpl_close_file( ff );
-        mcpl_internal_raise_runtime( es, "preallocated space for stat:sum:"
-                                     " update does not fit" );
         return;
       }
       memcpy( sci.key, sc.key, nkey + 1 );

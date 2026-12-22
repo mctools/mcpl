@@ -56,7 +56,7 @@ def main():
     max_size_kb_other = 60
     max_size_overrides = {
         'mcpl_core/src/mcpl.c' : 270,
-        'mcpl_core/include/mcplcpp.h' : 80,
+        'mcpl_core/include/mcplcpp.h' : 84,
         'tests/scripts/pystat.log' : 500,
     }
     for f in all_files_iter():
