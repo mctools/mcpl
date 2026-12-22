@@ -126,7 +126,10 @@ class ChildProcess:
         import subprocess
         env = os.environ.copy()
         env['PYTHONPATH'] = os.pathsep.join( p for p in sys.path if p )
-        return subprocess.Popen( [ sys.executable, '-m', 'MCPLTestUtils.childproc' ],
+        #(the child runs _child_main of this importable module, which the
+        #called functions use for exit_with_result):
+        code = 'from MCPLTestUtils.childproc import _child_main; _child_main()'
+        return subprocess.Popen( [ sys.executable, '-c', code ],
                                  stdin = subprocess.PIPE, stdout = subprocess.PIPE,
                                  env = env )
 
@@ -167,9 +170,3 @@ def _child_main():
         finally:
             os.chdir(oldcwd)
         _send( ( False, rv ) )
-
-if __name__ == '__main__':
-    #Not _child_main() of this __main__ module, but of the importable one used
-    #by the called functions (for exit_with_result):
-    from MCPLTestUtils.childproc import _child_main as main
-    main()
