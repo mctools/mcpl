@@ -44,6 +44,7 @@ Usage:
   mcpltool -x [options] FILE OUT.mcpl.gz   Extract particles
   mcpltool -m OUT.mcpl.gz FILE1 FILE2 ...  Merge compatible files
   mcpltool -r FILE                         Repair an unclosed file
+  mcpltool --set-stat-sum KEY=VALUE FILE   Change a stat:sum value in place
 
 Common options:
   -lN, -sN       Use only N particles, or skip the first N particles.
@@ -80,6 +81,7 @@ Usage:
   mcpltool -x [options] FILE OUT.mcpl.gz   Extract particles
   mcpltool -m OUT.mcpl.gz FILE1 FILE2 ...  Merge compatible files
   mcpltool -r FILE                         Repair an unclosed file
+  mcpltool --set-stat-sum KEY=VALUE FILE   Change a stat:sum value in place
 
 Common options:
   -lN, -sN       Use only N particles, or skip the first N particles.

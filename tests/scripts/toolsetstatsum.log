@@ -1,0 +1,121 @@
+  -> stat_sum: {'a': None, 'b': 42.5}
+----------------------------------------------
+Running mcpltool --set-stat-sum a=12345 ss.mcpl
+----------------------------------------------
+MCPL: Changed stat:sum:a from -1 to 12345 in ss.mcpl
+
+  -> stat_sum: {'a': 12345.0, 'b': 42.5}
+----------------------------------------------
+Running mcpltool --set-stat-sum a=-1 --set-stat-sum b=0 ss.mcpl
+----------------------------------------------
+MCPL: Changed stat:sum:a from 12345 to -1 in ss.mcpl
+MCPL: Changed stat:sum:b from 42.5 to 0 in ss.mcpl
+
+  -> stat_sum: {'a': None, 'b': 0.0}
+----------------------------------------------
+Running mcpltool --set-stat-sum=b=1.7976931348623157e+308 ss.mcpl
+----------------------------------------------
+MCPL: Changed stat:sum:b from 0 to 1.7976931348623157e+308 in ss.mcpl
+
+  -> stat_sum: {'a': None, 'b': 1.7976931348623157e+308}
+----------------------------------------------
+Running mcpltool -d --set-stat-sum a=7 ss.mcpl
+----------------------------------------------
+MCPL: Changed stat:sum:a from -1 to 7 in ss.mcpl
+MCPL: dry run, nothing was written
+
+----------------------------------------------
+Running mcpltool --set-stat-sum a=5 --set-stat-sum missing=1 ss.mcpl
+----------------------------------------------
+python -m mcpl: No stat:sum entry with key "missing" found in file.
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum a ss.mcpl
+----------------------------------------------
+usage: python -m mcpl [options] FILE ...  (see python -m mcpl -h)
+python -m mcpl: error: --set-stat-sum needs KEY=VALUE, with a number as VALUE (not "a")
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum a= ss.mcpl
+----------------------------------------------
+usage: python -m mcpl [options] FILE ...  (see python -m mcpl -h)
+python -m mcpl: error: --set-stat-sum needs KEY=VALUE, with a number as VALUE (not "a=")
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum =5 ss.mcpl
+----------------------------------------------
+usage: python -m mcpl [options] FILE ...  (see python -m mcpl -h)
+python -m mcpl: error: --set-stat-sum needs KEY=VALUE, with a number as VALUE (not "=5")
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum a=abc ss.mcpl
+----------------------------------------------
+usage: python -m mcpl [options] FILE ...  (see python -m mcpl -h)
+python -m mcpl: error: --set-stat-sum needs KEY=VALUE, with a number as VALUE (not "a=abc")
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum a=-2 ss.mcpl
+----------------------------------------------
+python -m mcpl: Invalid value for "stat:sum:...". Value is negative but is not -1.0 (it is -2).
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum a=nan ss.mcpl
+----------------------------------------------
+python -m mcpl: Invalid value for "stat:sum:...". Value is invalid (NaN)
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum a=inf ss.mcpl
+----------------------------------------------
+python -m mcpl: Invalid value for "stat:sum:...". Value is invalid (+INF).
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum a=1 ss.mcpl ss.mcpl
+----------------------------------------------
+usage: python -m mcpl [options] FILE ...  (see python -m mcpl -h)
+python -m mcpl: error: too many arguments
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum a=1
+----------------------------------------------
+usage: python -m mcpl [options] FILE ...  (see python -m mcpl -h)
+python -m mcpl: error: no input file specified
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum a=1 -l5 ss.mcpl
+----------------------------------------------
+usage: python -m mcpl [options] FILE ...  (see python -m mcpl -h)
+python -m mcpl: error: -l can only be used when showing particles, or with -S, -H, -t, or -x
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum a=1 --repair ss.mcpl
+----------------------------------------------
+usage: python -m mcpl [options] FILE ...  (see python -m mcpl -h)
+python -m mcpl: error: -r and --set-stat-sum can not be used together
+
+===> Command failed!
+----------------------------------------------
+Running mcpltool --set-stat-sum a=1 nosuchfile.mcpl
+----------------------------------------------
+python -m mcpl: "nosuchfile.mcpl" does not exist
+
+===> Command failed!
+MCPL: Compressing file ssgz.mcpl
+MCPL: Compressed file into ssgz.mcpl.gz
+----------------------------------------------
+Running mcpltool --set-stat-sum a=1 ssgz.mcpl.gz
+----------------------------------------------
+python -m mcpl: direct modification of gzipped files is not supported.
+
+===> Command failed!
+  -> stat_sum: {'a': None, 'b': 1.7976931348623157e+308}

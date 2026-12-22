@@ -154,6 +154,9 @@ def test_tool():
         ['--repair','crash.mcpl'],
         ['--repair','a1.mcpl'],
         ['--repair','a3.mcpl.gz'],
+        ['--set-stat-sum','nsim=5','a1.mcpl'],
+        ['--set-stat-sum','nsim=5','a3.mcpl.gz'],
+        ['--set-stat-sum','missing=5','a1.mcpl'],
         ['--text','a1.mcpl','out.txt'],
         ['--text','a1.mcpl','a2.mcpl'],
     ]

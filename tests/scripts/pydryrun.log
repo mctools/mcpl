@@ -73,6 +73,13 @@ mcpltool --dry-run --repair a1.mcpl: exit code 1, real run did not change files
    | python -m mcpl: File does not appear to be broken.
 mcpltool --dry-run --repair a3.mcpl.gz: exit code 1, real run did not change files
    | python -m mcpl: File must be gunzipped before it can be checked and possibly repaired.
+mcpltool --dry-run --set-stat-sum nsim=5 a1.mcpl: exit code 0, real run changed files
+   | MCPL: Changed stat:sum:nsim from 1000 to 5 in a1.mcpl
+   | MCPL: dry run, nothing was written
+mcpltool --dry-run --set-stat-sum nsim=5 a3.mcpl.gz: exit code 1, real run did not change files
+   | python -m mcpl: direct modification of gzipped files is not supported.
+mcpltool --dry-run --set-stat-sum missing=5 a1.mcpl: exit code 1, real run did not change files
+   | python -m mcpl: No stat:sum entry with key "missing" found in file.
 mcpltool --dry-run --text a1.mcpl out.txt: exit code 0, real run changed files
    | MCPL: dry run, nothing was written
 mcpltool --dry-run --text a1.mcpl a2.mcpl: exit code 1, real run did not change files
