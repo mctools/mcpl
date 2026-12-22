@@ -11,6 +11,6 @@ dependencies:
   - matplotlib >=3.6
   - numpy >=1.22
   - pyyaml >=6.0.0
-  - ruff >=0.8.1
+  - ruff >=0.17.8
   - scipp >=26.9
   - tomli >=2.0.0

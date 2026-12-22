@@ -91,7 +91,7 @@ dependencies:
     #(no FreeBSD package, and no wheels for FreeBSD on PyPI):
     unavailable_on: [ FreeBSD ]
   ruff:
-    min_version: "0.8.1"
+    min_version: "0.17.8"
     import_check: null
     cmd_check: ruff
     freebsd_pkgname: ruff
