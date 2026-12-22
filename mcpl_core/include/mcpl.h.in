@@ -301,6 +301,12 @@ extern "C" {
   /* invalid (values of -1)):                                                 */
   MCPL_API void mcpl_repair(const char * file1);
 
+  /* Update the value of an existing stat:sum entry in place without          */
+  /* rewriting the file. Fails if the key is absent, the value is invalid     */
+  /* (must be >= 0, or -1 for not available), or the file is gzipped:         */
+  MCPL_API void mcpl_hdr_update_stat_sum( const char * filename,
+                                          const char * key, double value );
+
   /* Compress a file (like running gzip on the file, transforming it from  */
   /* "filename" to "filename.gz"). Returns non-zero on success.             */
   /* It fails if "filename.gz" already exists.                             */
@@ -543,6 +549,9 @@ extern "C" {
                                                    int allow_overwrite,
                                                    mcpl_errstate_t*);
   MCPL_API void mcpl_repair_es(const char * file1, mcpl_errstate_t*);
+  MCPL_API void mcpl_hdr_update_stat_sum_es( const char * filename,
+                                             const char * key, double value,
+                                             mcpl_errstate_t* );
   MCPL_API int mcpl_gzip_file_es(const char * filename, mcpl_errstate_t*);
 
   /* Dump information about a file which is already open, like mcpl_dump    */

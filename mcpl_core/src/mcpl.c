@@ -5926,6 +5926,98 @@ void mcpl_merge_inplace(const char * file1, const char* file2)
   mcpl_merge_inplace_es( file1, file2, NULL );
 }
 
+void mcpl_hdr_update_stat_sum_es( const char * filename,
+                                  const char * key, double value,
+                                  mcpl_errstate_t * es )
+{
+  MCPLIMP_ES_RESET;
+  if ( !filename || !key ) {
+    mcpl_internal_raise_runtime( es, "mcpl_hdr_update_stat_sum called with"
+                                 " null string" );
+    return;
+  }
+  char new_comment[MCPL_STATSUMBUF_MAXLENGTH+1];
+  if ( !mcpl_internal_encodestatsum_es( key, value, new_comment, es ) )
+    return;
+
+  mcpl_file_t ff = mcpl_open_file_es( filename, es );
+  if ( !ff.internal )
+    return;
+  mcpl_fileinternal_t * f = (mcpl_fileinternal_t *)ff.internal;
+  if ( f->filegz ) {
+    mcpl_close_file( ff );
+    mcpl_internal_raise_runtime( es, "direct modification of gzipped"
+                                 " files is not supported." );
+    return;
+  }
+
+  size_t nkey = strlen(key);
+  size_t lnew = strlen(new_comment);
+  int found = 0;
+  mcpl_internal_statsuminfo_t sci;
+  memset( &sci, 0, sizeof(sci) );
+  uint64_t next_comment_pos = f->first_comment_pos;
+  for ( uint32_t i = 0; i < f->ncomments; ++i ) {
+    const char * comment = f->comments[i];
+    size_t lcomment = strlen(comment);
+    uint64_t writtenpos = next_comment_pos;
+    next_comment_pos += ( lcomment + sizeof(uint32_t) );
+    if ( !MCPL_COMMENT_IS_STATSUM(comment) )
+      continue;
+    mcpl_internal_statsum_t sc;
+    if ( !mcpl_internal_statsum_parse_or_emit_err_es( comment, &sc, es ) ) {
+      mcpl_close_file( ff );
+      return;
+    }
+    if ( strlen(sc.key) == nkey && memcmp( sc.key, key, nkey + 1 ) == 0 ) {
+      if ( found ) {
+        mcpl_close_file( ff );
+        char buf[256];
+        snprintf( buf, sizeof(buf),
+                  "Duplicate stat:sum: key. The key \"%s\" appears more than"
+                  " once in the file.", key );
+        mcpl_internal_raise_runtime( es, buf );
+        return;
+      }
+      if ( lnew != lcomment ) {
+        mcpl_close_file( ff );
+        mcpl_internal_raise_runtime( es, "preallocated space for stat:sum:"
+                                     " update does not fit" );
+        return;
+      }
+      memcpy( sci.key, sc.key, nkey + 1 );
+      sci.writtenstrlen = (uint32_t)lcomment;
+      sci.writtenpos = writtenpos;
+      found = 1;
+    }
+  }
+  mcpl_close_file( ff );
+
+  if ( !found ) {
+    char buf[256];
+    snprintf( buf, sizeof(buf),
+              "No stat:sum entry with key \"%s\" found in file.", key );
+    mcpl_internal_raise_runtime( es, buf );
+    return;
+  }
+
+  FILE * fh = mcpl_internal_fopen( filename, "r+b" );
+  if ( !fh ) {
+    mcpl_internal_raise_io( es, "Unable to open file in update mode!" );
+    return;
+  }
+  int ok = mcpl_internal_updatestatsum_es( fh, &sci, new_comment, es );
+  if ( fclose(fh) && ok )
+    mcpl_internal_raise_io( es, "Errors encountered while attempting to"
+                            " close file." );
+}
+
+void mcpl_hdr_update_stat_sum( const char * filename,
+                               const char * key, double value )
+{
+  mcpl_hdr_update_stat_sum_es( filename, key, value, NULL );
+}
+
 #define MCPLIMP_TOOL_DEFAULT_NLIMIT 10
 #define MCPLIMP_TOOL_DEFAULT_NSKIP 0
 
