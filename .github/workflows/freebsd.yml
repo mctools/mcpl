@@ -34,7 +34,7 @@ jobs:
         run: python ./src/devel/bin/mcpldevtool nprocs --enable-github-parallel
 
       - name: Start FreeBSD VM
-        uses: cross-platform-actions/action@30cde56b87a128507bebea9531205087890ee360 # v1.8.0
+        uses: cross-platform-actions/action@db61eca8a6cb4d8310b1822dc596b86eac820d4e # v1.9.0
         with:
           environment_variables: CMAKE_BUILD_PARALLEL_LEVEL CTEST_PARALLEL_LEVEL
           operating_system: freebsd
@@ -89,7 +89,7 @@ jobs:
         run: python ./src/devel/bin/mcpldevtool nprocs --enable-github-parallel
 
       - name: Start FreeBSD VM
-        uses: cross-platform-actions/action@30cde56b87a128507bebea9531205087890ee360 # v1.8.0
+        uses: cross-platform-actions/action@db61eca8a6cb4d8310b1822dc596b86eac820d4e # v1.9.0
         with:
           environment_variables: CMAKE_BUILD_PARALLEL_LEVEL CTEST_PARALLEL_LEVEL
           operating_system: freebsd
